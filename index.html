@@ -1282,7 +1282,23 @@ img,canvas,.cap{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
+<div id="boot" role="status" aria-live="polite"><div class="bt-c">
+  <svg width="64" height="64" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1F63E6"/><path d="M7.5 14.5l4.5 4.5 8.5-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <b>Veredito</b><div class="bt-bar" aria-hidden="true"><i></i></div><span id="bt-t">Carregando os jogos…</span></div></div>
+<script>try{if(sessionStorage.getItem("veredito:boot"))document.getElementById("boot").remove()}catch(e){}</script>
 
+<style>
+#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0B0C10;transition:opacity .35s ease,visibility .35s}
+#boot.fora{opacity:0;visibility:hidden}
+#boot .bt-c{display:grid;justify-items:center;gap:14px;color:#F2F3F5;font:800 30px/1 "Bricolage Grotesque",system-ui,sans-serif;animation:btEntra .5s ease both}
+#boot svg{border-radius:16px;box-shadow:0 10px 40px rgba(31,99,230,.45);animation:btPulsa 1.6s ease-in-out infinite}
+#boot .bt-bar{width:180px;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
+#boot .bt-bar i{display:block;height:100%;width:8%;border-radius:4px;background:linear-gradient(90deg,#FF4D5E,#FFB020,#35E07A,#22C7FF,#6A6BFF,#D94DFF);transition:width .5s ease}
+#boot #bt-t{font:400 14px/1.3 "Instrument Sans",system-ui,sans-serif;color:#A8ADB8;min-height:1.3em}
+@keyframes btEntra{from{opacity:0;transform:translateY(8px)}}
+@keyframes btPulsa{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#boot svg,#boot .bt-c{animation:none}}
+</style>
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="#resenhas" aria-label="Veredito, início">
@@ -4682,7 +4698,14 @@ function authErr(e){
   if(/fetch|network|failed to/i.test(m))return "Sem conexão com o servidor. Tente de novo.";
   return "Não foi possível concluir agora. Tente de novo em instantes.";
 }
-function softRender(){
+let BOOT_RT=0;
+function bootPasso(p,txt){const b=document.getElementById("boot");if(!b)return;const i=b.querySelector(".bt-bar i");if(i)i.style.width=Math.max(parseFloat(i.style.width)||8,p)+"%";if(txt){const t=document.getElementById("bt-t");if(t)t.textContent=txt}}
+function bootFim(){const b=document.getElementById("boot");if(!b||b.dataset.fim)return;b.dataset.fim="1";bootPasso(100);
+  try{sessionStorage.setItem("veredito:boot","1")}catch(e){}
+  const t0=Date.now(),espera=()=>{if(Date.now()-BOOT_RT<350&&Date.now()-t0<1500){setTimeout(espera,120);return}
+    b.classList.add("fora");setTimeout(()=>b.remove(),400)};setTimeout(espera,150)}
+setTimeout(bootFim,8000);
+function softRender(){BOOT_RT=Date.now();
   const ae=document.activeElement;
   if(!(ae&&ae.closest&&ae.closest("#app")&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render();else renderBell();
 }
@@ -4752,12 +4775,12 @@ async function loadNotifs(){
   renderBell();
 }
 async function loadUserData(){
-  await loadVotes();
+  const vp=loadVotes(),np=loadNotifs();
   try{
     const [w,st]=await Promise.all([SB.from("wishlist").select("game_id"),SB.from("user_settings").select("prefs,lidos").maybeSingle()]);
     if(!w.error){
       const srv=new Set(w.data.map(x=>x.game_id)),add=[];
-      WISH.forEach(id=>{if(!srv.has(id)&&GM[id])add.push({user_id:USER.id,game_id:id})});
+      WISH.forEach(id=>{if(!srv.has(id)&&(GM[id]||!G.length))add.push({user_id:USER.id,game_id:id})});
       if(add.length)await SB.from("wishlist").upsert(add,{onConflict:"user_id,game_id",ignoreDuplicates:true});
       srv.forEach(id=>WISH.add(id));
       LS.set("veredito:lista",Array.from(WISH));
@@ -4767,7 +4790,7 @@ async function loadUserData(){
       (st.data.lidos||[]).forEach(id=>READ.add(id));
     }
   }catch(e){}
-  await loadNotifs();
+  await Promise.all([vp,np]);
   pushRefresh();
 }
 function toggleWish(id){
@@ -4802,9 +4825,9 @@ async function setSession(session){
   }
   if((USER&&USER.id===u.id)||sessBusy===u.id)return;
   sessBusy=u.id;
-  let name="";
-  try{const r=await SB.from("profiles").select("username").eq("id",u.id).maybeSingle();name=(r.data&&r.data.username)||""}catch(e){}
-  let acc=null;try{const ra=await SB.rpc("my_account");acc=(ra&&!ra.error&&ra.data)||null}catch(e){}
+  let name="",acc=null;
+  const [r0,ra]=await Promise.all([Promise.resolve(SB.from("profiles").select("username").eq("id",u.id).maybeSingle()).catch(()=>null),Promise.resolve(SB.rpc("my_account")).catch(()=>null)]);
+  name=(r0&&r0.data&&r0.data.username)||"";acc=(ra&&!ra.error&&ra.data)||null;
   if(acc&&acc.username)name=acc.username;
   USER={id:u.id,name:name||(u.user_metadata&&u.user_metadata.username)||"você",ready:!acc||acc.setup_done!==false,steam:(acc&&acc.steam)||null,noEmail:!!(acc&&acc.sem_email),email:u.email||"",meta:u.user_metadata||{}};
   NAME=USER.name;sessBusy=null;if(acc){USER.look={c:acc.avatar_cor||"azul",i:acc.avatar_icone||"controle",m:acc.moldura||"nenhuma",f:acc.frase||"",fav:acc.jogo_favorito||"",pl:acc.plataforma||"",desde:acc.desde||null,u:acc.avatar_url||"",b:acc.banner||""};LOOK[USER.name.toLowerCase()]=Object.assign({},USER.look);checarSuspensao();setTimeout(()=>sincSteam(),0)}
@@ -5660,13 +5683,14 @@ rebuild();render();storLabel();applyUserUI();trackVisit();trackView();
 setTimeout(()=>{if(STEAM.st==="loading"){STEAM.st="fail";softRender()}},12000);
 (async function init(){
   try{
-    if(!window.supabase||!window.supabase.createClient){srvOK=false;if(!G.length)STEAM.st="fail";storLabel();softRender();return}
+    if(!window.supabase||!window.supabase.createClient){srvOK=false;if(!G.length)STEAM.st="fail";storLabel();softRender();bootFim();return}
     SB=window.supabase.createClient(CFG.url,CFG.key,{global:{headers:{"x-veredito-aparelho":aparelhoId()}}});
-    await loadSteam();
-    await loadShared();
-    await initAuth();
+    softRender(); /* com o servidor pronto, os blocos da página inicial já começam a carregar */
+    let feitos=0;const passo=()=>{feitos++;bootPasso(20+feitos*25,["Juntando as resenhas…","Abrindo a sua conta…","Quase lá…"][Math.min(feitos-1,2)])};
+    await Promise.all([loadSteam().then(passo),loadShared().then(passo),initAuth().then(passo)]);
+    rebuild();softRender();bootFim();
     startPoll();
-  }catch(err){srvOK=false;storLabel()}
+  }catch(err){srvOK=false;storLabel();bootFim()}
 })();
 })();
 </script>
