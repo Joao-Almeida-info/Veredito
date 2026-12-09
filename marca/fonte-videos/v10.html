@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><style>
+#tl{position:absolute;left:50px;right:50px;top:330px;display:grid;gap:12px;z-index:15;opacity:0}
+.row{display:flex;height:230px;border-radius:22px;overflow:hidden;background:#141720;border:3px solid #232838}
+.row .lb{width:190px;flex:none;display:grid;place-items:center;font:700 38px H;text-transform:uppercase;color:#111;letter-spacing:1px}
+.row .sl{flex:1;display:flex;gap:12px;align-items:center;padding:0 14px}
+.cv{position:absolute;width:140px;height:210px;border-radius:14px;overflow:hidden;z-index:30;box-shadow:0 18px 50px rgba(0,0,0,.7);opacity:0}
+.cv img{width:100%;height:100%;object-fit:cover}
+#ttl{position:absolute;left:0;right:0;top:150px;text-align:center;z-index:20;opacity:0}
+#ttl small{display:block;font:700 34px I;letter-spacing:8px;color:#9aa0ac}
+#ttl b{display:block;font:700 96px/1 H;text-transform:uppercase}
+#pol{position:absolute;left:60px;right:60px;top:1560px;text-align:center;z-index:40;opacity:0}
+#pol span{display:inline-block;padding:24px 44px;border-radius:999px;background:#FF4D5E;color:#fff;font:700 58px I}
+#cm{position:absolute;left:0;right:0;top:1690px;text-align:center;z-index:40;opacity:0;font:700 50px I;color:#cfd3dc}
+#fz{position:absolute;left:0;right:0;top:250px;text-align:center;z-index:20;opacity:0}
+#fz b{display:block;font:700 150px/0.95 H;text-transform:uppercase}
+#fz small{display:block;font:700 52px I;color:#cfd3dc;margin-top:30px}
+#ph{position:absolute;left:300px;top:760px;width:480px;height:860px;border-radius:56px;background:#0b0d12;border:10px solid #2C3140;overflow:hidden;z-index:20;opacity:0;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+#ph .in{position:absolute;inset:26px;border-radius:30px;background:linear-gradient(#151A2E,#07080C);padding:26px 20px;display:grid;gap:10px;align-content:start}
+#ph .t{font:700 30px H;text-transform:uppercase;color:#fff}
+#ph .r{display:flex;height:96px;border-radius:12px;overflow:hidden;background:#141720}
+#ph .r i{width:70px;flex:none}
+#ph .r span{display:flex;gap:6px;padding:8px}
+#ph .r span img{width:52px;height:78px;border-radius:7px;object-fit:cover}
+#st{position:absolute;left:0;right:0;top:1660px;text-align:center;z-index:25;opacity:0}
+#st span{display:inline-block;padding:20px 40px;border-radius:999px;background:#4BD887;color:#06210f;font:700 46px I}
+</style></head><body><div id="stage">
+<div class="tx" id="h1" style="top:300px;font-size:170px">Monta a sua</div>
+<div class="tx gold" id="h2" style="top:470px;font-size:230px">tier list</div>
+<div class="tx" id="h3" style="top:740px;font:700 64px I;text-transform:none;color:#cfd3dc">de qualquer jogo, do seu jeito</div>
+<div id="ttl"><small>A MINHA TIER LIST</small><b>Jogos da vida</b></div>
+<div id="tl"></div>
+<div id="pol"><span>Terraria no Comum?!</span></div>
+<div id="cm">Discorda? Comenta a sua</div>
+<div id="fz"><b>Cada um</b><b style="color:#FFB547">monta a sua</b><small>e manda pros amigos no stories</small></div>
+<div id="ph"><div class="in" id="phi"></div></div>
+<div id="st"><span>Imagem pronta pros stories</span></div>
+</div>
+<script src="kit.js"></script><script>
+kitInit("Monta a sua");
+const ROWS=[["Lendário","#FFB547"],["Épico","#B98CFF"],["Raro","#5AA9FF"],["Incomum","#6BD88A"],["Comum","#C3C7CF"]];
+$("tl").innerHTML=ROWS.map((r,i)=>'<div class="row"><div class="lb" style="background:'+r[1]+'">'+r[0]+'</div><div class="sl" id="sl'+i+'"></div></div>').join("");
+// jogo, fileira, hora de entrar
+const JG=[["elden",0,3.4],["hollow",0,4.2],["w3",0,5.0],["hades",1,5.8],["bg3",1,6.5],["celeste",2,7.2],["stardew",2,7.9],["cp",3,8.6],["balatro",1,9.3],["terraria",4,10.6]];
+const CV=JG.map(j=>{const d=document.createElement("div");d.className="cv";d.innerHTML='<img src="../img/'+j[0]+'.jpg">';$("stage").appendChild(d);return d});
+$("phi").innerHTML='<div class="t">Minha tier list</div>'+ROWS.map((r,i)=>'<div class="r"><i style="background:'+r[1]+'"></i><span>'+JG.filter(j=>j[1]===i).slice(0,4).map(j=>'<img src="../img/'+j[0]+'.jpg">').join("")+'</span></div>').join("");
+// destino de cada capa: fileira i, posição k
+const pos={};JG.forEach(j=>{pos[j[1]]=(pos[j[1]]||0)});
+const DST=JG.map(j=>{const k=pos[j[1]]++;return {x:50+190+14+k*(140+12),y:330+j[1]*(230+12)+(230-210)/2}});
+hit(.3,{shake:16,flash:.3});hit(.75,{shake:22,flash:.4});
+JG.forEach((j,i)=>hit(j[2]+.42,{shake:i===JG.length-1?30:8,flash:i===JG.length-1?.5:.1,n:i===JG.length-1?0:30,x:DST[i].x+70,y:DST[i].y+105,sp:600,cols:[ROWS[j[1]][1],"#fff"],g:500}));
+hit(13.6,{shake:18,flash:.4});hit(18.0,{shake:14,flash:.3});
+FX.tint=t=>t<2.6?["#FFB547",.3]:t<10.6?["#5AA9FF",.3]:t<13.6?["#FF4D5E",.38]:t<22.5?["#B98CFF",.32]:["#1F63E6",.5];
+function render(t){
+  slam($("h1"),.3,2.5,t,.9);slam($("h2"),.75,2.5,t,1);rise($("h3"),1.2,2.5,t,60);
+  const vis=t>=2.6&&t<13.5,o=t>13.2?(13.5-t)/.3:ez((t-2.6)/.4);
+  $("tl").style.opacity=vis?o:0;$("tl").style.transform="translateY("+(vis?(1-ez((t-2.6)/.4))*80:0)+"px)";
+  rise($("ttl"),2.7,13.5,t,40);
+  CV.forEach((c,i)=>{const a=JG[i][2],d=DST[i];
+    if(!vis||t<a){c.style.opacity=0;return}
+    const u=ez((t-a)/.42),x0=390,y0=1750,sc=i===JG.length-1&&t<a+.42?1.6-.6*u:1+.5*(1-u);
+    c.style.opacity=t>13.2?o:1;c.style.left=(x0+(d.x-x0)*u)+"px";c.style.top=(y0+(d.y-y0)*u)+"px";
+    c.style.transform="scale("+sc+") rotate("+((1-u)*(i%2?14:-14))+"deg)"});
+  // polêmica
+  const p=$("pol");if(t>=11.1&&t<13.5){const v=bk((t-11.1)/.3);p.style.opacity=t>13.2?o:1;p.style.transform="scale("+(.4+.6*v)+") rotate("+(Math.sin(t*14)*2.5)+"deg)"}else p.style.opacity=0;
+  rise($("cm"),11.9,13.5,t,40);
+  // cada um monta a sua + stories
+  const fz=$("fz");if(t>=13.6&&t<22.5){const u=ez((t-13.6)/.35);fz.style.opacity=t>22.2?(22.5-t)/.3:u;fz.style.transform="translateY("+((1-u)*80)+"px)"}else fz.style.opacity=0;
+  const ph=$("ph");if(t>=15.2&&t<22.5){const u=bk((t-15.2)/.5);ph.style.opacity=t>22.2?(22.5-t)/.3:1;ph.style.transform="translateY("+((1-u)*500)+"px) rotate("+((1-u)*-8+Math.sin(t*1.5)*1.2)+"deg)"}else ph.style.opacity=0;
+  const st=$("st");if(t>=18&&t<22.5){const v=bk((t-18)/.3);st.style.opacity=t>22.2?(22.5-t)/.3:1;st.style.transform="scale("+(.4+.6*v)+")"}else st.style.opacity=0;
+  endCard(t,22.6);
+  fxRender(t);
+}
+window.render=render;render(0);
+</script></body></html>

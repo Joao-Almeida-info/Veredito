@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><body><script src="lib.js"></script><script>
+// "Quanto custava × quanto custa": 12 s. 3 jogos; o preço cheio é riscado e gira como roleta até o menor preço
+// que o jogo já teve (dados reais do Veredito / IsThereAnyDeal em 08/12/2026).
+const J=[["374320","Dark Souls III",22990,1909],["289070","Civilization VI",12900,561],["227300","Euro Truck Simulator 2",6699,500]];
+const DJ=3.0,T0=.0,FIM=T0+DJ*3; // 9 s
+const brl=c=>"R$ "+(c/100).toFixed(2).replace(".",",");
+function jogo(i,t){const u=t-(T0+i*DJ);if(u<-.2||u>DJ+.15)return;const [id,nome,de,por]=J[i];
+  const ent=eo((u+.2)/.3),sai=sm(DJ-.1,DJ+.15,u),al=1-sai,dy=(1-ent)*120;
+  x.save();x.globalAlpha=al;desCapa(id,W/2,760+dy,380,{glow:"rgba(255,77,94,.4)",gb:40});x.restore();
+  T(nome,W/2,1075+dy,nome.length>16?52:62,{al:al,st:12});
+  // preço cheio, depois riscado
+  const ris=sm(.45,.75,u);T(brl(de),W/2,1190+dy,ris<1?96:76,{f:"M",w:800,c:ris>0?"rgba(255,255,255,.55)":"#fff",al:al,st:10});
+  if(ris>0){const w=tw(brl(de),ris<1?96:76,800,"M");x.save();x.globalAlpha=al;x.strokeStyle="#FF4D5E";x.lineWidth=10;x.lineCap="round";x.beginPath();x.moveTo(W/2-w/2-10,1190+dy);x.lineTo(W/2-w/2-10+(w+20)*ris,1190+dy);x.stroke();x.restore()}
+  // roleta: números girando até o menor preço
+  if(u>.75){const k=sm(.75,1.9,u),v=k<1?Math.round(de-(de-por)*k+((Math.sin(u*90)*.5+.5)*(1-k)*de*.3)):por;
+    const pare=u>1.9,s=pare?1+.15*(1-sm(1.9,2.2,u)):1;x.save();x.translate(W/2,1320+dy);x.scale(s,s);T(brl(Math.max(por,v)),0,0,128,{f:"M",w:800,c:pare?"#35E07A":"#fff",st:14,al:al,shc:pare?"rgba(53,224,122,.8)":"rgba(0,0,0,.6)",shb:pare?40:18});x.restore();
+    if(pare){const a=sm(1.9,2.1,u)*al;pilula("-"+Math.round((1-por/de)*100)+"%",W/2+330,1190+dy,54,"#35E07A",{al:a,c:"#35E07A"});T("menor preço que já teve",W/2,1420+dy,44,{f:"I",w:700,c:"rgba(255,255,255,.85)",al:a})}}}
+function render(t){fundo(t,"rgba(255,77,94,.28)","rgba(53,224,122,.22)");
+  if(t<FIM+.05){T("Esse jogo já custou",W/2,260,80,{st:12});pilula("QUANTO?",W/2,370,80,"#FF4D5E");for(let i=0;i<3;i++)jogo(i,t)}
+  else{const a=sm(FIM,FIM+.3,t);T("A Promoção de Inverno",W/2,620,70,{al:a,st:12});T("da Steam começa 17/12",W/2,710,70,{al:a,c:"#22C7FF",st:12});
+    const ap=back((t-FIM-.4)/.4);if(ap>0){x.save();x.translate(W/2,950);x.scale(ap,ap);rr(-330,-80,660,160,80);x.fillStyle="#4C8DFF";x.shadowColor="#4C8DFF";x.shadowBlur=50;x.fill();x.restore();T("🔔".length?"Avisar quando baixar":"",W/2,954,50,{sh:false,al:Math.min(1,ap)})}
+    T(dig("Salva o jogo na lista",FIM+1.0,t,30),W/2,1170,56,{al:a});T(dig("e a gente te avisa",FIM+1.6,t,30),W/2,1245,56,{al:a,c:"#35E07A"});marca(sm(FIM+1.9,FIM+2.2,t))}}
+window.render=render;window.pronto=precarrega(J.map(j=>j[0]));
+</script></body>

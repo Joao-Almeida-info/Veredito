@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/BigShoulders-Bold.ttf)}
+@font-face{font-family:I;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf)}
+@font-face{font-family:IR;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf)}
+@font-face{font-family:M;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:I,sans-serif;color:#111}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 1300px at 50% 45%,#ffffff 0%,#f5f6f8 60%,#e9ebef 100%)}
+canvas{position:absolute;left:0;top:0}
+.tx{position:absolute;left:0;right:0;text-align:center;z-index:2}
+#t2{z-index:0}
+#logo{z-index:2}
+.H{font-family:H;line-height:.9;letter-spacing:.02em;color:#111318}
+#t1{top:170px;font-size:200px}
+#t2{top:370px;font-size:600px;line-height:.8;color:#1f63e6}
+#t3{top:820px;font-size:170px}
+#t4{top:1330px;font-size:46px;color:#1c1f26}
+#t5{top:1405px;font-family:M,monospace;font-size:38px;color:#1f63e6}
+#logo{position:absolute;left:50%;top:170px;width:420px;margin-left:-210px}
+.o{opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"/libs/three/build/three.module.js","three/addons/":"/libs/three/examples/jsm/"}}</script>
+</head><body>
+<div id="bg"></div>
+<style>#cap{position:absolute;left:70px;right:70px;top:150px;z-index:6;background:#fff;color:#111318;font-family:I;font-size:52px;line-height:1.2;text-align:center;padding:30px 36px;border-radius:36px;box-shadow:0 20px 50px rgba(20,24,40,.22);opacity:0}</style>
+<div id="cv-ref"></div>
+<div id="cap"></div>
+<div id="t1" class="tx H o">FALTAM</div>
+<div id="t2" class="tx H o">4</div>
+<div id="t3" class="tx H o">DIAS</div>
+<div id="t6" class="tx o" style="top:1000px;font-size:52px;color:#1c1f26">Veredle: um jogo novo todo dia</div>
+<div id="t4" class="tx o">O Veredito abre terça, 8/12, à meia-noite</div>
+<div id="t5" class="tx o">vereditogame.com.br</div>
+<img id="logo" class="o" src="../logo/veredito-logo-texto-escuro.png">
+<script type="module">
+import {THREE,C,texM,lap,ph,pscr,shL,shP,u,io,eo,sm,L,V3,D,camOrbit,FLOOR,render} from './base3d.js';
+const SCH=[[0.0, 0], [2.927, 6], [4.122, 7], [4.481, 8], [4.839, 9], [5.197, 10], [5.556, 11], [5.914, 12], [6.514, 13], [6.574, 14], [6.634, 15], [6.694, 16], [6.754, 17], [6.814, 18], [6.874, 19], [7.71, 20], [8.158, 21], [8.606, 22], [9.053, 23], [9.501, 24], [10.101, 25], [10.161, 26], [10.221, 27], [10.281, 28], [10.341, 29], [10.401, 30], [10.461, 31], [11.297, 32], [11.553, 33], [11.809, 34], [12.065, 35], [12.321, 36], [12.577, 37], [12.833, 38], [13.089, 39], [13.689, 40], [13.749, 41], [13.809, 42], [13.869, 43], [13.929, 44], [13.989, 45], [14.049, 46], [14.885, 47], [15.243, 48], [15.601, 49], [15.96, 50], [16.318, 51], [16.676, 52], [17.276, 53], [17.336, 54], [17.396, 55], [17.456, 56], [17.516, 57], [17.576, 58], [17.636, 59], [17.874, 64]], CAPS=[[0, 4, "O Veredle \u00e9 o jogo di\u00e1rio do Veredito \ud83c\udfae"], [4, 10, "Todo dia tem uma capa de jogo, toda borrada"], [10, 16, "Errou? Fica vermelho \ud83d\udfe5 e a capa clareia um pouco"], [16, 22, "Amarelo \ud83d\udfe8 = mesmo est\u00fadio do jogo certo"], [22, 28, "Tamb\u00e9m fica amarelo se for da mesma franquia"], [28, 32, "Acertou! \ud83d\udfe9 S\u00e3o 6 chances por dia"], [32, 36, "Compartilha o resultado e volta amanh\u00e3 pra um jogo novo"]], B=0.5979, F=0.5350; const bt=n=>F+n*B;
+const TX={}; for(const [,i] of SCH) if(!TX[i]) TX[i]=texM('vd2/'+String(i).padStart(3,'0')+'.jpg');
+lap.visible=false; shL.visible=false;
+const $=id=>document.getElementById(id);
+function close(t,a,b,ax,ay,bx,by,ox,oy,d){const k=u(t,a,b);ph.updateWorldMatrix(true,false);
+  const tg=V3(L(ax,bx,k),L(ay,by,k),0).applyMatrix4(pscr.matrixWorld), ey=V3(L(ax,bx,k)+ox,L(ay,by,k)+oy,d).applyMatrix4(pscr.matrixWorld);
+  C.position.copy(ey);C.up.set(0,1,0);C.lookAt(tg);C.clearViewOffset();}
+window.setT=function(t){
+  const bob=Math.sin(t*1.2)*.22;
+  ph.position.set(0,bob,0); ph.rotation.set(D(-4),D(-12+Math.sin(t*.5)*3),D(-3));
+  let k=SCH[0][1]; for(const [s,i] of SCH) if(s<=t) k=i; pscr.material.map=TX[k];
+  shP.position.set(0,FLOOR,0); shP.material.opacity=.55;
+  if(t<bt(4)) camOrbit(V3(0,-1,0),L(80,72,u(t,0,bt(4))),6,L(-20,-12,u(t,0,bt(4))),-.08);
+  else if(t<bt(10)) close(t,bt(4),bt(10),-.4,-.6,.2,.2,4,-1.5,36);
+  else if(t<bt(16)) close(t,bt(10),bt(16),.4,-1.6,-.1,-.8,-5,-1,34);
+  else if(t<bt(22)) close(t,bt(16),bt(22),-.3,-2.6,.3,-1.8,3,2,32);
+  else if(t<bt(28)) close(t,bt(22),bt(28),.2,-2.2,-.2,-1.4,-3,1,32);
+  else if(t<bt(36)) close(t,bt(28),bt(36),0,.4,0,-.8,-2,-2.5,36);
+  else if(t<bt(42)) camOrbit(V3(0,0,0),L(92,98,u(t,bt(36),bt(42))),8,L(10,14,u(t,bt(36),bt(42))),.25);
+  else camOrbit(V3(0,0,0),L(125,132,u(t,bt(42),bt(46))),8,L(-14,-10,u(t,bt(42),bt(46))),-.05);
+  render();
+  let c=''; for(const [a,b,txt] of CAPS) if(t>=bt(a)&&t<bt(b)) c=txt;
+  $('cap').textContent=c; $('cap').style.opacity=c?1:0;
+  const a=bt(36), out=t<bt(42)?1:0;
+  $('t1').style.opacity=(t>=a?1:0)*out; $('t2').style.opacity=(t>=a+B?1:0)*out; $('t3').style.opacity=(t>=a+2*B?1:0)*out; $('t6').style.opacity=(t>=a+3*B?1:0)*out;
+  const e=t>=bt(42)?1:0; $('logo').style.opacity=e; $('t4').style.opacity=e; $('t5').style.opacity=t>=bt(43)?1:0;
+};
+THREE.DefaultLoadingManager.onLoad=()=>{setT(0);window.pronto=true;};
+</script></body></html>

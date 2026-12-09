@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><style>
+#sc{position:absolute;inset:0;z-index:4;overflow:hidden}
+#sc img{position:absolute;inset:0;width:1080px;height:1920px;visibility:hidden}
+#scd{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,rgba(7,8,12,.85) 0,rgba(7,8,12,.2) 30%,transparent 50%)}
+#slots{position:absolute;left:0;right:0;top:120px;display:flex;justify-content:center;gap:28px;z-index:21;opacity:0}
+#slots i{width:96px;height:96px;border-radius:50%;border:6px solid #3a4152;display:grid;place-items:center;font:700 56px H;font-style:normal;color:#3a4152}
+#sgT{position:absolute;left:60px;right:60px;top:270px;text-align:center;z-index:20;opacity:0}
+#sgT small{display:block;font:700 34px I;letter-spacing:8px;color:#FF6B78}
+#sgT b{display:block;font:700 100px/0.95 H;text-transform:uppercase}
+.zone{position:absolute;left:0;right:0;top:600px;height:800px;opacity:0;z-index:6}
+/* sinal 1 */
+#pc{position:absolute;left:140px;right:140px;top:0;border-radius:40px;background:#141720;border:2px solid #252a36;padding:36px;display:flex;gap:30px;align-items:center}
+#pc .cap{width:170px;height:255px;flex:none}
+#pc s{display:block;font:700 56px H;color:#7d8391}
+#pc b{display:block;font:700 150px/1 H;color:#FF4D5E}
+#pc em{display:inline-block;font:700 48px H;font-style:normal;background:#FF4D5E;color:#fff;padding:6px 18px;border-radius:12px}
+#grid{position:absolute;left:100px;right:100px;top:360px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+#grid div{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;opacity:0}
+#grid img{width:100%;height:100%;object-fit:cover}
+#grid span{position:absolute;left:6px;top:6px;background:#FF4D5E;font:700 34px H;padding:2px 10px;border-radius:8px}
+/* sinal 2 */
+#lg2{position:absolute;left:140px;right:140px;top:40px;border-radius:40px;background:#141720;border:2px solid #252a36;padding:46px 50px}
+#lg2 .f{margin-top:16px;height:100px;border-radius:22px;background:#0B0D13;border:3px solid #2C3140;display:flex;align-items:center;padding:0 30px;font:700 46px M;color:#C3C7CF}
+#lg2 .l{font:700 30px I;letter-spacing:5px;color:#9aa0ac;margin-top:26px}
+#lk{position:absolute;left:390px;top:520px;width:300px;height:300px}
+/* sinal 3 */
+#pix{position:absolute;left:140px;right:140px;top:0;border-radius:40px;background:#141720;border:2px solid #252a36;padding:40px 46px;display:flex;gap:30px;align-items:center}
+#pix .ic{width:130px;height:130px;border-radius:30px;background:#32BCAD;display:grid;place-items:center;flex:none}
+#pix small{display:block;font:700 32px I;color:#9aa0ac;letter-spacing:4px}
+#pix b{display:block;font:700 110px/1 H}
+.bub{position:absolute;max-width:640px;padding:28px 36px;border-radius:36px;font:48px/1.25 IR;opacity:0}
+.me{right:140px;background:#1F63E6;border-bottom-right-radius:10px}
+.they{left:140px;background:#252a36;border-bottom-left-radius:10px;color:#9aa0ac}
+.seen{position:absolute;right:150px;font:700 30px I;color:#7d8391;opacity:0}
+/* veredito */
+#chips{position:absolute;left:80px;right:80px;top:540px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;z-index:20}
+#chips span{padding:20px 34px;border-radius:999px;background:#141720;border:3px solid #2C3140;font:700 50px I;opacity:0}
+#hist{position:absolute;left:110px;right:110px;top:930px;height:420px;border-radius:40px;background:#141720;border:2px solid #252a36;opacity:0;z-index:20;padding:34px 40px}
+#hist small{font:700 32px I;letter-spacing:5px;color:#9aa0ac}
+#hist svg{position:absolute;left:40px;top:110px}
+#lowtag{position:absolute;padding:10px 20px;border-radius:14px;background:#4BD887;color:#06210f;font:700 44px H;opacity:0;white-space:nowrap}
+#share{position:absolute;left:415px;top:900px;width:250px;height:250px;border-radius:64px;background:#4BD887;display:grid;place-items:center;opacity:0;z-index:20}
+</style></head><body><div id="stage">
+<div id="sc"></div><div id="scd"></div>
+<div class="tx" id="h1" style="top:190px;font-size:150px">Jogo da Steam</div>
+<div class="tx red" id="h2" style="top:335px;font-size:200px">por R$ 20?</div>
+<div class="tx red" id="pa" style="top:700px;font-size:330px;text-shadow:0 10px 60px rgba(0,0,0,.8)">Parou!</div>
+<div class="stamp" id="ci" style="left:540px;top:1180px;color:#FF4D5E;border-color:#FF4D5E">Cilada</div>
+<div class="tx" id="a1" style="top:440px;font-size:150px">Antes do Pix,</div>
+<div class="tx red" id="a2" style="top:590px;font-size:230px">3 sinais</div>
+<div id="slots"><i>1</i><i>2</i><i>3</i></div>
+<div id="sgT"><small id="sgn">SINAL 1</small><b id="sgb">Desconto demais</b></div>
+<div class="zone" id="z1"><div id="pc"><div class="cap"><img src="../img/rdr2.jpg"></div><div><s>R$ 299,90</s><b>R$ 19,90</b><em>−93%</em></div></div><div id="grid"></div></div>
+<div class="zone" id="z2"><div id="lg2"><div class="l">VOCÊ RECEBE</div><div class="f">usuario: conta_07</div><div class="f">senha: ••••••••</div><div class="l" style="color:#FF6B78">MODO OFFLINE · NÃO TROQUE A SENHA</div></div>
+ <svg id="lk" viewBox="0 0 24 24" fill="none" stroke="#FF4D5E" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path id="sh" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+<div class="zone" id="z3"><div id="pix"><div class="ic"><svg width="80" height="80" viewBox="0 0 24 24" fill="#fff"><path d="M12 2 4 10l3 3 5-5 5 5 3-3zM12 22l8-8-3-3-5 5-5-5-3 3z"/></svg></div><div><small>PAGAMENTO VIA PIX</small><b>R$ 19,90</b></div></div>
+ <div class="bub me" id="b1" style="top:330px">Paguei e não chegou...</div><div class="seen" id="sn1" style="top:470px">visto</div>
+ <div class="bub me" id="b2" style="top:530px">Alô? Tem suporte?</div><div class="seen" id="sn2" style="top:670px">visto · sem resposta</div></div>
+<div class="stamp" id="st" style="left:540px;top:1050px"></div>
+<div class="tx" id="v1" style="top:200px;font-size:130px">No Veredito</div>
+<div class="tx green" id="v2" style="top:325px;font-size:112px">preço de verdade</div>
+<div id="chips"><span>Steam</span><span>Epic</span><span>GOG</span><span>Nuuvem</span><span>Microsoft</span><span>Humble</span><span>Fanatical</span><span>Green Man Gaming</span></div>
+<div id="hist"><small>MENOR PREÇO QUE O JOGO JÁ TEVE</small><svg width="780" height="270" viewBox="0 0 780 270"><path id="ln" d="M0 40 L90 40 L120 140 L200 140 L230 60 L330 60 L360 180 L430 180 L460 70 L560 70 L590 230 L650 230 L680 90 L780 90" fill="none" stroke="#5AA9FF" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1800" stroke-dashoffset="1800"/><circle id="dot" cx="620" cy="230" r="16" fill="#4BD887" opacity="0"/></svg><div id="lowtag" style="left:520px;top:300px">MENOR PREÇO</div></div>
+<div class="tx" id="m1" style="top:330px;font-size:120px">Manda pro amigo</div>
+<div class="tx gold" id="m2" style="top:460px;font-size:170px">que ia cair</div>
+<div id="share"><svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="#06210f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></div>
+</div>
+<script src="kit.js"></script><script>
+kitInit();
+const T=25,FR=80,TF=2.55;
+$("sc").innerHTML=Array.from({length:FR},(_,i)=>'<img src="sc/s'+String(i+1).padStart(3,"0")+'.jpg">').join("");
+const SCI=[...$("sc").children];
+const COV=["hades","elden","bg3","stardew","hollow","celeste","cp","w3","balatro","portal2","terraria","rdr2","gow","fh5","lethal"];
+$("grid").innerHTML=COV.map(c=>'<div><img src="../img/'+c+'.jpg"><span>−90%</span></div>').join("");
+const GR=[...$("grid").children];
+const SG=[[5.0,8.0,"Desconto demais","−90% em tudo"],[8.0,11.0,"É conta, não o jogo","Pode sumir"],[11.0,14.0,"Só Pix, sem suporte","Sem resposta"]];
+hit(TF,{shake:34,flash:.7});hit(3.0,{shake:26,flash:.3});hit(3.7,{shake:12,flash:.2});hit(4.0,{shake:18,flash:.3});
+SG.forEach(([a,b],i)=>{FX.flashes.push([a,.2,.12]);hit(a+2.0,{shake:28,flash:.45,n:70,x:540,y:1050,sp:1200,cols:["#FF4D5E","#fff","#FF9AA4"]})});
+hit(14.0,{shake:12,flash:.3});hit(16.4,{shake:16,flash:.35,n:100,x:740,y:1250,sp:1100,cols:["#4BD887","#fff","#B0F5CB"]});
+hit(18.5,{shake:12,flash:.2});hit(19.0,{shake:14,flash:.2,n:60,x:540,y:1025,sp:900,cols:["#4BD887","#fff"]});
+hit(21.5,{shake:14,flash:.5,n:120,x:540,y:620,sp:1300,cols:["#C3C7CF","#6BD88A","#5AA9FF","#B98CFF","#FFB547"]});
+FX.tint=t=>t<TF?["#1F63E6",0]:t<5?["#FF4D5E",.5]:t<14?["#FF4D5E",.38]:t<18.5?["#4BD887",.4]:t<21.5?["#FFB547",.3]:["#1F63E6",.5];
+function render(t){
+  // scroll dos anúncios reais
+  const sc=$("sc");if(t<3.6){sc.style.opacity=t<3.0?1:1-(t-3.0)/.6;const fi=Math.min(FR-1,Math.floor(Math.min(t,TF)*30));SCI.forEach((im,k)=>im.style.visibility=k===fi?"visible":"hidden");
+    const z=t<TF?1:1+.25*ez((t-TF)/.4);sc.style.transform="scale("+z+")";sc.style.filter=t<TF?"none":"saturate(.3) brightness(.6) sepia(.4) hue-rotate(-30deg)"}else sc.style.opacity=0;
+  $("scd").style.opacity=t<3.6?1:0;
+  slam($("h1"),.2,TF,t);slam($("h2"),.65,TF,t,.9);
+  slam($("pa"),TF,3.95,t,1.2);
+  const ci=$("ci");if(t>=3.0&&t<3.95){const v=(t-3.0)/.14;ci.style.opacity=1;ci.style.transform="translate(-50%,-50%) rotate(-9deg) scale("+(1+1.4*(1-ez(v)))+")"}else ci.style.opacity=0;
+  slam($("a1"),4.0,4.95,t);slam($("a2"),4.3,4.95,t,1);
+  // fichas 1 2 3
+  const sl=$("slots");if(t>=4.3&&t<14.2){sl.style.opacity=1;[...sl.children].forEach((x,k)=>{const done=t>=SG[k][0]+2.0;const on=t>=SG[k][0];x.style.borderColor=done?"#FF4D5E":on?"#fff":"#3a4152";x.style.background=done?"#FF4D5E":"transparent";x.style.color=done?"#fff":on?"#fff":"#3a4152";
+    x.style.transform="scale("+(done&&t<SG[k][0]+2.3?1+.4*Math.exp(-(t-SG[k][0]-2)*10):1)+")"})}else sl.style.opacity=0;
+  let si=-1;SG.forEach((s,i)=>{if(t>=s[0]&&t<s[1])si=i});
+  if(si>=0){const s=SG[si];$("sgn").textContent="SINAL "+(si+1);$("sgb").textContent=s[2];slam($("sgT"),s[0],s[1],t,.4)}else $("sgT").style.opacity=0;
+  ["z1","z2","z3"].forEach((id,i)=>{const [a,b]=SG[i],el=$(id);if(t>=a&&t<b){const u=ez((t-a)/.25);el.style.opacity=t>b-.15?(b-t)/.15:u;el.style.transform="translateY("+((1-u)*100)+"px)"}else el.style.opacity=0});
+  // 1: preço e chuva de -90%
+  GR.forEach((g,k)=>{const a=6.0+k*.07;const u=bk((t-a)/.25);g.style.opacity=t>=a?1:0;g.style.transform="scale("+(.3+.7*u)+") rotate("+((1-u)*20)+"deg)"});
+  // 2: cadeado quebra
+  const sh=$("sh");sh.setAttribute("transform",t>=10.0?"translate(4 -3) rotate(25 16 7)":"");$("lk").style.opacity=t>=9.3?1:0;$("lk").style.transform="scale("+(t>=9.3?.6+.4*bk((t-9.3)/.3):0)+")";
+  // 3: conversa
+  [["b1",11.6],["b2",12.3]].forEach(([id,a])=>{const el=$(id),u=bk((t-a)/.25);el.style.opacity=t>=a?1:0;el.style.transform="scale("+(.6+.4*u)+")";el.style.transformOrigin="100% 100%"});
+  $("sn1").style.opacity=t>=12.0?1:0;$("sn2").style.opacity=t>=12.7?1:0;
+  // carimbo do sinal
+  const st=$("st");if(si>=0&&t>=SG[si][0]+2.0&&t<SG[si][1]-.1){const v=(t-SG[si][0]-2)/.14;st.textContent=SG[si][3];st.style.opacity=1;st.style.color="#FF4D5E";st.style.borderColor="#FF4D5E";st.style.fontSize="116px";
+    st.style.transform="translate(-50%,-50%) rotate(-8deg) scale("+(1+1.4*(1-ez(v)))+")"}else st.style.opacity=0;
+  // veredito
+  slam($("v1"),14.0,18.45,t);slam($("v2"),14.25,18.45,t,.7);
+  [...$("chips").children].forEach((c,k)=>{const a=14.6+k*.12;const u=bk((t-a)/.25);c.style.opacity=t>=a&&t<18.45?1:0;c.style.transform="scale("+(.4+.6*u)+")"});
+  const hs=$("hist");if(t>=15.4&&t<18.45){const u=ez((t-15.4)/.3);hs.style.opacity=u;hs.style.transform="translateY("+((1-u)*80)+"px)";
+    $("ln").setAttribute("stroke-dashoffset",1800*(1-ezio((t-15.5)/.9)));$("dot").setAttribute("opacity",t>=16.4?1:0);$("dot").setAttribute("r",t>=16.4?16+10*Math.exp(-(t-16.4)*6)*Math.abs(Math.sin((t-16.4)*14)):16);
+    const lt=$("lowtag");lt.style.opacity=t>=16.4?1:0;lt.style.transform="scale("+(t>=16.4?.5+.5*bk((t-16.4)/.3):0)+")"}else hs.style.opacity=0;
+  slam($("m1"),18.5,21.45,t);slam($("m2"),18.75,21.45,t,.9);
+  const sh2=$("share");if(t>=19.0&&t<21.45){const u=bk((t-19)/.4);sh2.style.opacity=1;sh2.style.transform="scale("+(.3+.7*u)+") translate("+(Math.sin(t*6)*8)+"px,"+(-Math.abs(Math.sin(t*6))*20)+"px)"}else sh2.style.opacity=0;
+  endCard(t,21.5);
+  fxRender(t);
+}
+window.render=render;render(0);
+</script></body></html>

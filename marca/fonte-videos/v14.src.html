@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;image-rendering:pixelated}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(20,10,0,.45) 100%);pointer-events:none}
+#glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.25;filter:blur(18px)}
+</style></head><body>
+<canvas id="c" width="180" height="320"></canvas>
+<canvas id="glow" width="180" height="320" style="width:1080px;height:1920px"></canvas>
+<div id="vig"></div>
+<script>
+/*FONT*/
+const cv=document.getElementById("c"),x=cv.getContext("2d"),gc=document.getElementById("glow").getContext("2d");
+const W=180,H=320,P=15; // período do loop em segundos
+const TAU=Math.PI*2,w=k=>TAU*k/P; // frequências inteiras por período = loop perfeito
+function txt(s,px,py,sc,col,center,sh){s=String(s).toUpperCase();const ww=s.length*6*sc-sc;let x0=center?Math.round(px-ww/2):px;
+  if(sh)txt(s,px+sc,py+sc,sc,sh,center);x.fillStyle=col;for(const ch of s){const g=F[ch]||F[" "];for(let i=0;i<35;i++)if(g[i]==="1")x.fillRect(x0+(i%5)*sc,py+Math.floor(i/5)*sc,sc,sc);x0+=6*sc}}
+function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+const px=(a,b,c,d)=>x.fillRect(Math.round(a),Math.round(b),c||1,d||1);
+// céu em faixas com pontilhado
+const SKY=["#4a86d8","#5b93dc","#6fa1df","#86afe0","#9fbedf","#bccbd8","#d9d4c8","#f0d6b0","#ffd59a","#ffc98a"];
+const r0=rnd(11);
+const CLOUDS=[[20,40,1],[110,112,2],[60,92,1],[150,30,1]].map(c=>({x:c[0],y:c[1],k:c[2],blobs:Array.from({length:6},()=>[Math.floor(r0()*22)-11,Math.floor(r0()*6)-3,4+Math.floor(r0()*5)])}));
+const r1=rnd(5);
+const BLADES=Array.from({length:520},()=>({x:Math.floor(r1()*W),y:232+Math.floor(Math.pow(r1(),.8)*88),h:0,c:Math.floor(r1()*4),ph:r1()*TAU}));
+BLADES.forEach(b=>{b.h=3+Math.floor((b.y-232)/88*9+r1()*3)});BLADES.sort((a,b)=>a.y-b.y);
+const GC=["#2f7d32","#3f9a3a","#58b546","#7fd35a"];
+const r2=rnd(23);
+const LEAVES=Array.from({length:7},()=>({x0:30+r2()*90,y0:70+r2()*60,ph:r2(),c:r2()<.5?"#58b546":"#f2c14e"}));
+const FIRE=Array.from({length:10},()=>({x:r2()*W,y:200+r2()*90,ph:r2()*TAU,k:1+Math.floor(r2()*2)}));
+const CAN=(()=>{const r=rnd(77),o=new Map();const blobs=[[24,92,26],[54,78,24],[8,112,18],[44,108,22],[76,96,17],[30,62,18],[62,58,14]];for(const b of blobs)for(let yy=-b[2];yy<=b[2];yy++)for(let xx=-b[2];xx<=b[2];xx++){const d=Math.hypot(xx,yy*1.15);const edge=b[2]-d+ (r()-.5)*3;if(edge>0){const X=b[0]+xx,Y=b[1]+yy;const sh=((yy+b[2])/(2*b[2]))*.8+(xx>b[2]*.3?.25:0)+(r()-.5)*.35-(edge<2?-.2:0);const k=X+","+Y;if(!o.has(k)||o.get(k)[2]>sh)o.set(k,[X,Y,sh])}}return [...o.values()]})();
+const BODY=[".BBBBBBBB.","BBBBBBBBBB","BBBBBBBBBB","BKKBBBBKKB","BBBBBBBBWB","BBBBBBBWWB","BWBBBBWWBB","BWWBBWWBBB","BBWWWWBBBB",".BBWWBBBB."];
+const PAL={B:"#2E6BF0",K:"#111628",W:"#FFFFFF"};
+function render(t){
+  const tl=t%P;
+  x.setTransform(1,0,0,1,0,0);
+  // céu
+  for(let i=0;i<SKY.length;i++){x.fillStyle=SKY[i];x.fillRect(0,i*24,W,24);if(i<SKY.length-1){x.fillStyle=SKY[i+1];for(let xx=(i%2);xx<W;xx+=2)px(xx,i*24+22);for(let xx=((i+1)%2);xx<W;xx+=4)px(xx,i*24+20)}}
+  // sol
+  x.fillStyle="#fff1c4";for(let yy=-9;yy<=9;yy++){const ww=Math.round(Math.sqrt(81-yy*yy));px(140-ww,196+yy,ww*2,1)}x.fillStyle="#ffe08a";for(let yy=-13;yy<=13;yy++){const ww=Math.round(Math.sqrt(169-yy*yy));if(Math.abs(yy)>9){px(140-ww,196+yy,ww*2,1)}}
+  // nuvens (andam um período inteiro = loop)
+  for(const c of CLOUDS){const cx=((c.x+tl*(W+60)/P*c.k)%(W+60))-30;for(const b of c.blobs){x.fillStyle="#fff7ee";const r=b[2];for(let yy=-r;yy<=0;yy++){const ww=Math.round(Math.sqrt(r*r-yy*yy));px(cx+b[0]-ww,c.y+b[1]+yy,ww*2,1)}x.fillStyle="#e9d9cf";px(cx+b[0]-r+1,c.y+b[1],r*2-2,1)}}
+  // morros
+  x.fillStyle="#6f9f6a";for(let xx=0;xx<W;xx++){const hh=212+Math.round(Math.sin(xx*.045+1)*7+Math.sin(xx*.11)*3);px(xx,hh,1,H-hh)}
+  x.fillStyle="#4f8a4c";for(let xx=0;xx<W;xx++){const hh=224+Math.round(Math.sin(xx*.06+3)*5);px(xx,hh,1,H-hh)}
+  // campo base
+  x.fillStyle="#3a8a36";x.fillRect(0,232,W,H-232);
+  // ondas de vento passando pelo campo (faixas claras)
+  for(let yy=234;yy<H;yy+=2)for(let xx=0;xx<W;xx+=2){const v=Math.sin(xx*.05-w(3)*tl+yy*.03)*.6+Math.sin(xx*.13+yy*.11+w(2)*tl)*.4;if(v>.82){x.fillStyle="#6cc552";px(xx,yy,2,1)}}
+  // árvore: tronco e galho
+  x.fillStyle="#5a3a22";x.fillRect(14,100,20,140);x.fillStyle="#71492b";x.fillRect(18,100,5,140);x.fillStyle="#3e2716";x.fillRect(30,100,4,140);
+  x.fillStyle="#5a3a22";for(let i=0;i<72;i++){const yy=152-Math.round(i*.16);px(32+i,yy,1,6-Math.floor(i/18))}x.fillStyle="#71492b";for(let i=0;i<66;i++)px(32+i,152-Math.round(i*.16),1,1);x.fillStyle="#3e2716";for(let i=0;i<60;i++)px(32+i,157-Math.round(i*.16)-Math.floor(i/18),1,1);
+  x.fillStyle="#3e2716";px(8,238,8,4);px(32,238,8,4);
+  // copa com balanço do vento
+  const sway=Math.sin(w(2)*tl)*1.2;
+  for(const p of CAN){const sh=p[2];x.fillStyle=sh<.35?"#7fd35a":sh<.7?"#58b546":sh<1?"#3f9a3a":"#2f7d32";px(p[0]+sway*(1-(p[1]-40)/90),p[1],1,1)}
+  // mascote dormindo no galho (respira)
+  const br=Math.sin(w(5)*tl)>0?1:0,mx=52,my=124;
+  BODY.forEach((row,j)=>{for(let i=0;i<10;i++){const c=row[i];if(c!=="."){x.fillStyle=PAL[c];px(mx+i*2,my+j*2-(j<5?br:0),2,2)}}});
+  x.fillStyle="#111628";const sw=Math.round(Math.sin(w(3)*tl)*1.5);px(mx+4,my+20,2,5+sw);px(mx+13,my+20,2,5-sw);
+  // Zzz
+  for(let k=0;k<3;k++){const u=((tl/2.5)+k/3)%1,zx=mx+20+u*18+Math.sin(u*TAU)*3,zy=my-4-u*30;x.globalAlpha=u<.15?u/.15:u>.75?(1-u)/.25:1;txt("Z",zx,zy,u<.45?1:2,"#ffffff","#2a4a8a");x.globalAlpha=1}
+  // folhas caindo
+  for(const l of LEAVES){const u=(tl/P*2+l.ph)%1;const lx=l.x0+u*90+Math.sin(u*TAU*3)*6,ly=l.y0+u*150;if(ly<300){x.fillStyle=l.c;px(lx,ly,2,1);px(lx+1,ly-1)}}
+  // grama balançando (cada folha é uma linha que pende com o vento)
+  for(const b of BLADES){const wv=Math.sin(w(3)*tl-b.x*.07+b.y*.05)*.5+Math.sin(w(1)*tl+b.ph)*.5;const lean=wv*(b.h/3);x.fillStyle=GC[b.c];for(let s=0;s<b.h;s++){const off=Math.round(lean*(s/b.h)*(s/b.h)*2);px(b.x+off,b.y-s,1,1)}}
+  // vagalumes / brilhos
+  for(const f of FIRE){const a=Math.sin(w(f.k*2)*tl+f.ph);if(a>.3){x.globalAlpha=(a-.3)/.7;x.fillStyle="#fff7a8";px(f.x+Math.sin(w(1)*tl+f.ph)*4,f.y+Math.cos(w(2)*tl+f.ph)*3,1,1);x.globalAlpha=1}}
+  // texto no topo
+  txt("SHHH...",136,40,2,"#ffffff",true,"#2a4a8a");
+  txt("O VEREDITO",136,60,1,"#ffffff",true,"#2a4a8a");txt("ACORDA EM",136,70,1,"#ffffff",true,"#2a4a8a");
+  txt("8/12",136,82,3,"#ffd447",true,"#8a4a00");
+  gc.clearRect(0,0,W,H);gc.drawImage(cv,0,0);
+}
+window.render=render;
+</script></body></html>

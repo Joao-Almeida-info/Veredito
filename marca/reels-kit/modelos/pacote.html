@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><body><script src="lib.js"></script><script>
+// "Abrindo pacote de raridade": 12 s. Pacote treme (0–1,3), rasga, 4 cartas sobem de raridade; a última é Lendária.
+const CART=[["578080","PUBG","COMUM","6,1","#C3C7CF"],["252490","Rust","RARO","8,7","#5AA9FF"],["739630","Phasmophobia","ÉPICO","9,4","#B98CFF"],["550","Left 4 Dead 2","LENDÁRIO","9,8","#FFB547"]];
+const TC=[2.0,3.9,5.8,8.3]; // quando cada carta vira
+function pacote(t){const ab=sm(1.25,1.6,t);if(ab>=1)return;const tre=t<1.25?Math.sin(t*60)*(4+t*10):0,cx=W/2+tre,cy=980;
+  x.save();x.globalAlpha=1-sm(1.5,1.7,t);x.translate(cx,cy);x.rotate(tre*.003);
+  const pw=520,ph=760;x.shadowColor="rgba(255,200,80,"+(.4+.4*Math.sin(t*12))+")";x.shadowBlur=80+60*t;
+  const g=x.createLinearGradient(-pw/2,-ph/2,pw/2,ph/2);g.addColorStop(0,"#2a1f6b");g.addColorStop(.5,"#6a2fb0");g.addColorStop(1,"#1d4fd8");x.fillStyle=g;rr(-pw/2,-ph/2,pw,ph,36);x.fill();x.shadowBlur=0;
+  // brilho holográfico passando
+  x.save();rr(-pw/2,-ph/2,pw,ph,36);x.clip();const hx=((t*1.6)%1.6-.3)*pw*1.6-pw/2;const hg=x.createLinearGradient(hx-120,0,hx+120,0);hg.addColorStop(0,"rgba(255,255,255,0)");hg.addColorStop(.5,"rgba(255,255,255,.45)");hg.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=hg;x.fillRect(-pw/2,-ph/2,pw,ph);x.restore();
+  x.lineWidth=6;x.strokeStyle="rgba(255,255,255,.55)";rr(-pw/2,-ph/2,pw,ph,36);x.stroke();
+  // aba de cima voando ao rasgar
+  T("VEREDITO",0,-40,86,{c:"#fff"});T("PACOTE DE RARIDADE",0,40,34,{f:"M",w:700,c:"#ffe7a8"});
+  T("?",0,230,150,{c:"rgba(255,255,255,.9)"});x.restore();
+  if(t>1.25){const u=sm(1.25,1.9,t);x.save();x.translate(W/2+u*260,cy-380-u*500);x.rotate(u*1.2);x.globalAlpha=1-u;x.fillStyle="#6a2fb0";rr(-260,-40,520,80,20);x.fill();x.restore()}}
+function carta(i,t){const [id,nome,rar,nota,cor]=CART[i],t0=TC[i],u=t-t0;if(u<-.6)return;
+  // chegando: sobe de baixo, de costas
+  const chega=eo((u+.6)/.6),vira=sm(0,.45,u),guard=i<3?sm(1.35,1.75,u):0;
+  // depois de vista, encolhe e vai para a fileira de cima (perto de onde o olho já está)
+  const fx=W/2+(i-1.5)*230,fy=470,cx=W/2+(fx-W/2)*guard,cy=1000+(1-chega)*900+(fy-1000)*guard,s=1-guard*.6;
+  const w=440*s,flip=Math.cos(vira*Math.PI);x.save();x.translate(cx,cy);x.scale(Math.abs(flip)<.02?.02:Math.abs(flip),1);
+  if(flip>0){x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=40;const g=x.createLinearGradient(-w/2,-w*.75,w/2,w*.75);g.addColorStop(0,"#1b1f2e");g.addColorStop(1,"#2c2350");x.fillStyle=g;rr(-w/2,-w*.75,w,w*1.5,26*s);x.fill();x.shadowBlur=0;
+    x.lineWidth=5;x.strokeStyle="rgba(255,255,255,.25)";x.stroke();T("V",0,0,140*s,{c:"rgba(255,255,255,.35)"});
+    if(i===3&&u<0){const k=sm(-.6,0,u);x.save();x.globalCompositeOperation="lighter";x.shadowColor="#FFB547";x.shadowBlur=90*k;x.strokeStyle="rgba(255,181,71,"+k+")";x.lineWidth=10;rr(-w/2,-w*.75,w,w*1.5,26*s);x.stroke();x.restore()}}
+  else{x.restore();desCapa(id,cx,cy,w,{glow:cor,gb:i===3?110:50,borda:cor,bw:10*s});x.save();x.translate(cx,cy);
+    // faixa da raridade embaixo da carta
+    const bh=92*s,by=w*.75-bh*.2;x.fillStyle=cor;rr(-w*.42,by-bh/2,w*.84,bh,bh/2);x.shadowColor=cor;x.shadowBlur=30;x.fill();x.shadowBlur=0;
+    T(rar+"  "+nota,0,by+2,46*s,{c:"#0b0d12",sh:false})}
+  x.restore();
+  if(guard<.2&&vira>.5){const lab=sm(.45,.7,u)*(1-sm(1.3,1.5,u));if(lab>0)T(nome,W/2,1420,68,{al:lab,w:800,st:12})}}
+function render(t){const fin=t>=8.3;fundo(t,fin?"rgba(255,170,60,.35)":"rgba(106,47,176,.42)",fin?"rgba(255,120,40,.25)":"rgba(29,79,216,.35)");
+  if(t>8.3)raios(t,W/2,1000,"#FFB547",.16*sm(8.3,8.6,t));
+  pacote(t);for(let i=0;i<4;i++)carta(i,t);
+  estouro(t,1.3,W/2,960,["#fff","#ffe7a8","#B98CFF","#5AA9FF"],80,14,5);
+  estouro(t,8.3,W/2,1000,["#FFB547","#fff3c4","#FF7A1A","#fff"],160,22,9);
+  if(t>8.3&&t<8.5){x.fillStyle="rgba(255,240,200,"+(1-sm(8.3,8.5,t))+")";x.fillRect(0,0,W,H)}
+  // gancho no quadro 0 e chamada no fim
+  const ga=1-sm(1.6,1.9,t);if(ga>0){T("Qual raridade o",W/2,300,78,{al:ga});pilula("SEU JOGO tira?",W/2,400,78,"#FFC83D",{al:ga})}
+  if(t>=7.6&&t<8.3){const k=Math.sin((t-7.6)*30)*.5+.5;T("...",W/2,1420,90,{al:.5+.5*k})}
+  if(t>9.6){const a=sm(9.6,10,t);T(dig("Comenta o seu jogo",9.6,t,30),W/2,1400,60,{al:a});T(dig("que eu digo a raridade",10.1,t,30),W/2,1475,60,{al:a,c:"#FFC83D"});marca(sm(10.6,11,t))}}
+window.render=render;window.pronto=precarrega(CART.map(c=>c[0]));
+</script></body>

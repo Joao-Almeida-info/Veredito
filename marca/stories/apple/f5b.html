@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/BigShoulders-Bold.ttf)}
+@font-face{font-family:I;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf)}
+@font-face{font-family:M;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:I,sans-serif;color:#111}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 1300px at 50% 45%,#ffffff 0%,#f6f7f9 60%,#eceef2 100%)}
+.st{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 45%}
+.w{position:absolute;left:540px;top:900px;width:0;height:0;transform-style:preserve-3d}
+.p3{position:absolute;transform-style:preserve-3d}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(20,24,40,.32),rgba(20,24,40,0))}
+/* notebook */
+#base{left:-500px;top:-330px;width:1000px;height:660px;border-radius:28px;background:linear-gradient(180deg,#e3e6eb,#b4b9c2);transform:rotateX(90deg);box-shadow:0 0 0 2px #9aa0a9 inset}
+#baseb{left:-500px;top:-330px;width:1000px;height:660px;border-radius:28px;background:linear-gradient(180deg,#c9cdd4,#9ea3ac);transform:translateY(22px) rotateX(90deg)}
+#lapside{left:-500px;top:0;width:1000px;height:22px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#cfd3d9,#8f949d);transform:translateZ(330px)}
+#kbd{position:absolute;left:90px;top:70px;width:820px;height:330px;border-radius:12px;background:#22252c;background-image:repeating-linear-gradient(90deg,transparent 0 58px,#3a3e47 58px 60px),repeating-linear-gradient(0deg,transparent 0 58px,#3a3e47 58px 60px)}
+#pad{position:absolute;left:330px;top:440px;width:340px;height:190px;border-radius:14px;background:linear-gradient(180deg,#d6d9de,#c0c4cb);box-shadow:0 0 0 2px #a3a8b0 inset}
+#lid{left:-500px;top:-660px;width:1000px;height:660px;transform-origin:50% 100%;transform-style:preserve-3d}
+#lidback{position:absolute;inset:0;border-radius:28px;background:linear-gradient(160deg,#eef0f3,#b0b5be);transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
+#lidback:after{content:"";position:absolute;left:470px;top:300px;width:60px;height:60px;border-radius:14px;background:rgba(31,99,230,.35)}
+#lidfront{position:absolute;inset:0;border-radius:28px;background:#0b0c10;backface-visibility:hidden;box-shadow:0 0 0 3px #a3a8b0}
+#scr{position:absolute;left:20px;top:20px;width:960px;height:600px;border-radius:12px;overflow:hidden;background:#000}
+#scr img{position:absolute;left:0;top:0;width:960px}
+#glow{position:absolute;inset:0;background:#000}
+/* celular */
+#phone{left:-215px;top:-465px;width:430px;height:930px;transform-style:preserve-3d}
+#pfront{position:absolute;inset:0;border-radius:72px;background:#0b0c10;box-shadow:0 0 0 5px #6f7480,0 0 0 9px #c9ccd2;backface-visibility:hidden;overflow:hidden}
+#pscr{position:absolute;left:16px;top:16px;width:398px;height:898px;border-radius:58px;overflow:hidden;background:#0d0f14}
+#pscr img{width:398px;position:absolute;left:0;top:0}
+#island{position:absolute;left:150px;top:30px;width:130px;height:38px;border-radius:20px;background:#000}
+#pback{position:absolute;inset:0;border-radius:72px;background:linear-gradient(150deg,#3f5fa8,#1b2a52);transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
+#pback:after{content:"";position:absolute;left:40px;top:40px;width:170px;height:170px;border-radius:44px;background:rgba(255,255,255,.12)}
+/* closes */
+#close{position:absolute;inset:0;overflow:hidden;perspective:1500px;display:none;background:radial-gradient(1100px 1300px at 50% 45%,#ffffff 0%,#f3f4f7 70%,#e9ebef 100%)}
+.dev{position:absolute;left:540px;top:960px;transform-origin:0 0;background:#0b0c10}
+/* tipografia */
+#t1{position:absolute;left:0;right:0;top:110px;text-align:center;font-family:H;font-size:200px;line-height:1;color:#111318;letter-spacing:.02em}
+#t2{position:absolute;left:0;right:0;top:330px;text-align:center;font-family:H;font-size:740px;line-height:.8;color:#1f63e6}
+#t3{position:absolute;left:0;right:0;top:1620px;text-align:center;font-family:H;font-size:200px;letter-spacing:.02em;color:#111318}
+#t4{position:absolute;left:0;right:0;top:1560px;text-align:center;font-size:46px;color:#1c1f26}
+#t5{position:absolute;left:0;right:0;top:1640px;text-align:center;font-family:M,monospace;font-size:38px;color:#1f63e6}
+#logo{position:absolute;left:50%;top:170px;width:420px;margin-left:-210px}
+.o{opacity:0}
+</style></head><body>
+<div id="bg"></div>
+<div id="t2" class="o">5</div>
+<div class="st" id="st1"><div class="w" id="w1">
+  <div class="sh" id="sh1" style="left:-650px;top:-260px;width:1300px;height:520px"></div>
+  <div class="sh" id="sh2" style="left:-330px;top:-160px;width:660px;height:320px"></div>
+</div></div>
+<div class="st" id="st2"><div class="w" id="w2">
+  <div class="p3" id="lap">
+    <div class="p3" id="baseb"></div><div class="p3" id="lapside"></div>
+    <div class="p3" id="base"><div id="kbd"></div><div id="pad"></div></div>
+    <div class="p3" id="lid"><div id="lidback"></div><div id="lidfront"><div id="scr"><img src="../carr/inicio-d.png"><div id="glow"></div></div></div></div>
+  </div>
+  <div class="p3" id="phone"><div id="pback"></div><div id="pfront"><div id="pscr"><img src="../carr/inicio-m.png"></div><div id="island"></div></div></div>
+</div></div>
+<div id="close">
+  <div id="cL" class="dev" style="width:2200px;height:1400px;border-radius:40px;box-shadow:0 0 0 6px #a3a8b0,0 90px 160px rgba(20,24,40,.28)">
+    <img src="../carr/inicio-d.png" style="position:absolute;left:32px;top:32px;width:2136px;height:1336px;border-radius:14px"></div>
+  <div id="cP" class="dev" style="width:900px;height:1940px;border-radius:150px;box-shadow:0 0 0 10px #6f7480,0 0 0 18px #c9ccd2,0 90px 160px rgba(20,24,40,.28)">
+    <img src="../carr/inicio-m.png" style="position:absolute;left:34px;top:34px;width:832px;border-radius:120px"><div style="position:absolute;left:330px;top:64px;width:240px;height:72px;border-radius:40px;background:#000"></div></div>
+</div>
+<div id="t1" class="o">FALTAM</div>
+<div id="t3" class="o">DIAS</div>
+<div id="t4" class="o">O Veredito abre terça, 8/12, à meia-noite</div>
+<div id="t5" class="o">vereditogame.com.br</div>
+<img id="logo" class="o" src="../logo/veredito-logo-texto-escuro.png">
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const u=(t,a,b)=>cl((t-a)/(b-a),0,1);
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eo=x=>1-Math.pow(1-x,3);
+const bk=x=>{const c=1.70158,d=c+1;return 1+d*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const L=(a,b,k)=>a+(b-a)*k;
+const sm=x=>x*x*(3-2*x);
+window.setT=function(t){
+  // ---------- câmera (só nos planos abertos) ----------
+  const K=[ // t, fx, fy, fz, d, rx, ry, sy
+    [0.0,   0,-250,  0,-1350,-16,  0, 960],
+    [2.45,  0,-280,  0, -750,-18,-12, 980],
+    [7.55,400,-300,  0, -950,-15,  4,1130],
+    [8.7, 400,-300,  0,-1250,-16,  6,1160],
+    [11.2,400,-300,  0,-1380,-16,  3,1160],
+    [12.8,400,-300,  0,-2000,-12,  0,1020]];
+  let i=0; while(i<K.length-2 && t>K[i+1][0]) i++;
+  const A=K[i],B=K[i+1],k=io(u(t,A[0],B[0])),V=A.map((v,j)=>L(v,B[j],k));
+  const [_,fx,fy,fz,d,rx,ry,sy]=V;
+  const R=new DOMMatrix(`rotateX(${rx}deg) rotateY(${ry}deg)`), F=R.transformPoint(new DOMPoint(fx,fy,fz));
+  const s=1800/(1800-d);
+  $('w1').style.transform=$('w2').style.transform=`translate3d(${-F.x}px,${-F.y+(sy-864)/s-36}px,${d-F.z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  // ---------- notebook voando ----------
+  const ent=eo(u(t,0,1.9)), bob=Math.sin(t*1.6)*14;
+  const lx=L(0,-60,u(t,7.5,8.7)), lyE=L(-150,0,u(t,11.2,12.8));
+  const ly=L(700,-260,ent)+bob+lyE*0, spin=L(70,-18,ent)+Math.sin(t*.7)*4;
+  $('lap').style.transform=`translate3d(${lx}px,${ly}px,${L(-200,0,ent)}px) rotateY(${spin}deg) rotateX(${L(25,4,ent)}deg) rotateZ(${L(-10,-3,ent)}deg)`;
+  $('lid').style.transform=`translateZ(-330px) rotateX(${L(-90,12,eo(u(t,.5,1.9)))}deg)`;
+  $('glow').style.opacity=1-u(t,1.2,2.0);
+  // ---------- celular voando ----------
+  const pe=eo(u(t,7.4,8.6)), pbob=Math.sin(t*1.9+1)*18;
+  $('phone').style.opacity=t<7.4?0:1;
+  $('phone').style.transform=`translate3d(${L(1300,700,pe)}px,${L(400,-420,pe)+pbob}px,${L(500,260,pe)}px) rotateY(${L(-200,-26,pe)+Math.sin(t*.8)*5}deg) rotateX(${L(20,6,pe)}deg) rotateZ(${L(-30,-9,pe)}deg)`;
+  // sombras no "chão" invisível, mais fracas quanto mais alto
+  $('sh1').style.transform=`translate3d(${lx}px,520px,0) rotateX(90deg) scale(${L(.5,1,ent)*(1-bob/400)})`;
+  $('sh1').style.opacity=L(.2,.8,ent);
+  $('sh2').style.transform=`translate3d(700px,520px,260px) rotateX(90deg)`;
+  $('sh2').style.opacity=pe*.7;
+  // ---------- closes: a câmera desliza ↗ pela tela ----------
+  const inL=t>=2.45&&t<5.0, inP=t>=5.0&&t<7.55;
+  $('close').style.display=(inL||inP)?'block':'none';
+  $('cL').style.display=inL?'block':'none'; $('cP').style.display=inP?'block':'none';
+  if(inL){ const e=sm(u(t,2.45,5.0));
+    $('cL').style.transform=`translate(${L(-500,-1700,e)}px,${L(-1050,-350,e)}px) rotateY(-18deg) rotateX(3deg)`; }
+  if(inP){ const e=sm(u(t,5.0,7.55));
+    $('cP').style.transform=`translate(${L(-300,-650,e)}px,${L(-1500,-450,e)}px) rotateY(16deg) rotateX(3deg) rotateZ(-4deg)`; }
+  const wb=Math.max(1-Math.abs(t-2.45)/.12,1-Math.abs(t-5.0)/.12,1-Math.abs(t-7.55)/.12,0);
+  $('st2').style.filter=$('close').style.filter=wb>0?`blur(${wb*10}px)`:'none';
+  // ---------- tipografia ----------
+  const s1=bk(u(t,8.6,8.95));
+  $('t1').style.opacity=u(t,8.6,8.65)*(1-u(t,11.2,11.6)); $('t1').style.transform=`translateY(${L(-80,0,s1)}px)`;
+  const s2=bk(u(t,9.0,9.45));
+  $('t2').style.opacity=u(t,9.0,9.1)*(1-u(t,11.2,11.6)); $('t2').style.transform=`scale(${L(2.0,1,s2)})`;
+  const s3=bk(u(t,9.5,9.9));
+  $('t3').style.opacity=u(t,9.5,9.6)*(1-u(t,11.2,11.6)); $('t3').style.transform=`translateY(${L(120,0,s3)}px)`;
+  $('t4').style.opacity=u(t,11.7,12.1); $('t5').style.opacity=u(t,11.9,12.3);
+  $('logo').style.opacity=u(t,11.5,11.9); $('logo').style.transform=`translateY(${L(40,0,eo(u(t,11.5,12.1)))}px)`;
+};
+setT(0);
+</script></body></html>

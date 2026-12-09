@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/BigShoulders-Bold.ttf)}
+@font-face{font-family:I;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf)}
+@font-face{font-family:IR;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf)}
+@font-face{font-family:M;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#07080C;color:#F2F3F5;font-family:I,sans-serif;position:relative}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#1F63E6 0,transparent 65%);opacity:.45;left:340px;top:520px;filter:blur(40px)}
+.str{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 70px)}
+.bar{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#FF4D5E,#FFB020,#F2F53B,#35E07A,#22C7FF,#6A6BFF,#D94DFF)}
+.top{position:absolute;left:72px;right:72px;top:62px;display:flex;align-items:center;gap:16px}
+.top b{font:800 42px I}.top span{margin-left:auto;font:700 26px M;color:#A8ADB8}
+.lg{width:56px;height:56px}
+.k{position:absolute;left:72px;top:170px;font:700 28px I;letter-spacing:7px;color:#7FA8FF;text-transform:uppercase}
+h1{position:absolute;left:72px;right:72px;top:212px;font:700 104px/.92 H;text-transform:uppercase;text-wrap:balance}
+h1 b{color:#FFB020;font-weight:700}
+.p{position:absolute;left:72px;right:72px;top:var(--py,440px);font:400 36px/1.35 IR;color:#C9CCD3}
+.desk{position:absolute;left:72px;top:var(--dy,560px);width:820px;border-radius:18px;overflow:hidden;background:#15171C;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 2px rgba(255,255,255,.08)}
+.desk .tb{height:38px;display:flex;align-items:center;gap:9px;padding:0 16px;background:#1C1F26}
+.desk .tb i{width:12px;height:12px;border-radius:50%;background:#3A3F4B}.desk .tb i:nth-child(1){background:#FF5F57}.desk .tb i:nth-child(2){background:#FEBC2E}.desk .tb i:nth-child(3){background:#28C840}
+.desk .tb u{margin-left:14px;flex:1;height:22px;border-radius:11px;background:#262A33;font:400 14px/22px IR;color:#8C92A0;text-decoration:none;padding-left:14px}
+.desk img{display:block;width:100%;height:var(--dh,512px);object-fit:cover;object-position:top}
+.phone{position:absolute;right:56px;top:var(--my,590px);width:290px;height:600px;border-radius:46px;padding:11px;background:#0d0e12;box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 3px #2A2D35}
+.phone img{display:block;width:100%;height:100%;border-radius:36px;object-fit:cover;object-position:top}
+.ft{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;font:400 22px IR;color:#6F7584}
+.ft b{font:700 26px M;color:#4C8DFF}
+.dots{position:absolute;left:72px;bottom:96px;display:flex;gap:10px}.dots i{width:12px;height:12px;border-radius:6px;background:#2C3040}.dots i.on{width:34px;background:#4C8DFF}
+.big{position:absolute;left:72px;right:72px;top:560px;font:700 60px/1.1 I}
+</style></head><body>
+<div class="glow"></div><div class="str"></div><div class="bar"></div>
+<div class="top"><svg class="lg" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="#1F63E6"/><path d="M7.5 14.5l4.5 4.5 8.5-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Veredito</b><span id="n"></span></div>
+<div class="k" id="k"></div><h1 id="t"></h1><div class="p" id="p"></div>
+<div class="desk" id="dk"><div class="tb"><i></i><i></i><i></i><u>vereditogame.com.br</u></div><img id="di"></div>
+<div class="phone" id="ph"><img id="mi"></div>
+<div class="dots" id="dots"></div>
+<div class="ft"><span id="nota">Telas reais do site · resenhas e tópicos de exemplo</span><b>vereditogame.com.br</b></div>
+<script>
+const S=[
+ {k:"Por dentro do site",t:"O <b>Veredito</b><br>no PC e no celular",p:"Resenhas de quem jogou, nota que vira raridade e o preço da Steam no mesmo lugar.",d:"inicio",m:"inicio",py:420},
+ {k:"Página do jogo",t:"Tudo do jogo<br>em <b>uma tela</b>",p:"Nota, raridade, classificação indicativa, preço na Steam e nos consoles.",d:"jogo",m:"jogo",py:420},
+ {k:"Promoções",t:"O desconto<br>que <b>vale</b>",p:"Preço antes e depois, e a nota do jogo pra decidir na hora.",d:"promo",m:"promo",py:420},
+ {k:"Ranking",t:"Os melhores<br>por <b>raridade</b>",p:"Filtre por gênero, preço, idade e jogos em português.",d:"ranking",m:"ranking",py:420},
+ {k:"Veredle",t:"Adivinha<br>o <b>jogo</b>",p:"Capa borrada, 6 chances e uma dica nova a cada erro. Jogo novo todo dia.",d:"veredle",m:"veredle",py:420},
+ {k:"Comunidade",t:"Conversa de<br><b>quem joga</b>",p:"Peça recomendação, tire dúvida e combine a próxima promoção.",d:"comunidade",m:"comunidade",py:420},
+ {k:"Abre 8/12",t:"Seu <b>Veredito</b><br>começa aqui",p:"",d:"inicio",m:"jogo",big:"Só 100 contas viram <span style='color:#FFB020'>Fundadoras</span>.<br>Link na bio 🌈",py:420}
+];
+const i=+new URLSearchParams(location.search).get("s")||0,s=S[i];
+document.getElementById("k").textContent=s.k;document.getElementById("t").innerHTML=s.t;document.getElementById("p").textContent=s.p;
+document.getElementById("n").textContent=(i+1)+"/"+S.length;
+document.getElementById("di").src=s.d+"-d.png";document.getElementById("mi").src=s.m+"-m.png";
+document.getElementById("dots").innerHTML=S.map((_,j)=>'<i class="'+(j===i?"on":"")+'"></i>').join("");
+document.documentElement.style.setProperty("--py",s.py+"px");
+if(s.big){const b=document.createElement("div");b.className="big";b.innerHTML=s.big;document.body.appendChild(b);document.documentElement.style.setProperty("--dy","760px");document.documentElement.style.setProperty("--dh","400px");document.documentElement.style.setProperty("--my","600px")}
+</script></body></html>

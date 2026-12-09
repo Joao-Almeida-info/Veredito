@@ -1,0 +1,20 @@
+# Endereços do app: todos entregam o mesmo index.html (o app mostra a página certa pelo endereço).
+# O Netlify procura primeiro um arquivo com o mesmo nome (sw.js, icon-192.png, robots.txt, sitemap.xml...).
+# Login com a Steam: a função do Supabase responde no próprio domínio (assim a Steam mostra vereditogame.com.br).
+/api/steam     https://gtcvzpzerpzlengywrwf.supabase.co/functions/v1/steam-login   200
+
+/resenhas      /                301
+/jogo/*        /index.html      200
+/ranking       /index.html      200
+/promocoes     /index.html      200
+/precos        /index.html      200
+/comunidade    /index.html      200
+/termos        /index.html      200
+/privacidade   /index.html      200
+
+# Arquivos do repositório que não são parte do site e não devem ficar públicos.
+/banco.sql     /404.html        404!
+/README.md     /404.html        404!
+/supabase/*    /404.html        404!
+/netlify/*     /404.html        404!
+/.gitignore    /404.html        404!

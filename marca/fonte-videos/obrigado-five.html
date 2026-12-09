@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/BigShoulders-Bold.ttf)}
+@font-face{font-family:I;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf)}
+@font-face{font-family:IR;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf)}
+@font-face{font-family:M;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07080C;color:#F2F3F5;font-family:I,sans-serif}
+body.feed{height:1350px}
+.glow{position:absolute;left:50%;top:var(--gy);width:820px;height:820px;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(#FF4D5E,#FFB020,#F2F53B,#35E07A,#22C7FF,#6A6BFF,#D94DFF,#FF4D5E);filter:blur(110px);opacity:.45}
+.str{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 70px)}
+.bar{position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(90deg,#FF4D5E,#FFB020,#F2F53B,#35E07A,#22C7FF,#6A6BFF,#D94DFF)}
+.top{position:absolute;left:88px;right:88px;top:var(--ty);display:flex;align-items:center;gap:20px}
+.top b{font:800 54px I}.top span{margin-left:auto;font:700 30px I;color:#A8ADB8;letter-spacing:3px}
+.lg{width:72px;height:72px}
+.c{position:absolute;left:0;right:0;top:var(--cy);text-align:center}
+.k{font:700 40px I;letter-spacing:10px;color:#A8ADB8}
+.t{font:700 190px/.88 H;text-transform:uppercase;margin-top:22px}
+.t b{background:linear-gradient(90deg,#FF4D5E,#FFB020,#35E07A,#22C7FF,#D94DFF);-webkit-background-clip:text;color:transparent}
+.ring{width:330px;height:330px;margin:60px auto 0;border-radius:50%;padding:22px;background:conic-gradient(#FF4D5E,#FFB020,#F2F53B,#35E07A,#22C7FF,#6A6BFF,#D94DFF,#FF4D5E);box-shadow:0 0 90px rgba(255,176,32,.35)}
+.av{width:100%;height:100%;border-radius:50%;background:#3E7BFA;display:grid;place-items:center;border:10px solid #07080C}
+.nm{font:800 96px I;margin-top:46px}
+.badges{display:flex;justify-content:center;gap:18px;margin-top:28px}
+.bd{padding:14px 30px;border-radius:999px;font:700 36px M}
+.b1{background:#FFB020;color:#1a1200}.b2{background:#1F2433;border:3px solid #D94DFF;color:#F2B6FF}
+.p{font:400 46px/1.38 IR;color:#D5D8E0;margin:52px auto 0;max-width:860px}
+.p b{color:#fff;font-family:I}
+.tag{position:absolute;left:88px;right:88px;top:var(--sy);height:150px;border:4px dashed rgba(255,255,255,.18);border-radius:30px;display:grid;place-items:center;font:400 34px IR;color:rgba(255,255,255,.35)}
+.ft{position:absolute;left:88px;right:88px;bottom:var(--fb);display:flex;justify-content:space-between;align-items:center;border-top:2px solid #2C2F36;padding-top:40px}
+.ft span{font:400 34px IR;color:#A8ADB8}.ft b{font:700 44px M;color:#4C8DFF}
+body.feed .t{font-size:124px}body.feed .k{font-size:32px}body.feed .ft{padding-top:28px}body.feed .ring{width:200px;height:200px;margin-top:30px;padding:14px}body.feed .av svg{width:90px;height:90px}body.feed .av{border-width:7px}
+body.feed .nm{font-size:64px;margin-top:18px}body.feed .badges{margin-top:16px}body.feed .bd{font-size:28px;padding:10px 24px}body.feed .p{font-size:38px;margin-top:22px}body.feed .tag{display:none}
+</style></head><body>
+<div class="glow"></div><div class="str"></div><div class="bar"></div>
+<div class="top"><svg class="lg" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="#1F63E6"/><path d="M7.5 14.5l4.5 4.5 8.5-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Veredito</b><span>FUNDADORES</span></div>
+<div class="c">
+ <div class="k">CHEGOU A</div>
+ <div class="t">Fundadora<br><b>#002</b></div>
+ <div class="ring"><div class="av" style="background:url(five-av.jpg) center/122% no-repeat"></div></div>
+ <div class="nm">elfive</div>
+ <div class="badges"><div class="bd b1">FUNDADORA</div><div class="bd b2">CRIADORA</div></div>
+ <div class="p"><b>Obrigado, Five! 💙</b><br>A vaga #002 é sua pra sempre.</div>
+</div>
+
+<div class="ft"><span>Restam 98 vagas<br>Abre 8/12</span><b>vereditogame.com.br</b></div>
+<script>
+const f=new URLSearchParams(location.search).get("f");const s=document.documentElement.style;
+if(f){document.body.classList.add("feed");s.setProperty("--gy","560px");s.setProperty("--ty","70px");s.setProperty("--cy","170px");s.setProperty("--sy","0");s.setProperty("--fb","50px")}
+else{s.setProperty("--gy","900px");s.setProperty("--ty","100px");s.setProperty("--cy","260px");s.setProperty("--sy","1500px");s.setProperty("--fb","110px")}
+</script></body></html>

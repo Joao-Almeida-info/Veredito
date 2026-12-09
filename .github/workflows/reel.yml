@@ -1,0 +1,29 @@
+name: Fabrica de reels
+on:
+  push:
+    branches: [main]
+    paths: ['marca/reels-kit/fila/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: reels, cancel-in-progress: false }
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy pillow
+          cd marca/reels-kit && npm init -y >/dev/null && npm i -s playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Gravar
+        run: node marca/reels-kit/fazer.js
+      - name: Publicar
+        run: |
+          rm -rf marca/reels-kit/node_modules marca/reels-kit/package*.json
+          git config user.name "Equipe Veredito"; git config user.email "vereditoequipe@gmail.com"
+          git add -A marca && git commit -m "Reel automático gravado" && git push || echo "nada para publicar"

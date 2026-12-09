@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/BigShoulders-Bold.ttf)}
+@font-face{font-family:I;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf)}
+@font-face{font-family:IR;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf)}
+@font-face{font-family:M;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:I,sans-serif;color:#111}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 1300px at 50% 45%,#ffffff 0%,#f5f6f8 60%,#e9ebef 100%)}
+canvas{position:absolute;left:0;top:0}
+.tx{position:absolute;left:0;right:0;text-align:center;z-index:2}
+#t2{z-index:0}
+#logo{z-index:2}
+.H{font-family:H;line-height:.9;letter-spacing:.02em;color:#111318}
+#t1{top:170px;font-size:200px}
+#t2{top:370px;font-size:600px;line-height:.8;color:#1f63e6}
+#t3{top:820px;font-size:170px}
+#t4{top:1330px;font-size:46px;color:#1c1f26}
+#t5{top:1405px;font-family:M,monospace;font-size:38px;color:#1f63e6}
+#logo{position:absolute;left:50%;top:170px;width:420px;margin-left:-210px}
+.o{opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"/libs/three/build/three.module.js","three/addons/":"/libs/three/examples/jsm/"}}</script>
+</head><body>
+<div id="bg"></div>
+<style>
+#rel{position:absolute;inset:0;z-index:5;background:radial-gradient(1100px 1300px at 50% 45%,#fff 0%,#f5f6f8 60%,#e9ebef 100%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#hora{font-family:M,monospace;font-size:220px;color:#111318;letter-spacing:-.02em}
+#dia{font-family:I;font-size:56px;color:#5a5f6b;margin-top:20px}
+#flash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0}
+#ab1{top:170px;font-size:260px;color:#1f63e6}
+#ab2{top:470px;font-size:60px;font-family:I;color:#111318}
+#ab3{top:560px;font-size:56px;font-family:M,monospace;color:#1f63e6}
+</style>
+<div id="cv-ref"></div>
+<div id="rel"><div id="hora">23:59:57</div><div id="dia">terça, 8 de dezembro</div></div>
+<div id="flash"></div>
+<div id="ab1" class="tx H o">ABRIMOS!</div>
+<div id="ab2" class="tx o">Os 100 primeiros viram Fundadores</div>
+<div id="ab3" class="tx o">link na bio</div>
+<div id="t4" class="tx o">Resenhas, notas e promoções de quem joga</div>
+<div id="t5" class="tx o">vereditogame.com.br</div>
+<img id="logo" class="o" src="../logo/veredito-logo-texto-escuro.png">
+<script type="module">
+import {THREE,C,tex,texM,lap,lidP,scr,ph,pscr,shL,shP,u,io,eo,sm,L,V3,D,camOrbit,camGlide,FLOOR,render} from './base3d.js';
+scr.material.map=tex('../carr/inicio-d.png'); pscr.material.map=texM('../carr/inicio-m.png');
+const $=id=>document.getElementById(id);
+window.setT=function(t){
+  const r=t<3.5; $('rel').style.display=r?'flex':'none';
+  $('hora').textContent=t<1?'23:59:57':t<2?'23:59:58':t<3?'23:59:59':'00:00:00'; $('hora').style.color=t>=3?'#1f63e6':'#111318';
+  $('flash').style.opacity=Math.max(0,1-Math.abs(t-3.5)/.3);
+  const bob=Math.sin(t*1.5)*.3, ent=eo(u(t,3.4,4.8));
+  lap.position.set(-2,L(-25,0,ent)+bob,0); lap.rotation.set(D(6),D(L(-90,18,ent)+Math.sin(t*.7)*3),D(2)); lidP.rotation.x=D(L(80,-14,eo(u(t,3.5,5.0))));
+  ph.visible=t>=8.4; ph.position.set(19,3+Math.sin(t*1.9+1)*.4,9); ph.rotation.set(D(-6),D(-24),D(-9));
+  shL.position.set(-2,FLOOR,0); shL.material.opacity=.7*ent; shP.position.set(19,FLOOR,9); shP.material.opacity=ph.visible?.6:0;
+  if(t<3.0) camOrbit(V3(0,4,0),200,14,0,0);
+  else if(t<6.0) camOrbit(V3(0,5,0),L(190,150,io(u(t,3,6))),14,L(-20,-10,u(t,3,6)),0);
+  else if(t<8.4) camGlide(scr,-8,-5,8,5,50,-16,-6,sm(u(t,6,8.4)));
+  else if(t<10.2) camGlide(pscr,-1.2,-3.8,1.2,3.8,25,8,-3.5,sm(u(t,8.4,10.2)));
+  else if(t<13) camOrbit(V3(5,5,4),L(205,215,u(t,10.2,13)),15,L(6,10,u(t,10.2,13)),.22);
+  else camOrbit(V3(5,5,4),L(260,270,u(t,13,15)),12,L(0,2,u(t,13,15)),-.02);
+  render();
+  const out=t<13?1:0;
+  $('ab1').style.opacity=(t>=10.2?1:0)*out; $('ab2').style.opacity=(t>=10.8?1:0)*out; $('ab3').style.opacity=(t>=11.4?1:0)*out;
+  const e=t>=13?1:0; $('logo').style.opacity=e; $('t4').style.opacity=e; $('t5').style.opacity=t>=13.5?1:0;
+};
+THREE.DefaultLoadingManager.onLoad=()=>{setT(0);window.pronto=true;};
+</script></body></html>

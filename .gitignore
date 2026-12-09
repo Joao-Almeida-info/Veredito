@@ -1,0 +1,9 @@
+.env
+.env.*
+*.local
+node_modules/
+.DS_Store
+dist/
+
+# capas baixadas da Steam pela fábrica de reels (não versionar)
+marca/reels-kit/c/*.jpg

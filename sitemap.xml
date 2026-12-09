@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plano B: o Netlify troca este arquivo pela lista completa de jogos (netlify/edge-functions/site.js). Só vale se essa função estiver fora do ar. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vereditogame.com.br/</loc></url>
+  <url><loc>https://vereditogame.com.br/ranking</loc></url>
+  <url><loc>https://vereditogame.com.br/promocoes</loc></url>
+  <url><loc>https://vereditogame.com.br/precos</loc></url>
+  <url><loc>https://vereditogame.com.br/comunidade</loc></url>
+  <url><loc>https://vereditogame.com.br/termos</loc></url>
+  <url><loc>https://vereditogame.com.br/privacidade</loc></url>
+</urlset>

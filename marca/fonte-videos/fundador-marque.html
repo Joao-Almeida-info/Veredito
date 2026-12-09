@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/BigShoulders-Bold.ttf)}
+@font-face{font-family:I;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf)}
+@font-face{font-family:IR;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf)}
+@font-face{font-family:M;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#07080C;color:#F2F3F5;font-family:I,sans-serif;position:relative}
+.glow{position:absolute;left:800px;top:820px;width:760px;height:760px;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(#FF4D5E,#FFB020,#F2F53B,#35E07A,#22C7FF,#6A6BFF,#D94DFF,#FF4D5E);filter:blur(120px);opacity:.42}
+.str{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 70px)}
+.bar{position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(90deg,#FF4D5E,#FFB020,#F2F53B,#35E07A,#22C7FF,#6A6BFF,#D94DFF)}
+.top{position:absolute;left:80px;right:80px;top:70px;display:flex;align-items:center;gap:18px}
+.top b{font:800 50px I}.top span{margin-left:auto;font:700 28px I;color:#A8ADB8;letter-spacing:3px}
+.lg{width:66px;height:66px}
+h1{position:absolute;left:80px;right:80px;top:180px;font:700 114px/.9 H;text-transform:uppercase}
+h1 b{background:linear-gradient(90deg,#FF4D5E,#FFB020,#35E07A,#22C7FF,#D94DFF);-webkit-background-clip:text;color:transparent}
+.steps{position:absolute;left:80px;top:470px;width:530px;display:grid;gap:32px}
+.s{display:flex;gap:24px;align-items:flex-start}
+.n{flex:none;width:74px;height:74px;border-radius:20px;background:#F2F3F5;color:#07080C;font:700 48px H;display:grid;place-items:center}
+.s p{font:400 37px/1.3 IR;color:#D5D8E0;padding-top:6px}.s p b{font-family:I;color:#fff}
+.hl{color:#FFB020!important}
+.card{position:absolute;left:640px;top:440px;width:380px;border-radius:34px;overflow:hidden;transform:rotate(5deg);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.08)}
+.card img{display:block;width:100%}
+.stk{position:absolute;left:600px;top:1020px;transform:rotate(-6deg);background:#fff;color:#07080C;font:700 40px I;padding:16px 28px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.stk i{font-style:normal;background:linear-gradient(90deg,#FF4D5E,#D94DFF);-webkit-background-clip:text;color:transparent}
+.ft{position:absolute;left:80px;right:80px;bottom:60px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid #2C2F36;padding-top:30px}
+.ft span{font:400 32px IR;color:#A8ADB8}.ft b{font:700 40px M;color:#4C8DFF}
+</style></head><body>
+<div class="glow"></div><div class="str"></div><div class="bar"></div>
+<div class="top"><svg class="lg" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="#1F63E6"/><path d="M7.5 14.5l4.5 4.5 8.5-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Veredito</b><span>FUNDADORES</span></div>
+<h1>Virou Fundador?<br><b>Mostra pra galera</b></h1>
+<div class="steps">
+<div class="s"><div class="n">1</div><p><b>Abre o seu perfil</b> no Veredito</p></div>
+<div class="s"><div class="n">2</div><p>Toca em <b>"Compartilhar meu cartão de Fundador"</b></p></div>
+<div class="s"><div class="n">3</div><p><b>Posta nos stories</b> e marca <b class="hl">@vereditogame_</b></p></div>
+<div class="s"><div class="n">4</div><p>A gente <b>reposta</b> e você entra no destaque <b>Fundadores</b> 🌈</p></div>
+</div>
+<div class="card"><img src="/home/claude/veredito/marca/destaques/exemplo-cartao-fundador.png"></div>
+<div class="stk"><i>@vereditogame_</i></div>
+<div class="ft"><span>Só 100 vão ter</span><b>vereditogame.com.br</b></div>
+</body></html>

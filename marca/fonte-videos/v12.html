@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;image-rendering:pixelated}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 3px,transparent 3px 6px);pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.75) 100%);pointer-events:none}
+#glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.35;filter:blur(14px)}
+</style></head><body>
+<canvas id="c" width="180" height="320"></canvas>
+<canvas id="glow" width="180" height="320" style="width:1080px;height:1920px"></canvas>
+<div id="scan"></div><div id="vig"></div>
+<script>
+// fonte 5x7 desenhada à mão
+const F={A:"01110100011000111111100011000110001",B:"11110100011000111110100011000111110",C:"01110100011000010000100001000101110",D:"11110100011000110001100011000111110",E:"11111100001000011110100001000011111",F:"11111100001000011110100001000010000",G:"01110100011000010111100011000101111",H:"10001100011000111111100011000110001",I:"01110001000010000100001000010001110",J:"00111000100001000010000101001001100",K:"10001100101010011000101001001010001",L:"10000100001000010000100001000011111",M:"10001110111010110101100011000110001",N:"10001100011100110101100111000110001",O:"01110100011000110001100011000101110",P:"11110100011000111110100001000010000",Q:"01110100011000110001101011001001101",R:"11110100011000111110101001001010001",S:"01111100001000001110000010000111110",T:"11111001000010000100001000010000100",U:"10001100011000110001100011000101110",V:"10001100011000110001100010101000100",W:"10001100011000110101101011010101010",X:"10001100010101000100010101000110001",Y:"10001100010101000100001000010000100",Z:"11111000010001000100010001000011111",
+"0":"01110100011001110101110011000101110","1":"00100011000010000100001000010001110","2":"01110100010000100010001000100011111","3":"11111000100010000010000011000101110","4":"00010001100101010010111110001000010","5":"11111100001111000001000011000101110","6":"00110010001000011110100011000101110","7":"11111000010001000100010000100001000","8":"01110100011000101110100011000101110","9":"01110100011000101111000010001001100",
+" ":"00000000000000000000000000000000000",">":"01000001000001000001000100010001000","/":"00001000100001000100010000100010000",":":"00000011000110000000011000110000000",".":"00000000000000000000000000110001100","#":"01010010101111101010111110101001010","?":"01110100010000100010001000000000100","!":"00100001000010000100001000000000100","-":"00000000000000011111000000000000000","+":"00000001000010011111001000010000000","_":"00000000000000000000000000000011111","%":"11001110100001000100010000101110011"};
+const cv=document.getElementById("c"),x=cv.getContext("2d"),gc=document.getElementById("glow").getContext("2d");x.imageSmoothingEnabled=false;
+const W=180,H=320,Y="#FFD447",CY="#38E1FF",PK="#FF4FA3",GR="#4BD887",WH="#F4F4F8",BG="#0a0d1c";
+function txt(s,px,py,sc,col,center,sh){s=String(s).toUpperCase();const w=s.length*6*sc-sc;let x0=center?Math.round(px-w/2):px;
+  if(sh){txt(s,(center?px:px)+sc,py+sc,sc,sh,center)}
+  x.fillStyle=col;for(const ch of s){const g=F[ch]||F[" "];for(let i=0;i<35;i++)if(g[i]==="1")x.fillRect(x0+(i%5)*sc,py+Math.floor(i/5)*sc,sc,sc);x0+=6*sc}}
+function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+const st=(()=>{const r=rnd(7);return Array.from({length:70},()=>[Math.floor(r()*W),Math.floor(r()*H),r()<.2?2:1,r()])})();
+const IM={};["elden","hades","stardew","terraria","hollow","celeste","bg3","w3","cp","balatro"].forEach(n=>{const i=new Image();i.src="../img/"+n+".jpg";IM[n]=i});
+function cover(n,px,py,w,h){const i=IM[n];if(i&&i.complete){x.drawImage(i,0,0,i.naturalWidth,i.naturalHeight,px,py,w,h)}x.fillStyle=WH;x.fillRect(px-1,py-1,w+2,1);x.fillRect(px-1,py+h,w+2,1);x.fillRect(px-1,py,1,h);x.fillRect(px+w,py,1,h)}
+// cobertura em pixels grandes: desenha a capa num canvas pequeno e amplia
+const sm=document.createElement("canvas");sm.width=12;sm.height=18;const smx=sm.getContext("2d");
+function pcover(n,px,py,w,h,res){const i=IM[n];if(!(i&&i.complete))return;sm.width=res;sm.height=Math.round(res*1.5);smx.imageSmoothingEnabled=true;smx.drawImage(i,0,0,sm.width,sm.height);x.drawImage(sm,0,0,sm.width,sm.height,px,py,w,h);x.fillStyle=WH;x.fillRect(px-1,py-1,w+2,1);x.fillRect(px-1,py+h,w+2,1);x.fillRect(px-1,py,1,h);x.fillRect(px+w,py,1,h)}
+const blink=(t,f)=>Math.floor(t*f)%2===0;
+const LV=[["NOTA COM","RARIDADE","elden",Y],["AVISO DE","PROMOCAO","stardew",GR],["ADIVINHA","O JOGO","hollow",CY],["SUA","TIER LIST","bg3",PK]];
+function render(t){
+  x.setTransform(1,0,0,1,0,0);x.fillStyle="#000";x.fillRect(0,0,W,H);
+  // tremida
+  let sx=0,sy=0;for(const [a,amp] of [[8.4,5],[2.05,2],[13.2,3]]){if(t>=a&&t<a+.35){const k=1-(t-a)/.35;sx=Math.round(Math.sin(t*90)*amp*k);sy=Math.round(Math.cos(t*77)*amp*k)}}
+  x.setTransform(1,0,0,1,sx,sy);
+  // ligar o CRT
+  if(t<.6){const u=t/.6;x.fillStyle=WH;const hh=Math.max(1,Math.round(H*Math.max(0,(u-.35)/.65))),ww=Math.round(W*Math.min(1,u/.35));x.fillRect((W-ww)/2,(H-hh)/2,ww,hh);post(t);return}
+  // desligar no fim
+  if(t>=17.3){const u=Math.min(1,(t-17.3)/.5);x.fillStyle=WH;const hh=Math.max(1,Math.round(H*(1-Math.min(1,u/.5)))),ww=Math.max(2,Math.round(W*(1-Math.max(0,(u-.5)/.5))));if(u<1)x.fillRect((W-ww)/2,(H-hh)/2,ww,hh);post(t);return}
+  x.fillStyle=BG;x.fillRect(0,0,W,H);
+  // estrelas rolando
+  for(const s of st){const yy=Math.floor((s[1]+t*(s[2]===2?40:18))%H);x.fillStyle=s[3]<.5?"#3a4170":"#8890c0";x.fillRect(s[0],yy,s[2],s[2])}
+  // moldura do fliperama
+  x.fillStyle="#1d2550";x.fillRect(4,4,W-8,2);x.fillRect(4,H-6,W-8,2);x.fillRect(4,4,2,H-8);x.fillRect(W-6,4,2,H-8);
+  if(t<2.6){ // tela de título
+    txt("VEREDITO",90,78,3,Y,true,"#c0392b");
+    txt("GAME",90,108,2,CY,true);
+    for(let i=0;i<3;i++){x.fillStyle=[Y,CY,PK][i];x.fillRect(30+i*40,132,40,3)}
+    const cy=Math.min(200,120+Math.pow(Math.max(0,t-1.4)/.65,2)*80);
+    if(t>=1.4&&t<2.05){x.fillStyle=Y;x.fillRect(84,cy,12,12);x.fillStyle="#b8860b";x.fillRect(88,cy+2,4,8)}
+    x.fillStyle="#2b3366";x.fillRect(80,212,20,4);
+    if(t<2.05){if(blink(t,3))txt("INSIRA FICHA",90,234,2,WH,true)}
+    else{txt("CREDITO 01",90,234,2,GR,true);txt("+1",90,190,2,Y,true)}
+  }else if(t<6.6){ // escolha a fase
+    txt("ESCOLHA",90,16,2,WH,true);txt("A FASE",90,34,2,WH,true);
+    const sel=Math.max(0,Math.min(3,Math.floor((t-3.0)/.85)));
+    LV.forEach((l,i)=>{const yy=62+i*62,on=t>=3.0&&i===sel;
+      x.fillStyle=on?"#1e2a5a":"#121733";x.fillRect(10,yy,160,54);
+      if(on){x.fillStyle=l[3];x.fillRect(10,yy,160,2);x.fillRect(10,yy+52,160,2);x.fillRect(10,yy,2,54);x.fillRect(168,yy,2,54)}
+      pcover(l[2],18,yy+6,28,42,on?14:8);
+      txt(l[0],54,yy+14,1,on?WH:"#8890c0");txt(l[1],54,yy+26,2,on?l[3]:"#5a6190");
+      if(on&&blink(t,6))txt(">",2,yy+22,1,l[3])});
+
+  }else if(t<10.2){ // carregando e contagem
+    if(t<8.4){txt("CARREGANDO",90,110,2,WH,true);const p=Math.max(0,Math.min(1,(t-6.8)/1.5));x.fillStyle="#2b3366";x.fillRect(20,140,140,14);const n=Math.floor(p*17);for(let i=0;i<n;i++){x.fillStyle=i<6?GR:i<12?Y:PK;x.fillRect(23+i*8,143,6,8)}
+      txt(Math.floor(p*100)+"%",90,166,2,CY,true);txt("ABERTURA",90,210,1,"#8890c0",true)}
+    else{const k=Math.min(1,(t-8.4)/.15);txt("FALTAM",90,58,3,WH,true);const sc=k<1?12:9;txt("13",90,sc===12?100:110,sc,Y,true,"#c0392b");txt("DIAS",90,190,4,CY,true);
+      if(t>=9.0)txt("PARA O VEREDITO ABRIR",90,236,1,"#8890c0",true)}
+  }else if(t<13.6){ // recordes = fundadores
+    txt("FUNDADORES",90,22,2,Y,true);txt("SO 100 VAGAS",90,42,1,PK,true);
+    const nm=["???","???","???","???","???"];
+    for(let i=0;i<5;i++){const yy=70+i*24,c=[Y,WH,WH,WH,WH][i];txt("#"+String(i+1).padStart(3,"0"),24,yy,2,c);
+      if(i===0){const L="ABCDEFGHIJKLMNOPQRSTUVWXYZ";const ch=L.at(Math.floor(t*12)%26);txt(ch+(blink(t,4)?"_":" ")+" ",108,yy,2,CY)}else txt(nm.at(i),108,yy,2,"#5a6190")}
+    txt(". . .",90,196,2,"#5a6190",true);txt("#100",24,218,2,WH);txt("???",108,218,2,"#5a6190");
+    if(t>=11.6&&blink(t,3))txt("SEU NOME AQUI?",90,252,2,CY,true);
+  }else{ // aperte start
+    txt("APERTE START",90,46,2,WH,true);
+    txt("8/12",90,80,6,Y,true,"#c0392b");
+    if(blink(t,2.5))txt("PRESS START",90,140,1,CY,true);
+    txt("VEREDITOGAME",90,162,2,WH,true);txt(".COM.BR",90,182,2,CY,true);
+    const hs=["elden","hades","stardew","hollow","bg3","celeste","w3","balatro","cp","terraria"];
+    for(let i=0;i<6;i++){const n=hs.at((i+Math.floor(t*2))%hs.length);pcover(n,14+i*27,282,22,33,10)}
+  }
+  post(t);
+}
+function post(t){gc.clearRect(0,0,W,H);gc.drawImage(cv,0,0);}
+window.render=render;
+</script></body></html>

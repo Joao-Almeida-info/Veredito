@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><body><script src="lib.js"></script><script>
+// "Escolhe um: rodada impossível": 11 s. 5 duelos de 1,7 s cada, cada vez mais difíceis; no fim, comenta as 5 letras.
+const D=[["730","CS2","578080","PUBG"],["252490","Rust","346110","ARK"],["739630","Phasmophobia","381210","Dead by Daylight"],["489830","Skyrim","377160","Fallout 4"],["374320","Dark Souls III","2358720","Black Myth: Wukong"]];
+const T0=0,DU=1.75,FIM=T0+DU*5; // 8,75 s
+function duelo(i,t){const u=t-(T0+i*DU);if(u<-.25||u>DU+.2)return;const [a,na,b,nb]=D[i];
+  const ent=eo((u+.25)/.35),sai=sm(DU-.1,DU+.2,u),dx=(1-ent)*600+sai*-60;
+  const al=1-sai;x.save();x.globalAlpha=al;
+  desCapa(a,W*.27-dx,1000,410,{rot:-.05,glow:"rgba(255,77,94,.6)",gb:50,borda:"#FF4D5E",bw:8});
+  desCapa(b,W*.73+dx,1000,410,{rot:.05,glow:"rgba(34,199,255,.6)",gb:50,borda:"#22C7FF",bw:8});
+  x.restore();
+  T(na,W*.27-dx,1420,na.length>12?40:52,{al:al,st:10});T(nb,W*.73+dx,1420,nb.length>12?40:52,{al:al,st:10});
+  T("A",W*.27-dx,700,70,{c:"#FF4D5E",al:al,st:10});T("B",W*.73+dx,700,70,{c:"#22C7FF",al:al,st:10});
+  // tempo da rodada: barra que esvazia
+  const f=1-cl(u/DU,0,1);x.save();x.globalAlpha=al;rr(W/2-300,1495,600,14,7);x.fillStyle="rgba(255,255,255,.15)";x.fill();rr(W/2-300,1495,600*f,14,7);const g=x.createLinearGradient(W/2-300,0,W/2+300,0);g.addColorStop(0,"#FF4D5E");g.addColorStop(1,"#22C7FF");x.fillStyle=g;x.fill();x.restore()}
+function raio(t){// divisória RGB em zigue-zague, tremendo
+  const cores=["#FF4D5E","#FFB020","#F2F53B","#35E07A","#22C7FF","#6A6BFF","#D94DFF"];x.save();x.lineWidth=10;x.lineJoin="round";x.shadowBlur=30;
+  const r=rnd(Math.floor(t*12)+3);const pts=[];for(let y=600;y<=1480;y+=55)pts.push([W/2+(r()-.5)*40,y]);
+  const g=x.createLinearGradient(0,600,0,1480);cores.forEach((c,k)=>g.addColorStop(k/(cores.length-1),c));x.strokeStyle=g;x.shadowColor="#fff";x.beginPath();pts.forEach((p,k)=>k?x.lineTo(...p):x.moveTo(...p));x.stroke();x.restore();
+  const pul=1+.08*Math.sin(t*14);x.save();x.translate(W/2,1000);x.scale(pul,pul);x.beginPath();x.arc(0,0,72,0,TAU);x.fillStyle="#07080c";x.fill();x.lineWidth=6;x.strokeStyle="#fff";x.stroke();T("VS",0,4,58,{sh:false});x.restore()}
+function render(t){fundo(t,"rgba(255,77,94,.30)","rgba(34,199,255,.30)");
+  if(t<FIM+.1){raio(t);for(let i=0;i<5;i++)duelo(i,t);
+    const rd=Math.min(4,Math.floor(Math.max(0,t-T0)/DU));
+    T("SÓ PODE UM",W/2,300,104,{st:14});pilula("RODADA "+(rd+1)+" de 5",W/2,420,46,"#FFC83D")}
+  else{const a=sm(FIM,FIM+.3,t);
+    T("Comenta suas",W/2,560,86,{al:a,st:12});T("5 letras",W/2,665,86,{al:a,c:"#FFC83D",st:12});
+    const ex="ABBAB";for(let k=0;k<5;k++){const ap=back((t-FIM-.3-k*.12)/.35);if(ap<=0)continue;const X=W/2+(k-2)*150;x.save();x.translate(X,960);x.scale(ap,ap);rr(-60,-70,120,140,22);x.fillStyle=ex[k]==="A"?"#FF4D5E":"#22C7FF";x.shadowColor=x.fillStyle;x.shadowBlur=30;x.fill();x.restore();T(ex[k],X,964,80,{sh:false,al:Math.min(1,ap)})}
+    T(dig("e manda pro seu duo:",FIM+1.0,t,30),W/2,1210,54,{al:a});T(dig("vocês combinam?",FIM+1.6,t,30),W/2,1285,54,{al:a,c:"#22C7FF"});marca(sm(FIM+1.6,FIM+2,t))}}
+window.render=render;window.pronto=precarrega(D.flatMap(d=>[d[0],d[2]]));
+</script></body>

@@ -1,0 +1,19 @@
+Copyright (c) 2026 Equipe Veredito. Todos os direitos reservados.
+
+Este repositório é público para quem quiser conhecer e aprender com o projeto. Isso não
+dá permissão para copiar, modificar, distribuir, hospedar ou usar este código, a marca
+Veredito, os textos ou as artes, no todo ou em parte, sem autorização por escrito da
+Equipe Veredito (vereditoequipe@gmail.com).
+
+Exceções, que seguem as próprias licenças:
+- vendor/supabase-js: licença MIT (Supabase).
+- Fontes Bricolage Grotesque, Instrument Sans e JetBrains Mono (marca/reels-kit/*.ttf):
+  SIL Open Font License 1.1.
+- Nomes, capas, imagens e trailers de jogos pertencem às respectivas empresas e são
+  exibidos a partir da Steam apenas para identificar cada jogo.
+
+---
+
+Copyright (c) 2026 Equipe Veredito. All rights reserved. This repository is public for
+reference only. No permission is granted to copy, modify, distribute or use this code,
+brand or artwork without written permission.

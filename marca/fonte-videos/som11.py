@@ -1,0 +1,11 @@
+import sys;sys.path.insert(0,'.')
+from trilha import *
+M=Mix(17.5)
+M.add(boom(.7),.3)
+M.music('am',112,start_beat=4,pluck_from=4,c=.22)
+for k in range(17):M.add(tick(1500+k*40,.12),.6+2.3*(1-(1-(k+1)/17)**(1/3)))
+M.add(boom(1.0),2.9);M.add(shimmer(.4),2.9)
+for a in [4.0,5.3,6.6,7.9]:M.add(whoosh(.3,.25),a-.08);M.add(key(.3),a)
+M.add(boom(.8),9.3);M.add(ding(1568,.25),9.4);M.add(ding(2093,.18),9.5)
+M.add(riser(.6,.25),14.1);M.add(boom(1.0),14.7);M.add(shimmer(.3),14.7)
+M.save('som11.wav',fade_from=16.6);print('ok')

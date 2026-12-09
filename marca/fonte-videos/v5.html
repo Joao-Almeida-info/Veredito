@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><style>
+.dc{position:absolute;top:560px;width:430px;height:645px;border-radius:30px;overflow:hidden;opacity:0;z-index:10;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.dc img{width:100%;height:100%;object-fit:cover}
+.dc .lt{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:700 80px H;color:#07080C}
+#ca{left:70px}#cb{right:70px}
+#ca .lt{background:#5AA9FF}#cb .lt{background:#FF4D5E}
+#vs{position:absolute;left:0;right:0;top:760px;text-align:center;font:700 260px/1 H;font-style:italic;opacity:0;z-index:22;color:#fff;text-shadow:0 0 40px #FFB547,0 0 90px #FF4D5E}
+#bolt{position:absolute;left:470px;top:480px;width:140px;height:820px;opacity:0;z-index:21}
+.nm{position:absolute;top:1230px;width:470px;text-align:center;font:700 66px/1 H;text-transform:uppercase;opacity:0;z-index:20}
+#na{left:50px}#nb{right:50px}
+#cnt{position:absolute;left:0;right:0;top:1340px;text-align:center;font:700 150px/1 H;opacity:0;z-index:22;color:#FFB547}
+#dn{position:absolute;left:0;right:0;top:150px;text-align:center;z-index:21;opacity:0}
+#dn small{font:700 34px I;letter-spacing:8px;color:#9aa0ac}
+#dots{display:flex;justify-content:center;gap:16px;margin-top:16px}#dots i{width:60px;height:14px;border-radius:7px;background:#2C3140}
+#dq{position:absolute;left:60px;right:60px;top:270px;text-align:center;font:700 130px/1 H;text-transform:uppercase;z-index:20;opacity:0}
+/* card do site */
+#sd{position:absolute;left:110px;right:110px;top:620px;border-radius:40px;background:#141720;border:2px solid #252a36;padding:40px;opacity:0;z-index:20}
+#sd h3{font:700 70px H;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+#sd h3 small{font:700 30px I;color:#9aa0ac;text-transform:none}
+.sdv{display:flex;gap:24px;margin-top:26px;align-items:center}
+.sdg{flex:1;display:grid;justify-items:center;gap:16px;padding:16px;border-radius:24px;border:4px solid transparent}
+.sdg .cap{width:100%;aspect-ratio:2/3}
+.sdg b{font:700 46px H;text-transform:uppercase}
+.vb{width:100%;height:84px;border-radius:20px;display:grid;place-items:center;font:700 44px I;background:#252a36}
+#sdx{font:700 60px H;color:#9aa0ac}
+#bar{margin-top:28px;height:24px;border-radius:12px;background:#FF4D5E;overflow:hidden;opacity:0}#bar i{display:block;height:100%;background:#5AA9FF}
+#rip{position:absolute;width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #fff;opacity:0;z-index:23}
+#ab{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center;gap:30px;z-index:20}
+#ab span{padding:26px 44px;border-radius:30px;background:#141720;border:4px solid #2C3140;font:700 110px H;opacity:0}
+</style></head><body><div id="stage">
+<div class="tx" id="h1" style="top:200px;font-size:150px">Só pode</div>
+<div class="tx red" id="h2" style="top:340px;font-size:150px">escolher um</div>
+<div id="dn"><small id="dnt">DUELO 1 DE 3</small><div id="dots"><i></i><i></i><i></i></div></div>
+<div id="dq">Qual você joga?</div>
+<div class="dc" id="ca"><img id="ia"><div class="lt">A</div></div>
+<div class="dc" id="cb"><img id="ib"><div class="lt">B</div></div>
+<svg id="bolt" viewBox="0 0 140 820"><path d="M90 0 L20 380 L70 380 L30 820 L130 330 L80 330 L120 0Z" fill="#FFE08A" stroke="#fff" stroke-width="6"/></svg>
+<div id="vs">VS</div>
+<div class="nm" id="na"></div><div class="nm" id="nb"></div>
+<div id="cnt">3</div>
+<div class="tx" id="s1" style="top:200px;font-size:130px">No Veredito tem</div>
+<div class="tx gold" id="s2" style="top:325px;font-size:112px">duelo toda semana</div>
+<div id="sd"><h3>Duelo da semana <small>1 voto por conta</small></h3><div class="sdv"><div class="sdg" id="g1"><div class="cap"><img src="../img/celeste.jpg"></div><b>Celeste</b><div class="vb" id="v1">Votar</div></div><span id="sdx">VS</span><div class="sdg" id="g2"><div class="cap"><img src="../img/balatro.jpg"></div><b>Balatro</b><div class="vb" id="v2">Votar</div></div></div><div id="bar"><i id="bi" style="width:50%"></i></div></div>
+<div id="rip"></div>
+<div class="tx" id="k1" style="top:250px;font-size:150px">Comenta aí</div>
+<div class="tx gold" id="k2" style="top:400px;font-size:120px">seus 3 votos ↓</div>
+<div style="position:absolute;left:-9999px"><img src="../img/hades.jpg"><img src="../img/hollow.jpg"><img src="../img/stardew.jpg"><img src="../img/terraria.jpg"><img src="../img/elden.jpg"><img src="../img/w3.jpg"></div><div id="ab"><span>1A</span><span>2B</span><span>3A</span></div>
+</div>
+<script src="kit.js"></script><script>
+kitInit();
+const T=24;
+const D=[[1.5,5.5,"hades","Hades","hollow","Hollow Knight"],[5.5,9.5,"stardew","Stardew Valley","terraria","Terraria"],[9.5,13.5,"elden","Elden Ring","w3","The Witcher 3"]];
+hit(.7,{shake:16,flash:.25});
+D.forEach(([a])=>{hit(a+.35,{shake:34,flash:.6,n:90,x:540,y:880,sp:1400,cols:["#FFE08A","#fff","#FF4D5E","#5AA9FF"]});[1.0,1.5,2.0].forEach(o=>FX.shakes.push([a+o,8]));hit(a+2.5,{shake:16,flash:.25})});
+hit(13.5,{shake:12,flash:.3});hit(15.4,{shake:14,flash:.3,n:60,x:330,y:1260,sp:900,cols:["#5AA9FF","#fff"]});
+hit(17.5,{shake:12,flash:.25});[18.3,18.55,18.8].forEach(a=>FX.shakes.push([a,10]));
+hit(20.5,{shake:14,flash:.5,n:120,x:540,y:620,sp:1300,cols:["#C3C7CF","#6BD88A","#5AA9FF","#B98CFF","#FFB547"]});
+FX.tint=t=>{if(t<1.5)return ["#FF4D5E",.4];if(t<13.5){const di=D.findIndex(d=>t>=d[0]&&t<d[1]);const u=t-D[di][0];return [u<.35?"#1F63E6":(Math.floor(t*2)%2?"#FF4D5E":"#5AA9FF"),.38]}
+ if(t<17.5)return ["#FFB547",.32];if(t<20.5)return ["#B98CFF",.35];return ["#1F63E6",.5]};
+function render(t){
+  slam($("h1"),.15,1.45,t);slam($("h2"),.45,1.45,t,.9);
+  let di=-1;D.forEach((d,i)=>{if(t>=d[0]&&t<d[1])di=i});
+  const ca=$("ca"),cb=$("cb"),vs=$("vs"),bo=$("bolt"),cn=$("cnt");
+  // na abertura as cartas já batem
+  if(t<1.45&&t>=.5){const u=bk((t-.5)/.3);ca.style.opacity=cb.style.opacity=1;$("ia").src="../img/hades.jpg";$("ib").src="../img/hollow.jpg";
+    ca.style.transform="translateX("+((1-u)*-700)+"px) rotate(-6deg) scale(.8)";cb.style.transform="translateX("+((1-u)*700)+"px) rotate(6deg) scale(.8)";ca.style.filter=cb.style.filter="brightness(.5)";}
+  else if(di>=0){const [a,b,ia,na,ib,nb]=D[di],u=t-a;$("ia").src="../img/"+ia+".jpg";$("ib").src="../img/"+ib+".jpg";ca.style.filter=cb.style.filter="none";
+    const iu=bk(u/.35),ou=t>b-.3?ez((t-(b-.3))/.3):0;ca.style.opacity=cb.style.opacity=1;
+    const wob=u>2.5?Math.sin(t*40)*6*Math.exp(-(u-2.5)*3):0;
+    ca.style.transform="translateX("+((1-iu)*-800-ou*800+wob)+"px) rotate("+(-4+wob*.5)+"deg) scale("+(1+.04*Math.sin(t*4))+")";
+    cb.style.transform="translateX("+((1-iu)*800+ou*800-wob)+"px) rotate("+(4-wob*.5)+"deg) scale("+(1+.04*Math.cos(t*4))+")";
+    ca.style.boxShadow="0 0 0 6px #5AA9FF,0 0 80px rgba(90,169,255,.6)";cb.style.boxShadow="0 0 0 6px #FF4D5E,0 0 80px rgba(255,77,94,.6)";
+    $("na").textContent=na;$("nb").textContent=nb;rise($("na"),a+.4,b-.2,t,40);rise($("nb"),a+.4,b-.2,t,40);
+    if(u>=.35&&t<b-.25){vs.style.opacity=1;vs.style.transform="scale("+(1+1.2*Math.exp(-(u-.35)*10))+") rotate(-6deg)";bo.style.opacity=u<.7?1-(u-.35)/.35:0}else{vs.style.opacity=0;bo.style.opacity=0}
+    if(u>=1.0&&u<2.5){cn.style.opacity=1;const n=3-Math.floor((u-1.0)/.5);cn.textContent=n>=1?n:"";cn.style.transform="scale("+(1+.5*Math.exp(-(((u-1.0)%.5))*12))+")"}
+    else if(u>=2.5&&t<b-.2){cn.style.opacity=1;cn.textContent="ESCOLHE!";cn.style.color="#FF4D5E";cn.style.transform="scale("+(1+.5*Math.exp(-(u-2.5)*10))+")"}else cn.style.opacity=0;
+    if(u<2.5)cn.style.color="#FFB547";
+  }else{ca.style.opacity=cb.style.opacity=0;vs.style.opacity=0;bo.style.opacity=0;cn.style.opacity=0;$("na").style.opacity=$("nb").style.opacity=0}
+  const dn=$("dn");if(di>=0){dn.style.opacity=1;$("dnt").textContent="DUELO "+(di+1)+" DE 3";[...$("dots").children].forEach((x,k)=>x.style.background=k<di?"#FFB547":k===di?"#fff":"#2C3140")}else dn.style.opacity=0;
+  if(di>=0)slam($("dq"),D[di][0]+.1,D[di][1]-.05,t,.3);else $("dq").style.opacity=0;
+  // site
+  slam($("s1"),13.5,17.45,t);slam($("s2"),13.75,17.45,t,.7);
+  const sd=$("sd");if(t>=14.0&&t<17.45){const u=ez((t-14)/.35);sd.style.opacity=u;sd.style.transform="translateY("+((1-u)*120)+"px)";
+    const vt=t>=15.4;$("v1").textContent=vt?"✓ Seu voto":"Votar";$("v1").style.background=vt?"#5AA9FF":"#252a36";$("v1").style.color=vt?"#07080C":"#fff";$("g1").style.borderColor=vt?"#5AA9FF":"transparent";
+    $("v2").style.opacity=vt?.3:1;$("v1").style.transform="scale("+(t>=15.2&&t<15.4?.92:1)+")";
+    const br=$("bar");br.style.opacity=vt?1:0;$("bi").style.width=(50+8*ezio((t-15.5)/.8))+"%";
+  }else sd.style.opacity=0;
+  const rp=$("rip");const u0=(t-15.2)/.45;if(u0>=0&&u0<1){rp.style.opacity=1-u0;rp.style.left="330px";rp.style.top="1300px";rp.style.transform="scale("+(1+u0*6)+")"}else rp.style.opacity=0;
+  // comenta
+  slam($("k1"),17.5,20.45,t);slam($("k2"),17.75,20.45,t,.6);
+  [...$("ab").children].forEach((s,k)=>{const a=18.3+k*.25;const u=bk((t-a)/.3);s.style.opacity=t>=a&&t<20.45?1:0;s.style.transform="scale("+(.3+.7*u)+") rotate("+((k-1)*5)+"deg)";s.style.borderColor=["#5AA9FF","#FF4D5E","#5AA9FF"][k];s.style.color=["#5AA9FF","#FF4D5E","#5AA9FF"][k]});
+  endCard(t,20.5);
+  fxRender(t);
+}
+window.render=render;render(0);
+</script></body></html>

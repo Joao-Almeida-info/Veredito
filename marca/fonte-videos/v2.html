@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><style>
+#ring{position:absolute;left:290px;top:620px;width:500px;height:500px;opacity:0;z-index:6}
+#ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 260px H}
+#tm{position:absolute;left:50%;top:120px;transform:translateX(-50%);padding:14px 34px;border-radius:999px;background:#141720;border:3px solid #FF4D5E;font:700 64px M;color:#fff;opacity:0;z-index:21;display:flex;gap:16px;align-items:center}
+#tm i{width:22px;height:22px;border-radius:50%;background:#FF4D5E}
+#stp{position:absolute;left:60px;right:60px;top:300px;text-align:center;z-index:20;opacity:0}
+#stp small{display:block;font:700 34px I;letter-spacing:8px;color:#9aa0ac}
+#stp b{display:block;font:700 130px/0.95 H;text-transform:uppercase}
+#pn{top:560px;height:600px;padding:50px 56px;overflow:hidden}
+.st{position:absolute;inset:50px 56px;opacity:0}
+.lbl{font:700 32px I;letter-spacing:5px;color:#9aa0ac;text-transform:uppercase}
+.inp{margin-top:18px;height:120px;border-radius:26px;background:#0B0D13;border:3px solid #2C3140;display:flex;align-items:center;padding:0 34px;font:700 60px I;gap:20px}
+.cur{display:inline-block;width:5px;height:64px;background:#5AA9FF;margin-left:4px}
+.res{margin-top:26px;display:flex;gap:28px;align-items:center;padding:20px;border-radius:26px;background:#1B1F2A;border:3px solid transparent}
+.res .cap{width:150px;height:225px;flex:none}
+.res b{font:700 64px/1 H;text-transform:uppercase;display:block}
+.res span{font:700 34px I;color:#FFB547}
+#rip{position:absolute;width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #fff;opacity:0;z-index:8}
+#hN{font:700 300px/1 H;margin-top:10px}
+#hN small{font-size:130px;color:#9aa0ac}
+.chip{display:inline-flex;gap:12px;align-items:center;padding:16px 28px;border-radius:999px;font:700 40px I;margin-top:16px;opacity:0}
+.chip.ok{background:rgba(75,216,135,.15);color:#4BD887;border:3px solid #4BD887}
+#nN{font:700 260px/1 H;margin-top:4px}#nT{font:700 90px/1 H;text-transform:uppercase}
+#trk{position:absolute;left:0;right:0;bottom:30px;height:30px;display:flex;gap:6px}#trk i{flex:1;border-radius:15px}
+#hdl{position:absolute;bottom:12px;width:66px;height:66px;margin-left:-33px;border-radius:50%;background:#fff}
+#txt{margin-top:18px;min-height:250px;border-radius:26px;background:#0B0D13;border:3px solid #2C3140;padding:28px 34px;font:52px/1.3 IR}
+.pc{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.pc span{padding:14px 24px;border-radius:999px;font:700 36px I;opacity:0}
+.pro{background:rgba(75,216,135,.15);color:#4BD887}.con{background:rgba(255,77,94,.15);color:#FF6B78}
+#pub{margin-top:140px;height:190px;border-radius:40px;background:#1F63E6;display:grid;place-items:center;font:700 110px H;text-transform:uppercase;box-shadow:0 20px 80px rgba(31,99,230,.5)}
+#rec{position:absolute;left:0;right:0;top:700px;text-align:center;z-index:21;opacity:0}
+#rec b{display:block;font:700 230px/1 M;color:#4BD887;letter-spacing:-10px}
+#rec small{display:block;font:700 96px H;text-transform:uppercase;margin-top:10px}
+#toast{position:absolute;left:90px;right:90px;top:520px;border-radius:40px;padding:40px 44px;background:linear-gradient(135deg,#2a2210,#141720 60%);border:4px solid #FFB547;display:flex;gap:34px;align-items:center;opacity:0;z-index:21;box-shadow:0 0 120px rgba(255,181,71,.35)}
+#toast .ic{width:170px;height:170px;border-radius:50%;background:#FFB547;display:grid;place-items:center;flex:none}
+#toast small{display:block;font:700 34px I;letter-spacing:6px;color:#FFB547;text-transform:uppercase}
+#toast b{display:block;font:700 110px/0.95 H;text-transform:uppercase;margin-top:8px}
+#rv{position:absolute;left:150px;right:150px;top:900px;border-radius:36px;background:#141720;border:3px solid #FFB547;padding:30px;display:flex;gap:28px;align-items:center;opacity:0;z-index:20}
+#rv .cap{width:150px;height:225px;flex:none}
+#rv b{display:block;font:700 64px/1 H;text-transform:uppercase}
+#rv span{display:inline-block;margin-top:12px;padding:8px 20px;border-radius:12px;background:#FFB547;color:#1a1300;font:700 44px H}
+#rv em{display:block;font:34px/1.3 IR;color:#C3C7CF;margin-top:14px;font-style:normal}
+</style></head><body><div id="stage">
+<div class="tx" id="h1" style="top:200px;font-size:150px">Uma resenha</div>
+<div class="tx gold" id="h2" style="top:340px;font-size:122px">em 15 segundos?</div>
+<div id="ring"><svg width="500" height="500" viewBox="0 0 500 500"><circle cx="250" cy="250" r="220" fill="none" stroke="#252a36" stroke-width="28"/><circle id="arc" cx="250" cy="250" r="220" fill="none" stroke="#FF4D5E" stroke-width="28" stroke-linecap="round" transform="rotate(-90 250 250)" stroke-dasharray="1382" stroke-dashoffset="0"/></svg><b id="rn">15</b></div>
+<div class="tx red" id="go" style="top:1250px;font-size:190px">Valendo!</div>
+<div id="tm"><i></i><span id="tmv">00,00</span></div>
+<div id="stp"><small id="stn">PASSO 1</small><b id="stt">Escolhe o jogo</b></div>
+<div class="panel" id="pn">
+ <div class="st" id="s1"><div class="lbl">Buscar jogo</div><div class="inp"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#9aa0ac" stroke-width="2.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="q"></span><i class="cur"></i></div>
+  <div class="res" id="r1"><div class="cap"><img src="../img/hollow.jpg"></div><div><b>Hollow Knight</b><span>★ Lendário · 9,7</span></div></div></div>
+ <div class="st" id="s2"><div class="lbl">Quantas horas você jogou?</div><div id="hN">0<small> h</small></div><div class="chip ok" id="vf">✓ Horas conferidas na Steam</div></div>
+ <div class="st" id="s3"><div class="lbl">Sua nota</div><div id="nN">5,0</div><div id="nT">Comum</div>
+  <div id="trk"><i style="background:#C3C7CF"></i><i style="background:#6BD88A"></i><i style="background:#5AA9FF"></i><i style="background:#B98CFF"></i><i style="background:#FFB547"></i></div><div id="hdl"></div></div>
+ <div class="st" id="s4"><div class="lbl">O que você achou?</div><div id="txt"><span id="tt"></span><i class="cur" style="height:50px"></i></div>
+  <div class="pc"><span class="pro" id="p1">+ Trilha sonora</span><span class="pro" id="p2">+ Exploração</span><span class="con" id="p3">− Mapa confuso</span></div></div>
+ <div class="st" id="s5"><div class="lbl">Tudo certo</div><div id="pub">Publicar</div></div>
+</div>
+<div id="rip"></div>
+<div id="rec"><b id="recv">10,50s</b><small>Resenha publicada</small></div>
+<div id="toast"><div class="ic"><svg width="100" height="100" viewBox="0 0 24 24" fill="#1a1300"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.2 1.8A7 7 0 0 1 7 8V7zm12 0h-1v1c0 .6-.1 1.2-.2 1.8A2 2 0 0 0 18 8z"/></svg></div><div><small>Conquista desbloqueada</small><b>Primeira resenha</b></div></div>
+<div id="rv"><div class="cap"><img src="../img/hollow.jpg"></div><div><b>Hollow Knight</b><span>9,7 LENDÁRIO</span><em>“Melhor metroidvania que já joguei.” · 42 h ✓</em></div></div>
+<div class="tx" id="c1" style="top:330px;font-size:150px">Agora é</div>
+<div class="tx gold" id="c2" style="top:475px;font-size:190px">a sua vez</div>
+<div class="tx" id="c3" style="top:1000px;font-size:96px">Qual jogo você resenharia primeiro? <span class="gold">↓</span></div>
+</div>
+<script src="kit.js"></script><script>
+kitInit();
+const T=24,TS=1.5,TSTOP=12.0;
+const STEPS=[[1.5,3.7,"Escolhe o jogo"],[3.7,5.9,"Quantas horas?"],[5.9,8.3,"Dá a nota"],[8.3,10.9,"Conta o que achou"],[10.9,12.0,"Publica"]];
+const TXT="Melhor metroidvania que já joguei. Difícil, lindo e viciante.";
+const SV=[[6.2,5.0],[6.6,7.4],[7.0,8.8],[7.35,9.4],[7.7,9.7]];
+function nV(t){let v=SV[0][1];for(let k=1;k<SV.length;k++){const [a,x]=SV[k];if(t>=a-.22)v=L(SV[k-1][1],x,ezio((t-(a-.22))/.22))}return v}
+function nPos(v){const ed=[5,7,8.5,9.3,9.7,10];if(v<=5)return 0;for(let k=0;k<5;k++)if(v<ed[k+1])return (k+(v-ed[k])/(ed[k+1]-ed[k]))/5;return 1}
+let hx=0;
+// impactos
+hit(1.0,{shake:20,flash:.35});
+STEPS.forEach(s=>FX.flashes.push([s[0],.16,.12]));
+hit(3.15,{shake:10,flash:.2,n:30,x:540,y:1000,sp:700,cols:["#5AA9FF","#fff"]});
+hit(5.5,{shake:12,flash:.25,n:40,x:540,y:960,sp:800,cols:["#4BD887","#fff"]});
+hit(7.7,{shake:26,flash:.5,n:150,at:()=>({x:90+56+hx,y:1180}),sp:1300,cols:["#FFB547","#fff","#FFD27A"]});
+hit(11.6,{shake:16,flash:.3,n:50,x:540,y:885,sp:900,cols:["#5AA9FF","#fff"]});
+hit(TSTOP,{shake:30,flash:.6,n:140,x:540,y:860,sp:1400,cols:["#4BD887","#fff","#B0F5CB"]});
+hit(14.0,{shake:22,flash:.45,n:200,x:540,y:640,sp:1500,cols:["#FFB547","#C3C7CF","#6BD88A","#5AA9FF","#B98CFF","#fff"]});
+hit(17.0,{shake:12,flash:.2});hit(20.5,{shake:14,flash:.5,n:120,x:540,y:620,sp:1300,cols:["#C3C7CF","#6BD88A","#5AA9FF","#B98CFF","#FFB547"]});
+FX.tint=t=>t<1.0?["#FF4D5E",.25]:t<1.5?["#FF4D5E",.45]:t<5.9?["#1F63E6",.35]:t<8.3?[TC[tierOf(nV(t))],.45]:t<TSTOP?["#1F63E6",.35]:t<14?["#4BD887",.4]:t<17?["#FFB547",.45]:t<20.5?["#5AA9FF",.3]:["#1F63E6",.5];
+function render(t){
+  // abertura
+  slam($("h1"),.15,1.45,t);slam($("h2"),.5,1.45,t,.8);
+  const rg=$("ring");if(t<1.45){const u=bk(t/.4);rg.style.opacity=t<.05?0:1;rg.style.transform="scale("+(.6+.4*u)+")";
+    const left=Math.max(0,15-Math.floor(t*10));$("rn").textContent=15;$("arc").setAttribute("stroke-dashoffset",1382*cl((t-.4)/1.1)*.25)}else rg.style.opacity=0;
+  slam($("go"),1.0,1.45,t,1);
+  // cronômetro
+  const tm=$("tm");if(t>=TS&&t<14){tm.style.opacity=1;const e=Math.min(t,TSTOP)-TS;$("tmv").textContent=(e<10?"0":"")+e.toFixed(2).replace(".",",");
+    tm.style.borderColor=t>=TSTOP?"#4BD887":"#FF4D5E";tm.querySelector("i").style.background=t>=TSTOP?"#4BD887":(Math.floor(t*4)%2?"#FF4D5E":"#7a1f29");
+    tm.style.transform="translateX(-50%) scale("+(t>=TSTOP?1+.25*Math.exp(-(t-TSTOP)*8):1)+")"}else tm.style.opacity=0;
+  // passos
+  let si=-1;STEPS.forEach((s,i)=>{if(t>=s[0]&&t<s[1])si=i});
+  const stp=$("stp");if(si>=0){const s=STEPS[si];$("stn").textContent="PASSO "+(si+1);$("stt").textContent=s[2];slam(stp,s[0],s[1],t,.4)}else stp.style.opacity=0;
+  const pn=$("pn");if(t>=TS&&t<TSTOP+.15){const u=ez((t-TS)/.3);pn.style.opacity=t>TSTOP?1-(t-TSTOP)/.15:u;pn.style.transform="translateY("+((1-u)*120)+"px)"}else pn.style.opacity=0;
+  ["s1","s2","s3","s4","s5"].forEach((id,i)=>{const el=$(id),s=STEPS[i];if(t>=s[0]&&t<s[1]){const u=ez((t-s[0])/.2);el.style.opacity=u;el.style.transform="translateX("+((1-u)*120)+"px)"}else el.style.opacity=0});
+  // 1 busca
+  typeIn($("q"),"holl",1.75,t,10);const r1=$("r1");const ru=ez((t-2.3)/.25);r1.style.opacity=t>=2.3?ru:0;r1.style.transform="translateY("+((1-ru)*40)+"px) scale("+(t>=3.15&&t<3.4?.96:1)+")";
+  r1.style.borderColor=t>=3.15?"#5AA9FF":"transparent";
+  // toque
+  const rp=$("rip");const taps=[[3.15,540,1000],[11.6,540,885]];rp.style.opacity=0;
+  for(const [a,x,y] of taps){const u=(t-a)/.45;if(u>=0&&u<1){rp.style.opacity=1-u;rp.style.left=x+"px";rp.style.top=y+"px";rp.style.transform="scale("+(1+u*6)+")"}}
+  // 2 horas
+  const hv=Math.round(42*ezio((t-3.95)/1.4));$("hN").firstChild.textContent=t<3.95?0:hv;
+  const vf=$("vf");if(t>=5.5){const u=bk((t-5.5)/.3);vf.style.opacity=1;vf.style.transform="scale("+(.5+.5*u)+")"}else vf.style.opacity=0;
+  // 3 nota
+  const v=nV(t),tr=tierOf(v),c=TC[tr];$("nN").textContent=fmt(v);$("nN").style.color=c;$("nT").textContent=TN[tr];$("nT").style.color=c;
+  hx=nPos(v)*(900-112-60)+30;$("hdl").style.left=hx+"px";$("hdl").style.boxShadow="0 0 0 8px "+hexA(c,.35)+",0 0 50px "+c;
+  [...$("trk").children].forEach((x,k)=>x.style.opacity=k<=Math.floor(nPos(v)*5-1e-6)?1:.25);
+  $("nN").style.transform="scale("+(t>=7.7?1+.2*Math.exp(-(t-7.7)*8):1)+")";$("nN").style.transformOrigin="0 60%";
+  // 4 texto
+  typeIn($("tt"),TXT,8.6,t,30);[["p1",10.2],["p2",10.4],["p3",10.6]].forEach(([id,a])=>{const el=$(id);const u=bk((t-a)/.25);el.style.opacity=t>=a?1:0;el.style.transform="scale("+(.5+.5*u)+")"});
+  // 5 publicar
+  $("pub").style.transform="scale("+(t>=11.6&&t<11.8?.93:1)+")";
+  // recorde
+  const rc=$("rec");if(t>=TSTOP&&t<14){slam(rc,TSTOP,14,t,.9);$("recv").textContent=(TSTOP-TS).toFixed(2).replace(".",",")+"s"}else rc.style.opacity=0;
+  // conquista
+  const to=$("toast");if(t>=14&&t<17){const u=bk((t-14)/.4);to.style.opacity=t>16.85?1-(t-16.85)/.15:1;to.style.transform="translateY("+((1-u)*-500)+"px) scale("+(1+.06*Math.exp(-(t-14.4)*6)*(t>14.4))+")"}else to.style.opacity=0;
+  rise($("rv"),14.6,17,t,120);
+  // chamada
+  slam($("c1"),17.0,20.45,t);slam($("c2"),17.3,20.45,t,.9);slam($("c3"),17.9,20.45,t,.3);
+  endCard(t,20.5);
+  fxRender(t);
+}
+window.render=render;render(0);
+</script></body></html>

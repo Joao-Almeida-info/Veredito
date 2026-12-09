@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vereditogame.com.br/sitemap.xml

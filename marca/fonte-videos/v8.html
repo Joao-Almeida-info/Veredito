@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"><style>
+#snow{position:absolute;inset:0;z-index:3}
+#tag{position:absolute;left:340px;top:640px;width:400px;height:480px;opacity:0;z-index:12;transform-origin:50% 0}
+#tag .b{position:absolute;left:0;right:0;top:80px;bottom:0;border-radius:40px;background:#FF4D5E;display:grid;place-items:center;font:700 150px H;color:#fff}
+#tag .h{position:absolute;left:170px;top:0;width:60px;height:110px;border:10px solid #C3C7CF;border-radius:30px 30px 0 0;border-bottom:none}
+#dt{position:absolute;left:0;right:0;top:820px;text-align:center;opacity:0;z-index:20}
+#dt b{display:block;font:700 128px/1 M;letter-spacing:-6px;white-space:nowrap}
+#dt small{display:block;font:700 54px I;color:#9aa0ac;margin-top:16px}
+#stp{position:absolute;left:60px;right:60px;top:200px;text-align:center;z-index:20;opacity:0}
+#stp small{display:block;font:700 34px I;letter-spacing:8px;color:#9aa0ac}
+#stp b{display:block;font:700 116px/0.95 H;text-transform:uppercase}
+.zz{position:absolute;left:0;right:0;top:520px;height:900px;opacity:0;z-index:10}
+#gc{position:absolute;left:340px;top:0;width:400px;height:600px;border-radius:30px;overflow:hidden}
+#gc img{width:100%;height:100%;object-fit:cover}
+#wb{position:absolute;left:160px;right:160px;top:280px;height:190px;border-radius:44px;background:#1F63E6;display:flex;align-items:center;justify-content:center;gap:24px;font:700 78px H;text-transform:uppercase;box-shadow:0 20px 80px rgba(31,99,230,.5)}
+#clk{position:absolute;left:340px;top:60px;width:400px;height:400px;border-radius:50%;border:16px solid #5AA9FF;background:#141720}
+#clk i{position:absolute;left:50%;bottom:50%;width:14px;margin-left:-7px;border-radius:7px;background:#fff;transform-origin:50% 100%}
+#hh{height:110px}#mm{height:160px;background:#5AA9FF!important}
+#ctr3{position:absolute;left:0;right:0;top:520px;text-align:center;font:700 70px M;color:#5AA9FF}
+.nt{position:absolute;left:110px;right:110px;height:200px;border-radius:40px;background:rgba(28,31,40,.96);border:2px solid #2C3140;display:flex;gap:28px;align-items:center;padding:0 34px;opacity:0;z-index:20;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.nt .ic{width:110px;height:110px;border-radius:26px;background:#1F63E6;display:grid;place-items:center;flex:none}
+.nt small{display:block;font:700 30px I;color:#9aa0ac}
+.nt b{display:block;font:700 46px/1.15 I}
+.nt .cap{width:90px;height:135px;flex:none;margin-left:auto}
+#bell{position:absolute;left:440px;top:1300px;width:200px;height:200px;opacity:0;z-index:20;transform-origin:50% 10%}
+#mail{position:absolute;left:0;right:0;top:1300px;text-align:center;z-index:20;opacity:0}
+#mail span{display:inline-block;padding:20px 40px;border-radius:999px;background:#141720;border:3px solid #5AA9FF;font:700 42px I;color:#5AA9FF}
+#sw{position:absolute;inset:0;z-index:10}
+#sw div{position:absolute;width:200px;height:300px;margin:-150px 0 0 -100px;border-radius:18px;overflow:hidden;opacity:0;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#sw img{width:100%;height:100%;object-fit:cover}
+</style></head><body><div id="stage">
+<canvas id="snow" width="1080" height="1920"></canvas>
+<div class="tx" id="h1" style="top:220px;font-size:200px">Tá caro?</div>
+<div class="tx blue" id="h2" style="top:420px;font-size:200px">Espera.</div>
+<div id="tag"><div class="h"></div><div class="b">R$ ?</div></div>
+<div class="tx" id="w1" style="top:200px;font-size:100px">Promoção de Inverno</div>
+<div class="tx blue" id="w2" style="top:300px;font-size:120px">da Steam começou</div>
+<div id="dt"><b>17/12 a 04/01</b><small>e o Veredito avisa quando o jogo baixar</small></div>
+<div id="stp"><small id="stn">PASSO 1</small><b id="stt"></b></div>
+<div class="zz" id="z1"><div id="gc"><img src="../img/hades.jpg"></div></div>
+<div class="zz" id="z2"><div id="wb"><span id="wbt">Avisar quando baixar</span></div></div>
+<div class="zz" id="z3"><div id="clk"><i id="hh"></i><i id="mm"></i></div><div id="ctr3">a cada 10 minutos</div></div>
+<div class="nt" id="n1" style="top:640px"><div class="ic"><svg width="70" height="70" viewBox="0 0 28 28"><path d="M6.5 14.5l4.5 4.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><small>VEREDITO · agora</small><b>Hades entrou em promoção</b></div><div class="cap"><img src="../img/hades.jpg"></div></div>
+<div class="nt" id="n2" style="top:870px"><div class="ic"><svg width="70" height="70" viewBox="0 0 28 28"><path d="M6.5 14.5l4.5 4.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><small>VEREDITO · agora</small><b>Celeste: o desconto aumentou</b></div><div class="cap"><img src="../img/celeste.jpg"></div></div>
+<div class="nt" id="n3" style="top:1100px"><div class="ic"><svg width="70" height="70" viewBox="0 0 28 28"><path d="M6.5 14.5l4.5 4.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><small>VEREDITO · agora</small><b>Balatro entrou em promoção</b></div><div class="cap"><img src="../img/balatro.jpg"></div></div>
+<svg id="bell" viewBox="0 0 24 24" fill="#FFB547"><path d="M12 2a6 6 0 0 0-6 6v4l-2 3v1h16v-1l-2-3V8a6 6 0 0 0-6-6zm-2 17a2 2 0 0 0 4 0z"/></svg>
+<div id="mail"><span>Também por e-mail: liga no sininho</span></div>
+<div class="tx" id="g1" style="top:220px;font-size:140px">Tudo de graça</div>
+<div class="tx gold" id="g2" style="top:355px;font-size:120px">monta sua lista</div>
+<div id="sw"></div>
+</div>
+<script src="kit.js"></script><script>
+kitInit("Monta sua lista");
+const T=24;
+const STP=[[4.5,6.5,"Abre o jogo"],[6.5,8.5,"Toca no aviso"],[8.5,10.5,"A gente confere"],[10.5,12.5,"Baixou? Você sabe"]];
+const SW=["hades","celeste","balatro","hollow","stardew","elden","bg3","cp","w3","terraria","sts","disco"];
+$("sw").innerHTML=SW.map(c=>'<div><img src="../img/'+c+'.jpg"></div>').join("");const SWI=[...$("sw").children];
+hit(.25,{shake:14,flash:.25});hit(.75,{shake:20,flash:.35});
+hit(1.5,{shake:16,flash:.4,n:120,x:540,y:700,sp:1200,cols:["#ffffff","#BFE3FF","#5AA9FF"],g:200});
+STP.forEach(s=>FX.flashes.push([s[0],.16,.12]));
+hit(5.3,{shake:8,flash:.15});hit(7.3,{shake:14,flash:.3,n:60,x:540,y:895,sp:900,cols:["#4BD887","#fff"]});
+hit(11.0,{shake:20,flash:.4,n:80,x:540,y:740,sp:1000,cols:["#FFB547","#fff"]});
+hit(12.6,{shake:12,flash:.2});hit(13.2,{shake:12,flash:.2});hit(13.8,{shake:12,flash:.2});
+hit(16.0,{shake:14,flash:.3});
+hit(20.5,{shake:14,flash:.5,n:120,x:540,y:620,sp:1300,cols:["#C3C7CF","#6BD88A","#5AA9FF","#B98CFF","#FFB547"]});
+FX.tint=t=>t<.75?["#FF4D5E",.35]:t<1.5?["#5AA9FF",.35]:t<4.5?["#BFE3FF",.35]:t<12.5?["#5AA9FF",.32]:t<16?["#FFB547",.35]:t<20.5?["#FFB547",.32]:["#1F63E6",.5];
+const sr=rng(5),FL=Array.from({length:140},()=>({x:sr()*1080,y:sr()*1920,s:2+sr()*7,v:60+sr()*160,w:sr()*6}));
+function snow(t){const c=$("snow").getContext("2d");c.clearRect(0,0,1080,1920);const a=t<1.5?0:t<4.5?1:.45;if(!a)return;c.fillStyle="#fff";
+  for(const f of FL){const y=(f.y+t*f.v)%1960-20,x=f.x+Math.sin(t*1.5+f.w)*30;c.globalAlpha=a*(.35+f.s/12);c.beginPath();c.arc(x,y,f.s,0,6.283);c.fill()}c.globalAlpha=1}
+function render(t){
+  snow(t);
+  slam($("h1"),.25,1.45,t,.9);slam($("h2"),.75,1.45,t,1);
+  const tg=$("tag");if(t>=.2&&t<1.45){tg.style.opacity=1;tg.style.transform="rotate("+(Math.sin(t*9)*18*Math.exp(-(t-.2)*1.2))+"deg)"}else tg.style.opacity=0;
+  slam($("w1"),1.5,4.45,t,.4);slam($("w2"),1.75,4.45,t,.6);
+  const dt=$("dt");if(t>=2.2&&t<4.45){dt.style.opacity=1;dt.style.transform="scale("+(1+.4*Math.exp(-(t-2.2)*9))+")"}else dt.style.opacity=0;
+  let si=-1;STP.forEach((s,i)=>{if(t>=s[0]&&t<s[1])si=i});
+  if(si>=0){$("stn").textContent="PASSO "+(si+1);$("stt").textContent=STP[si][2];slam($("stp"),STP[si][0],STP[si][1],t,.4)}else $("stp").style.opacity=0;
+  ["z1","z2","z3"].forEach((id,i)=>{const [a,b]=STP[i],el=$(id);if(t>=a&&t<b){const u=ez((t-a)/.25);el.style.opacity=t>b-.12?(b-t)/.12:u;el.style.transform="translateY("+((1-u)*100)+"px)"}else el.style.opacity=0});
+  $("gc").style.transform="scale("+(t>=5.3&&t<5.45?.95:1)+")";$("gc").style.boxShadow=t>=5.3?"0 0 0 8px #5AA9FF,0 0 90px rgba(90,169,255,.6)":"0 30px 80px rgba(0,0,0,.6)";
+  const on=t>=7.3;$("wbt").textContent=on?"✓ Na sua lista":"Avisar quando baixar";$("wb").style.background=on?"#4BD887":"#1F63E6";$("wb").style.color=on?"#06210f":"#fff";$("wb").style.transform="scale("+(t>=7.1&&t<7.3?.93:on?1+.08*Math.exp(-(t-7.3)*8):1)+")";
+  $("mm").style.transform="rotate("+((t-8.5)*720)+"deg)";$("hh").style.transform="rotate("+((t-8.5)*60)+"deg)";
+  // notificações
+  [["n1",11.0],["n2",12.6],["n3",13.2]].forEach(([id,a])=>{const el=$(id);if(t>=a&&t<16.0){const u=bk((t-a)/.35);el.style.opacity=t>15.85?(16-t)/.15:1;el.style.transform="translateY("+((1-u)*-400)+"px) scale("+(.9+.1*u)+")"}else el.style.opacity=0});
+  const be=$("bell");if(t>=10.6&&t<16){be.style.opacity=1;be.style.transform="rotate("+(Math.sin(t*28)*22*(t<12?Math.exp(-(t-11)*1.5):Math.abs(Math.sin(t*2))))+"deg)"}else be.style.opacity=0;
+  const ml=$("mail");if(t>=14.2&&t<16){const u=bk((t-14.2)/.3);ml.style.opacity=1;ml.style.transform="scale("+(.4+.6*u)+")";be.style.opacity=0}else ml.style.opacity=0;
+  slam($("g1"),16.0,20.45,t,.5);slam($("g2"),16.3,20.45,t,.8);
+  SWI.forEach((d,k)=>{const a=16.6+k*.12;if(t>=a&&t<20.45){const u=ez((t-a)/.5),ang=k/SWI.length*6.283+t*1.4,r=330+40*Math.sin(t*3+k);
+    d.style.opacity=1;d.style.left=(540+Math.cos(ang)*r*u)+"px";d.style.top=(1050+Math.sin(ang)*r*.75*u)+"px";d.style.transform="rotate("+(Math.cos(ang)*12)+"deg) scale("+(.5+.5*u)+")"}else d.style.opacity=0});
+  endCard(t,20.5);
+  fxRender(t);
+}
+window.render=render;render(0);
+</script></body></html>

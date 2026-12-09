@@ -1,0 +1,13 @@
+import sys;sys.path.insert(0,'.')
+from trilha import *
+M=Mix(24.0)
+M.music('fm',120,start_beat=3,mutes=[(10.45,10.6)],pluck_from=7)
+M.add(riser(1.2,.25),.2);M.roulette(.3,1.45,2600);M.add(boom(.8),1.5)
+M.add(tick(700,.3),2.0);M.add(ding(1568,.25),2.6);M.add(ding(2093,.2),2.68)
+for k in range(9):M.add(whoosh(.18,.15),3.75+k*.18);M.add(tick(900+80*k,.15),3.95+k*.18)
+M.add(boom(.9),8.3);M.add(ding(1760,.25),8.3)
+M.add(whoosh(.3,.25),9.35);M.roulette(10.0,10.55,2200);M.add(boom(1.0),10.6);M.add(shimmer(.45),10.6)
+for k,a in enumerate([13.5,14.0,14.5,15.0,15.5,16.0]):M.add(boom(.45),a);M.add(ding(880*(1.12**k),.12),a)
+M.add(shimmer(.4),17.5);M.add(boom(.7),17.5)
+M.add(riser(.6,.25),19.9);M.add(boom(1.0),20.5);M.add(shimmer(.3),20.5)
+M.save('som4.wav',fade_from=23.2);print('ok')

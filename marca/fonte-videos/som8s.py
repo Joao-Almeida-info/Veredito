@@ -1,0 +1,15 @@
+import sys;sys.path.insert(0,'.')
+from trilha import *
+K=1.3
+M=Mix(24.0*K)
+M.add(boom(.7),.25*K);M.add(boom(.9),.75*K);M.add(sad(.2),.3*K)
+M.music('fm',104,start_beat=3,pluck_from=3,c=.25)
+M.add(shimmer(.5),1.5*K);M.add(whoosh(.4,.3),1.45*K);M.add(boom(.6),2.2*K)
+for a in [4.5,6.5,8.5,10.5,16.0]:M.add(whoosh(.3,.25),a*K-.08)
+M.add(tick(700,.3),5.3*K);M.add(tick(700,.3),7.1*K);M.add(ding(1568,.25),7.3*K)
+for k in range(12):M.add(tick(1000,.1),(8.6+k*.15)*K)
+for a in [11.0,12.6,13.2]:M.add(ding(1760,.3),a*K);M.add(ding(2349,.18),a*K+.08)
+M.add(ding(1318,.2),14.2*K)
+for k in range(12):M.add(whoosh(.15,.08),(16.6+k*.12)*K)
+M.add(riser(.6,.25),19.9*K);M.add(boom(1.0),20.5*K);M.add(shimmer(.3),20.5*K)
+M.save('som8s.wav',fade_from=23.2*K);print('ok')

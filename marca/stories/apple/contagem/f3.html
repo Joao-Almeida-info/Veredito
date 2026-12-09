@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/BigShoulders-Bold.ttf)}
+@font-face{font-family:I;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf)}
+@font-face{font-family:IR;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf)}
+@font-face{font-family:M;src:url(/mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:I,sans-serif;color:#111}
+#bg{position:absolute;inset:0;background:radial-gradient(1100px 1300px at 50% 45%,#ffffff 0%,#f5f6f8 60%,#e9ebef 100%)}
+canvas{position:absolute;left:0;top:0}
+.tx{position:absolute;left:0;right:0;text-align:center;z-index:2}
+#t2{z-index:0}
+#logo{z-index:2}
+.H{font-family:H;line-height:.9;letter-spacing:.02em;color:#111318}
+#t1{top:170px;font-size:200px}
+#t2{top:370px;font-size:600px;line-height:.8;color:#1f63e6}
+#t3{top:820px;font-size:170px}
+#t4{top:1330px;font-size:46px;color:#1c1f26}
+#t5{top:1405px;font-family:M,monospace;font-size:38px;color:#1f63e6}
+#logo{position:absolute;left:50%;top:170px;width:420px;margin-left:-210px}
+.o{opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"/libs/three/build/three.module.js","three/addons/":"/libs/three/examples/jsm/"}}</script>
+</head><body>
+<div id="bg"></div>
+<style>.bol{position:absolute;z-index:3;background:#fff;color:#111;font-family:I;font-size:50px;padding:26px 36px;border-radius:44px;box-shadow:0 18px 40px rgba(20,24,40,.18);opacity:0}
+#sabe{position:absolute;inset:0;z-index:5;background:#1f63e6;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;font-family:H;font-size:230px;line-height:.9;text-align:center}
+#cap{position:absolute;left:70px;right:70px;top:150px;z-index:6;background:#fff;color:#111318;font-family:I;font-size:52px;line-height:1.2;text-align:center;padding:30px 36px;border-radius:36px;box-shadow:0 20px 50px rgba(20,24,40,.22);opacity:0}</style>
+<div id="cv-ref"></div>
+<div class="bol" id="b1" style="left:60px;top:240px">Onde tá mais barato?</div>
+<div class="bol" id="b2" style="right:60px;top:420px">Será que vai baixar?</div>
+<div class="bol" id="b3" style="left:80px;top:1240px">Qual vale a pena?</div>
+<div class="bol" id="b4" style="right:90px;top:1420px">Cadê a promoção?? 😵</div>
+<div id="sabe">SABE<br>ONDE?</div>
+<div id="cap"></div>
+<div id="t1" class="tx H o">FALTAM</div>
+<div id="t2" class="tx H o">3</div>
+<div id="t3" class="tx H o">DIAS</div>
+<div id="t6" class="tx o" style="top:1000px;font-size:50px;color:#1c1f26">Ache o jogo e a promoção num lugar só</div>
+<div id="t4" class="tx o">O Veredito abre terça, 8/12, à meia-noite</div>
+<div id="t5" class="tx o">vereditogame.com.br</div>
+<img id="logo" class="o" src="../logo/veredito-logo-texto-escuro.png">
+<script type="module">
+import {THREE,C,tex,lap,lidP,scr,ph,shL,shP,u,io,eo,sm,L,V3,D,camOrbit,camGlide,FLOOR,render} from './base3d.js';
+const SCH=[[8.4, 0], [9.0, 2], [9.6, 3], [9.9, 4], [10.2, 5], [10.5, 6], [10.8, 7], [11.1, 8], [11.4, 9], [11.9, 12], [13.2, 16], [16.8, 29], [18.0, 30], [18.05, 31], [18.1, 32], [18.15, 33], [18.2, 34], [18.25, 35]], CAPS=[[8.4, 11.9, "Digita o nome do jogo\u2026"], [11.9, 13.2, "A busca acha at\u00e9 com o nome pela metade"], [13.2, 16.8, "Nota de quem jogou e o pre\u00e7o da Steam, num lugar s\u00f3"], [16.8, 19.2, "Salva na lista e a gente te avisa quando baixar \ud83d\udd14"]];
+const LJ=['a','b','c'].map(n=>tex('lojas/d'+n+'.jpg'));
+const TX={}; for(const [,i] of SCH) if(!TX[i]) TX[i]=tex('bsd/'+String(i).padStart(3,'0')+'.jpg');
+ph.visible=false; shP.visible=false;
+const $=id=>document.getElementById(id);
+window.setT=function(t){
+  const bob=Math.sin(t*1.2)*.3;
+  lap.position.set(0,bob,0); lap.rotation.set(D(6),D(14+Math.sin(t*.5)*3),D(2)); lidP.rotation.x=D(-14);
+  shL.position.set(0,FLOOR,0); shL.material.opacity=.7;
+  if(t<8.4){ scr.material.map=LJ[Math.floor(t/1.2)%3]; }
+  else { let k=SCH[0][1]; for(const [s,i] of SCH) if(s<=t) k=i; scr.material.map=TX[k]; }
+  if(t<4.8) camOrbit(V3(0,6,0),L(150,138,u(t,0,4.8)),15,L(-14,-6,u(t,0,4.8)),.02);
+  else if(t<6.6) camGlide(scr,1.5,2.5,.5,2.0,42,-10,-4,u(t,4.8,6.6));
+  else if(t<11.9) camGlide(scr,-6,6.2,-2,7.2,40,-10,-4,sm(u(t,8.4,11.9)));
+  else if(t<13.2) camGlide(scr,-4.2,5.6,-3.4,6.0,34,8,-3,u(t,11.9,13.2));
+  else if(t<16.8) camGlide(scr,-6,1.0,4,3.5,52,-12,-5,sm(u(t,13.2,16.8)));
+  else if(t<19.2) camGlide(scr,-6,1.2,-3,1.8,30,8,-4,u(t,16.8,19.2));
+  else if(t<22.8) camOrbit(V3(0,5,0),L(205,212,u(t,19.2,22.8)),15,L(8,12,u(t,19.2,22.8)),.27);
+  else camOrbit(V3(0,5,0),L(215,225,u(t,22.8,25.2)),12,L(-6,-2,u(t,22.8,25.2)),-.04);
+  render();
+  const bo=t<4.8?1:0; [['b1',1.2],['b2',2.4],['b3',3.6],['b4',4.4]].forEach(([id,s])=>{$(id).style.opacity=(t>=s?1:0)*bo});
+  $('sabe').style.display=(t>=6.6&&t<8.4)?'flex':'none';
+  let c=''; for(const [a,b,txt] of CAPS) if(t>=a&&t<b) c=txt; $('cap').textContent=c; $('cap').style.opacity=c?1:0;
+  const out=t<22.8?1:0;
+  $('t1').style.opacity=(t>=19.2?1:0)*out; $('t2').style.opacity=(t>=19.8?1:0)*out; $('t3').style.opacity=(t>=20.4?1:0)*out; $('t6').style.opacity=(t>=21.0?1:0)*out;
+  const e=t>=22.8?1:0; $('logo').style.opacity=e; $('t4').style.opacity=e; $('t5').style.opacity=t>=23.3?1:0;
+};
+THREE.DefaultLoadingManager.onLoad=()=>{setT(0);window.pronto=true;};
+</script></body></html>

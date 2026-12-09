@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;image-rendering:pixelated}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 3px,transparent 3px 6px);pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.75) 100%);pointer-events:none}
+#glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.35;filter:blur(14px)}
+</style></head><body>
+<canvas id="c" width="180" height="320"></canvas>
+<canvas id="glow" width="180" height="320" style="width:1080px;height:1920px"></canvas>
+<div id="scan"></div><div id="vig"></div>
+<script>
+/*FONT*/
+const cv=document.getElementById("c"),x=cv.getContext("2d"),gc=document.getElementById("glow").getContext("2d");x.imageSmoothingEnabled=false;
+const W=180,H=320,Y="#FFD447",CY="#38E1FF",PK="#FF4FA3",GR="#4BD887",WH="#F4F4F8",BG="#0a0d1c",RD="#c0392b";
+function txt(s,px,py,sc,col,center,sh){s=String(s).toUpperCase();const w=s.length*6*sc-sc;let x0=center?Math.round(px-w/2):px;
+  if(sh)txt(s,px+sc,py+sc,sc,sh,center);
+  x.fillStyle=col;for(const ch of s){const g=F[ch]||F[" "];for(let i=0;i<35;i++)if(g[i]==="1")x.fillRect(x0+(i%5)*sc,py+Math.floor(i/5)*sc,sc,sc);x0+=6*sc}}
+function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+const st=(()=>{const r=rnd(7);return Array.from({length:70},()=>[Math.floor(r()*W),Math.floor(r()*H),r()<.2?2:1,r()])})();
+const IM={};["elden","hades","stardew","terraria","hollow","celeste","bg3","w3","cp","balatro"].forEach(n=>{const i=new Image();i.src="../img/"+n+".jpg";IM[n]=i});
+const sm=document.createElement("canvas"),smx=sm.getContext("2d");
+function pcover(n,px,py,w,h,res){const i=IM[n];if(!(i&&i.complete))return;sm.width=res;sm.height=Math.round(res*1.5);smx.imageSmoothingEnabled=true;smx.drawImage(i,0,0,sm.width,sm.height);x.drawImage(sm,0,0,sm.width,sm.height,px,py,w,h);x.fillStyle=WH;x.fillRect(px-1,py-1,w+2,1);x.fillRect(px-1,py+h,w+2,1);x.fillRect(px-1,py,1,h);x.fillRect(px+w,py,1,h)}
+const blink=(t,f)=>Math.floor(t*f)%2===0;
+// mascote: o próprio logo do Veredito com perninhas
+const BODY=[".BBBBBBBB.","BBBBBBBBBB","BBKBBBBKBB","BBBBBBBBWB","BBBBBBBWWB","BWBBBBWWBB","BWWBBWWBBB","BBWWWWBBBB","BBBWWBBBBB",".BBBBBBBB."];
+const LEGS=[["..K....K..",".KK....KK."],["...K..K...","..KK.KK..."],["..K...K...",".KK..KK..."]];
+const PAL={B:"#2E6BF0",K:"#111628",W:"#FFFFFF",D:"#1b47a8"};
+function hero(px,py,fr,flip,squash){px=Math.round(px);py=Math.round(py);const rows=BODY.concat(LEGS.at(fr));
+  const sy=squash||0;rows.forEach((r,j)=>{for(let i=0;i<10;i++){const c=r[flip?9-i:i];if(c!=="."){x.fillStyle=PAL[c];x.fillRect(px+i,py+j+(j<10?sy:0),1,1)}}})}
+// fase de plataforma: mundo em coordenadas
+const GROUND=262;
+const PL=[{x:62,top:222,c:"elden",t:"NOTA COM",u:"RARIDADE",col:Y},{x:112,top:192,c:"stardew",t:"AVISO DE",u:"PROMOCAO",col:GR},{x:162,top:207,c:"hollow",t:"ADIVINHA",u:"O JOGO",col:CY},{x:212,top:177,c:"bg3",t:"SUA",u:"TIER LIST",col:PK}];
+const QB={x:258,y:118};
+// trajetória: [t0,x0,y0,t1,x1,y1,altura do pulo] ; corrida no chão entre pulos
+const J=[[2.0,26,GROUND,2.55,PL[0].x+8,PL[0].top,34],[3.45,PL[0].x+12,PL[0].top,4.0,PL[1].x+8,PL[1].top,30],[4.9,PL[1].x+12,PL[1].top,5.45,PL[2].x+8,PL[2].top,22],[6.35,PL[2].x+12,PL[2].top,6.9,PL[3].x+8,PL[3].top,30],[7.8,PL[3].x+12,PL[3].top,8.15,QB.x-5,QB.y+12+10,0]];
+function heroAt(t){ // devolve x,y (pés),estado
+  if(t<2.0){const u=(t-1.3)/.7;return {x:-10+36*Math.max(0,Math.min(1,u)),y:GROUND,run:t>=1.3}}
+  for(let k=0;k<J.length;k++){const j=J[k];
+    if(t>=j[0]&&t<j[3]){const u=(t-j[0])/(j[3]-j[0]);const xx=j[1]+(j[4]-j[1])*u;
+      if(k===4){const yy=j[2]+(j[5]-j[2])*(1-Math.pow(1-u,2));return {x:xx,y:yy,air:true}}
+      const yy=j[2]+(j[5]-j[2])*u-j[6]*4*u*(1-u);return {x:xx,y:yy,air:true}}
+    const nx=J.at(k+1);const tEnd=nx?nx[0]:99;
+    if(t>=j[3]&&t<tEnd){const u=(t-j[3])/Math.max(.01,tEnd-j[3]);if(k===4)break;return {x:j[4]+4*Math.min(1,u*1.2),y:j[5],run:u>.6,land:t-j[3]}}}
+  // cabeçada no bloco ? e queda
+  if(t>=8.15&&t<8.75){const u=(t-8.15)/.6;return {x:QB.x-5+14*u,y:QB.y+22+(GROUND-QB.y-22)*u*u,air:true}}
+  return {x:QB.x+9,y:GROUND,land:t-8.75}}
+const COINS=[[44,236],[92,190],[140,170],[190,180],[236,150]];
+function render(t){
+  x.setTransform(1,0,0,1,0,0);x.fillStyle="#000";x.fillRect(0,0,W,H);
+  let sx=0,sy=0;for(const [a,amp] of [[1.0,2],[8.15,3],[9.3,5],[14.3,3]]){if(t>=a&&t<a+.35){const k=1-(t-a)/.35;sx=Math.round(Math.sin(t*90)*amp*k);sy=Math.round(Math.cos(t*77)*amp*k)}}
+  if(t<.4){const u=t/.4;x.fillStyle=WH;const hh=Math.max(1,Math.round(H*Math.max(0,(u-.35)/.65))),ww=Math.round(W*Math.min(1,u/.35));x.fillRect((W-ww)/2,(H-hh)/2,ww,hh);post();return}
+  if(t>=19.4){const u=Math.min(1,(t-19.4)/.5);x.fillStyle=WH;const hh=Math.max(1,Math.round(H*(1-Math.min(1,u/.5)))),ww=Math.max(2,Math.round(W*(1-Math.max(0,(u-.5)/.5))));if(u<1)x.fillRect((W-ww)/2,(H-hh)/2,ww,hh);post();return}
+  x.setTransform(1,0,0,1,sx,sy);
+  x.fillStyle=BG;x.fillRect(-8,-8,W+16,H+16);
+  const inLevel=t>=1.0&&t<9.4;
+  const cam=inLevel?Math.max(0,Math.min(300-W,heroAt(t).x-60)):0;
+  for(const s of st){const yy=Math.floor((s[1]+t*(s[2]===2?40:18))%H),xx=Math.floor(((s[0]-cam*.3)%W+W)%W);x.fillStyle=s[3]<.5?"#3a4170":"#8890c0";x.fillRect(xx,yy,s[2],s[2])}
+  if(t<1.0){ // título rápido
+    txt("VEREDITO",90,92,3,Y,true,RD);txt("GAME",90,122,2,CY,true);
+    for(let i=0;i<3;i++){x.fillStyle=[Y,CY,PK][i];x.fillRect(30+i*40,146,40,3)}
+    hero(85,200-10,0,false);
+    if(t<.75){if(blink(t,5))txt("INSIRA FICHA",90,234,2,WH,true)}else{txt("CREDITO 01",90,234,2,GR,true);txt("+1",90,176,2,Y,true)}
+  }else if(t<9.4){ // fase 1: o mascote pula de capa em capa
+    x.save();x.translate(-Math.round(cam),0);
+    // chão de blocos
+    for(let gx=-20;gx<320;gx+=10){x.fillStyle=(gx/10)%2?"#2a3570":"#22306a";x.fillRect(gx,GROUND+12,10,10);x.fillStyle="#141c45";x.fillRect(gx,GROUND+22,10,40)}
+    x.fillStyle=GR;x.fillRect(-20,GROUND+12,340,2);
+    // plataformas de capa
+    PL.forEach((p,i)=>{x.fillStyle="#1a2150";x.fillRect(p.x+2,p.top+39,22,GROUND+12-(p.top+39));pcover(p.c,p.x,p.top,26,39,12)});
+    // moedas
+    const h=heroAt(t);
+    COINS.forEach((c,i)=>{if(h.x+5>c[0]-3&&t>1.3&&Math.abs(h.y-6-c[1])<20&&h.x>c[0]-8)return;const fr=Math.floor(t*8+i)%4;x.fillStyle=Y;const w=[4,3,1,3].at(fr);x.fillRect(c[0]+2-Math.floor(w/2),c[1],w,6);x.fillStyle="#b8860b";if(w>2)x.fillRect(c[0]+2,c[1]+1,1,4)});
+    // bloco ?
+    const bump=t>=8.15&&t<8.35?-Math.round(4*Math.sin((t-8.15)/.2*Math.PI)):0;const used=t>=8.15;
+    x.fillStyle=used?"#7a5a1a":Y;x.fillRect(QB.x,QB.y+bump,12,12);x.fillStyle=used?"#5a4010":"#b8860b";x.fillRect(QB.x,QB.y+11+bump,12,1);x.fillRect(QB.x+11,QB.y+bump,1,12);
+    if(!used)txt("?",QB.x+3,QB.y+3,1,used?"#5a4010":"#7a4a00");
+    // o 13 sai do bloco
+    if(t>=8.15){const u=Math.min(1,(t-8.15)/.5);txt("13",QB.x+6,QB.y-8-34*u,2,Y,true,RD)}
+    // mascote
+    const fr=h.air?2:(h.run?Math.floor(t*12)%2:0),sq=h.land!=null&&h.land<.12?1:0;hero(h.x,h.y-12,fr,false,sq);
+    // poeira ao pousar
+    if(h.land!=null&&h.land<.25){const k=Math.floor(h.land*16);x.fillStyle="#8890c0";x.fillRect(h.x-2-k,h.y-1,2,1);x.fillRect(h.x+10+k,h.y-1,2,1)}
+    x.restore();
+    // letreiro da fase atual (fixo na tela)
+    const ph=[[2.55,3.45,0],[4.0,4.9,1],[5.45,6.35,2],[6.9,7.8,3]].find(p=>t>=p[0]&&t<p[1]+.35);
+    if(ph){const p=PL[ph[2]],k=Math.min(1,(t-ph[0])/.12);txt("FASE "+(ph[2]+1),90,40,1,"#8890c0",true);txt(p.t,90,54,k<1?3:2,WH,true);txt(p.u,90,72,k<1?4:3,p.col,true,"#000")}
+    if(t<2.5)txt("FASE 1-1",90,60,2,WH,true);
+    // moedas no placar
+    let n=0;COINS.forEach(c=>{if(t>1.3&&heroAt(t).x>c[0])n++});
+    x.fillStyle=Y;x.fillRect(8,10,4,6);txt("X"+String(n).padStart(2,"0"),15,10,1,WH);txt("8/12",W-8-23,10,1,CY);
+  }else if(t<12.3){ // FALTAM 13 DIAS
+    const k=Math.min(1,(t-9.4)/.15);txt("FALTAM",90,58,3,WH,true);txt("13",90,k<1?100:110,k<1?12:9,Y,true,RD);txt("DIAS",90,190,4,CY,true);
+    if(t>=10.0)txt("PARA O VEREDITO ABRIR",90,236,1,"#8890c0",true);
+    hero(10+((t-9.4)*60)%170,268,Math.floor(t*12)%2,false);
+  }else if(t<15.0){ // recordes = fundadores
+    txt("FUNDADORES",90,22,2,Y,true);txt("SO 100 VAGAS",90,42,1,PK,true);
+    for(let i=0;i<5;i++){const yy=70+i*24;txt("#"+String(i+1).padStart(3,"0"),24,yy,2,i?WH:Y);
+      if(i===0){const L="ABCDEFGHIJKLMNOPQRSTUVWXYZ";txt(L.at(Math.floor(t*12)%26)+(blink(t,4)?"_":" "),108,yy,2,CY)}else txt("???",108,yy,2,"#5a6190")}
+    txt(". . .",90,196,2,"#5a6190",true);txt("#100",24,218,2,WH);txt("???",108,218,2,"#5a6190");
+    if(t>=13.2&&blink(t,3))txt("SEU NOME AQUI?",90,252,2,CY,true);
+  }else{ // final: bandeira 8/12
+    txt("APERTE START",90,34,2,WH,true);txt("8/12",90,58,6,Y,true,RD);
+    txt("VEREDITOGAME",90,116,2,WH,true);txt(".COM.BR",90,134,2,CY,true);
+    // mastro e bandeira
+    x.fillStyle="#8890c0";x.fillRect(132,160,2,60);const fy=162+Math.min(1,(t-15.3)/.8)*0;x.fillStyle=GR;x.fillRect(134,fy,16,10);
+    x.fillStyle="#22306a";for(let gx=0;gx<W;gx+=10)x.fillRect(gx,220,10,8);x.fillStyle=GR;x.fillRect(0,220,W,1);
+    const hx=Math.min(110,-10+(t-15.0)*80),jump=t>16.6&&t<17.2?-Math.round(14*Math.sin((t-16.6)/.6*Math.PI)):0;
+    hero(hx,208+jump,hx<110?Math.floor(t*12)%2:(jump?2:0),false);
+    if(t>=16.6){for(let i=0;i<6;i++){const a=i*1.05+t*3,r=10+(t-16.6)*30;if(t<17.6){x.fillStyle=[Y,CY,PK][i%3];x.fillRect(Math.round(115+Math.cos(a)*r),Math.round(196+Math.sin(a)*r*.6),2,2)}}}
+    txt("QUAL FASE PRIMEIRO?",90,240,1,"#cfd3ff",true);
+  }
+  post();
+}
+function post(){gc.clearRect(0,0,W,H);gc.drawImage(cv,0,0)}
+window.render=render;
+</script></body></html>
