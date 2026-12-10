@@ -1,0 +1,21 @@
+{
+ "nome": "teste-voz",
+ "segundos": 13,
+ "voz": "voz ok 8.75 de 13.0",
+ "som": {
+  "seed": 41,
+  "estilo": "abismo",
+  "bpm": 90,
+  "energia": 0.4,
+  "musica": [
+   [
+    0,
+    13
+   ]
+  ],
+  "efeitos": []
+ },
+ "status": "ok",
+ "erros": [],
+ "video": "https://vereditogame.com.br/marca/videos/veredito-auto-teste-voz.mp4"
+}

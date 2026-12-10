@@ -1,3 +1,4 @@
 veredito-auto-teste-detector.mp4
 veredito-auto-livre-prova.mp4
 veredito-auto-livre-mergulho.mp4
+veredito-auto-teste-voz.mp4
