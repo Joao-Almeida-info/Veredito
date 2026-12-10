@@ -41,14 +41,13 @@ Funções do `lib.js`:
 - Utilidades: `cl`, `sm(a,b,t)` (suave), `eo` (desacelera), `back` (passa e volta), `rnd(seed)`, `rr`, `dig` (texto digitado).
 `capas` = appids da Steam (números) de todas as capas usadas; elas são baixadas antes de gravar.
 
-## Regras que dão retenção (medidas no nosso Instagram)
-- Gancho no quadro 0: a pergunta/promessa já aparece escrita no primeiro quadro. Nada de logo no começo.
-- Ritmo rápido: algo muda a cada 1,2–1,8 s. Vídeo de 8 a 13 s, para assistirem mais de uma vez.
-- Texto grande (60–110 px), no máximo 6 palavras por tela, contorno `st:10` para ler sem som.
-- Tudo que importa entre y 180 e y 1500 (embaixo fica a legenda do Instagram; em cima, a interface).
-- Final com chamada para comentar ou mandar para um amigo, e `marca()`.
-- Determinístico: nada de `Math.random()` ou `Date`; use `rnd(seed)`. Sem rede, sem imagens de fora.
-- Sem pessoas reais, logos de marcas, personagens protegidos ou músicas de terceiros.
+## Liberdade
+Não existe formato, estilo ou fórmula a seguir: a ideia, o visual, o ritmo e o tom são de quem cria.
+Só o que é obrigatório por motivo técnico ou legal:
+- Tamanho 1080×1920, `render(t)` determinístico (sem `Math.random()` ou `Date`; use `rnd(seed)`), sem rede e sem imagens de fora (capas da Steam só pelo appid em `capas`).
+- No Instagram a legenda cobre a parte de baixo do vídeo: o que precisa ser lido fica acima de y ≈ 1500.
+- Números sobre jogos (nota, preço, desconto, %) vêm do banco do Veredito, nunca inventados.
+- Sem pessoas reais, logos ou interfaces reconhecíveis de outras marcas, personagens protegidos ou músicas de terceiros.
 
 ## Som (`som.py`)
 `progressao` "P1" (synthwave) ou "P2" (mais leve); `batida` em segundos por tempo (0,3–0,8; alinhe aos cortes);
