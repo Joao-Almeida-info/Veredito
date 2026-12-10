@@ -27,6 +27,8 @@ Opiniões de quem assiste aos testes. Não são regras, mas pesam: ele conhece o
 - 2026-12-10 · No perfil, livre-ceu tem 287 views (postado na mão pelo dono) contra 10–37 dos outros (agendados pelo Metricool).
   Diferenças: postado na mão, pouco texto, nada de "propaganda" do site, pergunta sobre quem assiste ("qual é a sua estrela?").
   Teste em andamento: o vira-noite também será postado na mão. Se passar de 200, pesa o "postar na mão"; se ficar em ~30, pesa o conteúdo.
+- 2026-12-10 · Vozes: das 8 testadas, só o narrador agradou ("apenas o narrador é bom"). Usar só ele; variar pelo roteiro.
+- 2026-12-10 · Pausas com "..." no texto da voz dão tempo de respirar (ideia do dono).
 
 ## Vídeos
 - 2026-11 · varios · contagem regressiva para a abertura, cartões de raridade, "marca aquele amigo" · artes animadas em fundo escuro · pulo 63–95%

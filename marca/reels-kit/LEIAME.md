@@ -193,10 +193,9 @@ O `render.js` e o `quadros.js` servem a pasta por http e ligam o WebGL (SwiftSha
 Um pedido pode ter voz: `"voz":{"falas":["E se a nota virasse *raridade?*",{"texto":"Lendário.","t":6}],"velocidade":1.05,"pausa":0.3}`.
 - Vozes do Piper (instaladas pelo workflow; nada de conta nem chave): "faber" (CC0, a mais natural) e "edresson" (CC BY 4.0:
   se usar, ponha "Voz: Edresson Casanova, CC BY 4.0" na descrição do post).
-- VARIEDADE: cada fala pode ter "personagem" (narrador, trailer, mascote, locutor, robo, telefone, segredo, tv) ou os campos soltos
-  "voz", "tom" (semitons, + agudo / − grave), "efeito" (radio, telefone, megafone, robo, eco, caverna, sala, sussurro, tv),
-  "emocao" (calmo, normal, animado, tenso) e "velocidade". Dá para fazer diálogo: o mascote fala, o narrador responde.
-  window.FALA[i].personagem diz quem está falando (bom para trocar a cor, a cena ou a pose).
+- A VOZ É O NARRADOR: o dono ouviu 8 personagens (mascote agudo, trailer, rádio, robô, telefone, sussurro, TV) e aprovou só o
+  narrador (faber, um pouco grave, calmo, com som de sala). Ele é o padrão de toda fala. Varie pelo ROTEIRO (ritmo, pausas,
+  frases curtas, perguntas), não pela voz. Ainda dá para ajustar "emocao" (calmo, normal, animado, tenso) ou "velocidade" numa fala.
 - PAUSAS no roteiro: "..." ou "…" = 0,6 s; "[pausa 1.2]" = o tempo que quiser; ". " no meio da fala = 0,3 s. A legenda espera junto.
 - A fábrica gera a fala ANTES de gravar e entrega à página `window.FALA` (início e fim de cada frase e de cada palavra).
   Assim a página monta as cenas no ritmo da voz: `falaEm(t)` diz qual frase está sendo dita; `palavraEm(t)`, a palavra.

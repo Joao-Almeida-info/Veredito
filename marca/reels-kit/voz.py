@@ -10,7 +10,7 @@ cada fala: "texto"  ou  {"texto": "...", "t": 3.2, "personagem": "mascote", "voz
   se usar, credite "Voz: Edresson Casanova, CC BY 4.0" na descrição do post).
 - tom: semitons (+ agudo, − grave), sem mudar a velocidade. efeito: radio, telefone, megafone, robo, eco, caverna, sussurro, tv.
 - emocao: calmo, normal, animado, tenso (mexe no ritmo e na variação da fala).
-- PERSONAGENS prontos (atalhos; qualquer campo da fala sobrescreve): veja PERSONAGENS abaixo.
+- Padrão: o personagem "narrador" (a voz que o dono aprovou). Os campos da fala ainda o ajustam, se preciso.
 Saída: wav mono 44,1 kHz no tempo certo + fala.json (window.FALA, com "personagem" em cada frase).
 Modelos: ~/piper-voz/pt_BR-<voz>-<qualidade>.onnx (o workflow baixa) ou PIPER_DIR."""
 import sys, json, os, wave, io, re
@@ -22,15 +22,8 @@ DIR = os.environ.get("PIPER_DIR", os.path.expanduser("~/piper-voz"))
 MODELOS = {"faber": "pt_BR-faber-medium.onnx", "edresson": "pt_BR-edresson-low.onnx"}
 EMOCAO = {  # length_scale (×), noise_scale, noise_w
     "calmo": (1.12, .55, .6), "normal": (1.0, .667, .8), "animado": (.9, .8, 1.0), "tenso": (.96, .45, .5)}
-PERSONAGENS = {
+PERSONAGENS = {  # o dono escolheu: só o narrador (os outros testados em 10/12 não agradaram)
     "narrador": {"voz": "faber", "tom": -1.5, "efeito": "sala", "emocao": "calmo"},
-    "trailer":  {"voz": "faber", "tom": -4, "efeito": "caverna", "emocao": "tenso", "velocidade": .92},
-    "mascote":  {"voz": "faber", "tom": 5, "emocao": "animado", "velocidade": 1.08},
-    "locutor":  {"voz": "edresson", "tom": 0, "efeito": "radio", "emocao": "animado"},
-    "robo":     {"voz": "faber", "tom": -2, "efeito": "robo", "emocao": "tenso"},
-    "telefone": {"voz": "faber", "tom": 1, "efeito": "telefone"},
-    "segredo":  {"voz": "faber", "tom": 1, "efeito": "sussurro", "emocao": "calmo"},
-    "tv":       {"voz": "edresson", "tom": 1, "efeito": "tv", "emocao": "normal"},
 }
 _cache = {}
 
@@ -142,7 +135,7 @@ def main(rec, saida, saida_json):
     pista = np.zeros(int(T * SR) + 4 * SR, np.float32); t = float(R.get("inicio", .3)); F = []
     for f in R.get("falas", []):
         if isinstance(f, str): f = {"texto": f}
-        f = dict(f); f.setdefault("personagem", R.get("personagem"))
+        f = dict(f); f.setdefault("personagem", R.get("personagem") or "narrador")
         if "voz" in R and "voz" not in f and not f.get("personagem"): f["voz"] = R["voz"]
         t = float(f.get("t", t)); a, quem, trechos = fala_audio(f, vel)
         i = int(t * SR); a = a[: max(0, len(pista) - i)]; pista[i:i + len(a)] += a
