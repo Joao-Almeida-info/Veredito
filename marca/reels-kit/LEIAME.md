@@ -99,6 +99,10 @@ Não existe formato, estilo ou fórmula a seguir: a ideia, o visual, o ritmo e o
 Só o que é obrigatório por motivo técnico ou legal:
 - Tamanho 1080×1920, `render(t)` determinístico (sem `Math.random()` ou `Date`; use `rnd(seed)`), sem rede e sem imagens de fora (capas da Steam só pelo appid em `capas`).
 - No Instagram a legenda cobre a parte de baixo do vídeo: o que precisa ser lido fica acima de y ≈ 1500.
+- **Tempo de leitura:** todo texto que precisa ser lido fica parado e inteiro na tela por pelo menos
+  `tempoLeitura(texto)` segundos (lib.js: 0,6 s + 0,3 s por palavra; números e preços contam como palavra), e com
+  letra de pelo menos 48 px. O olho precisa de ~0,3 s só para achar o texto depois de um corte, e lê ~200 palavras por
+  minuto no celular. Se a ideia pede ritmo rápido, use menos palavras por tela, não menos tempo.
 - Números sobre jogos (nota, preço, desconto, %) vêm do banco do Veredito, nunca inventados.
 - Sem pessoas reais, logos ou interfaces reconhecíveis de outras marcas, personagens protegidos ou músicas de terceiros.
 

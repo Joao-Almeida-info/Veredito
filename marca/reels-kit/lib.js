@@ -133,3 +133,5 @@ function sonar(t,t0,X,Y,cor,periodo,raio){if(t<t0)return;periodo=periodo||1.2;ra
 /* particulas de "neve marinha": pontinhos que descem devagar (dá sensação de profundidade) */
 function neveMarinha(t,n,seed,al){const r=rnd(seed||31);x.save();x.fillStyle="#d8fff4";
   for(let i=0;i<n;i++){const px=r()*W+Math.sin(t*.5+i)*8,v=8+r()*22,py=(r()*H+t*v)%H,s=1+r()*2.5;x.globalAlpha=(al??.5)*(.3+r()*.7);x.fillRect(px,py,s,s)}x.restore()}
+/* tempo mínimo (s) que um texto precisa ficar parado e inteiro na tela para ser lido no celular */
+function tempoLeitura(s){const n=String(s).trim().split(/\s+/).filter(Boolean).length;return 0.6+0.3*n}
