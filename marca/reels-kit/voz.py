@@ -15,7 +15,8 @@ def sintetiza(voz, texto, vel):
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
         try:
-            from piper import SynthesisConfig
+            try: from piper_tts import SynthesisConfig
+            except ImportError: from piper import SynthesisConfig
             voz.synthesize_wav(texto, w, syn_config=SynthesisConfig(length_scale=1.0 / vel))
         except (ImportError, AttributeError, TypeError):
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(voz.config.sample_rate)
@@ -44,7 +45,8 @@ def palavras(texto, t0, t1):
 
 def main(rec, saida, saida_json):
     R = json.load(open(rec)); T = float(R.get("T", 15)); vel = float(R.get("velocidade", 1.05))
-    from piper import PiperVoice
+    try: from piper_tts import PiperVoice
+    except ImportError: from piper import PiperVoice
     voz = PiperVoice.load(MODELO)
     pista = np.zeros(int(T * SR) + SR, np.float32); t = float(R.get("inicio", .3)); F = []
     for f in R.get("falas", []):
