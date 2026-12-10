@@ -187,3 +187,27 @@ O `render.js` e o `quadros.js` servem a pasta por http e ligam o WebGL (SwiftSha
 - `capa3d(P,id)` — a capa do jogo (`c/<id>.jpg`) como um cartucho com espessura e brilho, para girar, cair, empilhar.
 - Vitrine: `modelos/amostra-3d.html`. Exemplo mínimo no topo de `kit3d.js`.
 - Custa ~0,4 s por quadro (um reel de 20 s grava em uns 5–10 min no Actions). Use quando o volume fizer diferença, não em tudo.
+
+## Narração (voz.py, Piper)
+
+Um pedido pode ter voz: `"voz":{"falas":["E se a nota virasse *raridade?*",{"texto":"Lendário.","t":6}],"velocidade":1.05,"pausa":0.3}`.
+- A voz é o Piper com a voz pt_BR "faber" (licença CC0), instalada pelo workflow; nada de conta nem chave.
+- A fábrica gera a fala ANTES de gravar e entrega à página `window.FALA` (início e fim de cada frase e de cada palavra).
+  Assim a página monta as cenas no ritmo da voz: `falaEm(t)` diz qual frase está sendo dita; `palavraEm(t)`, a palavra.
+- `legendaFala(t,{Y,sz,destaque})` faz a legenda karaokê: cada palavra surge quando é dita; `*palavras*` marcadas ficam maiores.
+- A música abaixa sozinha quando a voz fala (sidechain). Escreva como se fala: frases curtas, vírgulas onde respira.
+- Tempo de leitura com voz: a frase fica na tela até a próxima começar (ou 0,9 s depois do fim); a voz já guia o olho.
+- Se a narração passar do fim do vídeo, o prontos/<nome>.json avisa: aumente "segundos" ou corte texto.
+- Para testar quadros localmente sem voz, ponha uma FALA de mentira na página (veja modelos/amostra-motion.html).
+
+## Motion (acabamento de editor)
+
+`cenaZ` (câmera atravessando camadas com profundidade e desfoque), `hud` (cantoneiras, rótulo, contador, grade, mira),
+`brilho`/`Tbrilho` (neon), `anelLuz` (arco de luz que se desenha soltando partículas), `varredura` (faixa de luz para emendar cenas),
+`Tpalavras` (texto palavra por palavra, sem voz). Vitrine: `modelos/amostra-motion.html`.
+O que faz parecer "de editor": UMA cor principal levada a sério, cenas que se emendam sem corte seco, texto no ritmo da fala,
+e detalhes pequenos de painel que ninguém lê mas que dão acabamento.
+
+## Chamada para comentar
+Pedir comentário funciona ("comenta X"), mas só prometa o que alguém vai cumprir de verdade: ninguém responde DMs automaticamente.
+Pergunta aberta ("qual jogo te fez virar a noite?") é sempre honesta.

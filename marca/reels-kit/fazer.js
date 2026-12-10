@@ -1,4 +1,5 @@
 // Fábrica de reels: para cada pedido em fila/*.json, baixa as capas, grava o vídeo com som e publica em marca/videos.
+// Narração opcional: "voz":{"falas":["frase",{"texto":"*ênfase*","t":3}],"velocidade":1.05} (ver voz.py e LEIAME).
 // Pedido: {"nome":"duelo-terror","segundos":11.5,"html":"<!doctype html>...","som":{...receita de som.py...},"capas":["739630","381210"]}
 // Roda no GitHub Actions (.github/workflows/reel.yml). Saída: marca/videos/veredito-auto-<nome>.mp4 (+ linha em publicar.txt)
 // e marca/reels-kit/prontos/<nome>.jpg (folha de quadros para conferir) e <nome>.json (o pedido, com "status").
@@ -14,7 +15,15 @@ async function baixa(id){const f=path.join(K,'c',id+'.jpg');if(fs.existsSync(f))
     const st={nome,status:'ok',erros:[]};
     try{const seg=Math.min(Math.max(+p.segundos||10,4),45);
       for(const id of p.capas||[])await baixa(String(id));
-      const html=path.join(K,'_'+nome+'.html');fs.writeFileSync(html,p.html);
+      const html=path.join(K,'_'+nome+'.html');let pagina=p.html;
+      const vozWav=path.join(K,'_'+nome+'.voz.wav'),vozJson=path.join(K,'_'+nome+'.fala.json'),vozRec=path.join(K,'_'+nome+'.voz.rec.json');
+      if(p.voz&&!p.soQuadros){ // narração: gera a fala antes de gravar e entrega os tempos de cada palavra à página (window.FALA)
+        fs.writeFileSync(vozRec,JSON.stringify(Object.assign({},p.voz,{T:seg})));
+        const vo=execFileSync('python3',[path.join(K,'voz.py'),vozRec,vozWav,vozJson]).toString().trim();if(!/^voz ok/.test(vo))throw new Error('voz: '+vo.slice(0,300));
+        if(/passou do fim/.test(vo))st.erros.push('a narração passou do fim do vídeo: '+vo);st.voz=vo;
+        const inj='<script>window.FALA='+fs.readFileSync(vozJson,'utf8')+'</script>';pagina=/<body[^>]*>/i.test(pagina)?pagina.replace(/<body[^>]*>/i,m=>m+inj):inj+pagina}
+      else if(p.voz&&p.soQuadros&&p.voz.falaTeste){pagina='<script>window.FALA='+JSON.stringify(p.voz.falaTeste)+'</script>'+pagina}
+      fs.writeFileSync(html,pagina);
       if(Array.isArray(p.quadros)&&p.quadros.length){ // imagens paradas (posts, cartões): prontos/<nome>-<i>.png
         const o=execFileSync('node',[path.join(K,'quadros.js'),path.basename(html),p.quadros.map(Number).join(','),path.join(K,'prontos',nome)],{cwd:K}).toString().trim();
         if(o!=='ok')st.erros.push('erros na página: '+o.slice(0,500));
@@ -26,7 +35,9 @@ async function baixa(id){const f=path.join(K,'c',id+'.jpg');if(fs.existsSync(f))
       fs.writeFileSync(rec,JSON.stringify(Object.assign({T:seg},p.som||{},{T:seg})));
       execFileSync('python3',[path.join(K,'som.py'),rec,wav]);
       const final=path.join(RAIZ,'marca/videos','veredito-auto-'+nome+'.mp4');
-      execFileSync('ffmpeg',['-v','error','-y','-i',mudo,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',final]);
+      if(fs.existsSync(vozWav)) // voz por cima; a música abaixa sozinha quando alguém fala (sidechain)
+        execFileSync('ffmpeg',['-v','error','-y','-i',mudo,'-i',wav,'-i',vozWav,'-filter_complex','[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=1.5,asplit=2[v1][v2];[1:a]aformat=sample_rates=44100:channel_layouts=stereo[m0];[m0][v1]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[m];[m][v2]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]','-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',final]);
+      else execFileSync('ffmpeg',['-v','error','-y','-i',mudo,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',final]);
       // folha de conferência: 6 quadros
       const ts=[0,.15,.35,.55,.75,.95].map(f=>(f*seg).toFixed(2));const qs=[];
       for(const [i,t] of ts.entries()){const q=path.join(K,`_q${i}.jpg`);execFileSync('ffmpeg',['-v','error','-y','-ss',t,'-i',final,'-frames:v','1','-vf','scale=270:-1',q]);qs.push(q)}
@@ -34,7 +45,7 @@ async function baixa(id){const f=path.join(K,'c',id+'.jpg');if(fs.existsSync(f))
       const pub=path.join(RAIZ,'marca/videos/publicar.txt');const linhas=fs.readFileSync(pub,'utf8').split('\n').filter(Boolean);
       const v='veredito-auto-'+nome+'.mp4';if(!linhas.includes(v))linhas.push(v);fs.writeFileSync(pub,linhas.join('\n')+'\n');
       st.video='https://vereditogame.com.br/marca/videos/'+v;
-      for(const f of[html,mudo,wav,rec,...qs])fs.rmSync(f,{force:true});
+      for(const f of[html,mudo,wav,rec,vozWav,vozJson,vozRec,...qs])fs.rmSync(f,{force:true});
     }catch(e){if(!(e&&e.ok)){st.status='falhou';st.erros.push(String(e.message||e).slice(0,800))}}
     fs.writeFileSync(path.join(K,'prontos',nome+'.json'),JSON.stringify(Object.assign({},p,{html:undefined},st),null,1));
     fs.rmSync(path.join(K,'fila',arq));console.log(nome,st.status,st.erros.join(' | '))}})();

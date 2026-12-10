@@ -564,3 +564,54 @@ function rostoMascote(ctx,t,p){emOutroCanvas(ctx,()=>{x.clearRect(0,0,ctx.canvas
   const pisca=p.piscar!==false&&((t+(p.seed||0)*.7)%3.4)<.12;_mOlho(p.olhos||"normal",-44,-30,p,-1,pisca);_mOlho(p.olhos||"normal",70,-30,p,1,pisca);
   x.fillStyle=MASC.rubor;const rb=p.rubor||1;x.beginPath();x.ellipse(-92,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();x.beginPath();x.ellipse(112,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();
   _mBoca(p.boca||"sorriso");x.strokeStyle="#ffffff";x.lineWidth=22;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(-56,80);x.lineTo(-14,116);x.lineTo(66,44);x.stroke();x.restore()})}
+
+/* ===================== NARRAÇÃO (voz do Piper) =====================
+   Com "voz" no pedido, a fábrica gera a fala ANTES de gravar e entrega à página:
+     window.FALA = [{t0,t1,texto,palavras:[{p,t0,t1,e}]}]   (segundos; e = palavra marcada com *asteriscos* no roteiro)
+   falaEm(t) → {i,f} a frase que está (ou acabou de ser) dita.  palavraEm(t) → a palavra sendo dita agora.
+   legendaFala(t,o): a legenda "karaokê" — cada palavra surge quando é dita, a atual em destaque, as *marcadas* maiores.
+     o = {Y, sz, larg, f, w, cor, destaque, enfase(escala), fica(s depois do fim), alinhar} */
+const _FALA=()=>window.FALA||[];
+function falaEm(t){const F=_FALA();for(let i=F.length-1;i>=0;i--)if(t>=F[i].t0-.05)return {i,f:F[i]};return null}
+function palavraEm(t){const r=falaEm(t);if(!r)return null;for(const w of r.f.palavras)if(t>=w.t0&&t<w.t1)return w;return null}
+function legendaFala(t,o={}){const r=falaEm(t);if(!r)return;const F=_FALA(),f=r.f,prox=F[r.i+1],fim=Math.min(prox?prox.t0-.04:1e9,f.t1+(o.fica??.9));if(t>fim)return;
+  const sz=o.sz||76,larg=o.larg||940,fe=o.enfase||1.35,wt=o.w||800,ff=o.f;const sai=1-prog(t,fim-.18,.18);
+  const ps=f.palavras.map(w=>({w,s:w.e?sz*fe:sz}));const linhas=[[]];let lw=0;const esp=sz*.28;
+  for(const p of ps){p.L=tw(p.w.p,p.s,wt,ff);if(lw+p.L>larg&&linhas[linhas.length-1].length){linhas.push([]);lw=0}linhas[linhas.length-1].push(p);lw+=p.L+esp}
+  const alt=l=>Math.max(...l.map(p=>p.s))*1.12;let y=(o.Y??1180)-linhas.reduce((a,l)=>a+alt(l),0)/2;
+  for(const l of linhas){const h=alt(l),tot=l.reduce((a,p)=>a+p.L,0)+esp*(l.length-1);let X=(o.alinhar==="esq"?(o.X??70):W/2-tot/2);y+=h/2;
+    for(const p of l){const u=back(prog(t,p.w.t0-.04,.2));if(t>=p.w.t0-.04){const agora=t>=p.w.t0&&t<p.w.t1;
+      x.save();x.globalAlpha=cl(u*1.4,0,1)*sai;x.translate(X+p.L/2,y+(1-cl(u,0,1))*sz*.35);const k=.7+.3*u;x.scale(k,k);
+      T(p.w.p,0,0,p.s,{f:ff,w:wt,c:agora||p.w.e?(o.destaque||"#ffd23f"):(o.cor||"#fff"),shc:agora?(o.destaque||"#ffd23f"):"rgba(0,0,0,.7)",shb:agora?28:16});x.restore()}
+      X+=p.L+esp}y+=h/2}}
+
+/* ===================== MOTION (acabamento de vídeo de editor) =====================
+   brilho(cor,forca,fn): desenha fn com brilho neon (3 passadas). Tbrilho(s,X,Y,sz,cor,o): texto com brilho.
+   hud(t,o): moldura de "painel" — cantoneiras, rótulo, contador de tempo, grade fina e mira. o={cor,rotulo,canto,grade,mira:[X,Y],al}
+   cenaZ(camZ,camadas,o): câmera atravessando camadas em profundidade. camadas=[{z,fn}] (fn desenha centrado em 0,0);
+     o={foco (z em foco), desfoque (px por unidade), f (distância focal)}. Camadas atrás da câmera somem; longe do foco desfocam.
+   anelLuz(t,X,Y,R,cor,u,o): arco de luz que se desenha (u 0→1) soltando partículas. o={a0,abre,larg,seed}
+   varredura(t,t0,dur,cor): faixa de luz que atravessa a tela (boa para emendar cenas).
+   Tpalavras(s,t,t0,X,Y,sz,o): texto que entra palavra por palavra (sem voz), o.passo s entre palavras; *marcadas* em destaque. */
+function brilho(cor,forca,fn){x.save();x.shadowColor=cor;for(const b of [forca*1.6,forca*.7,0]){x.shadowBlur=b;fn()}x.restore()}
+function Tbrilho(s,X,Y,sz,cor,o={}){brilho(cor,o.forca||28,()=>{x.font=(o.w||800)+" "+sz+"px "+fam(o.f);x.textAlign=o.a||"center";x.textBaseline="middle";x.fillStyle=o.c||cor;if(o.al!=null)x.globalAlpha=o.al;x.fillText(s,X,Y)})}
+function hud(t,o={}){const c=o.cor||"#7CFFB2",m=o.margem||56,L=o.canto||64;x.save();x.globalAlpha=o.al??.85;x.strokeStyle=c;x.fillStyle=c;x.lineWidth=3;x.shadowColor=c;x.shadowBlur=10;
+  for(const [cx,cy,sx,sy] of [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]]){x.beginPath();x.moveTo(cx,cy+sy*L);x.lineTo(cx,cy);x.lineTo(cx+sx*L,cy);x.stroke()}
+  x.shadowBlur=0;x.font="600 30px "+fam(o.f||"VT323");x.textBaseline="middle";x.textAlign="left";x.fillText((o.rotulo||"VEREDITO / 01").toUpperCase(),m+18,m+40);
+  const s=Math.floor(t),cs=Math.floor((t%1)*30);x.textAlign="right";x.fillText("00:"+String(s).padStart(2,"0")+":"+String(cs).padStart(2,"0"),W-m-18,m+40);
+  x.textAlign="left";x.globalAlpha*=.7;x.fillText(o.rodape||"VEREDITOGAME.COM.BR",m+18,H-m-40);x.textAlign="right";x.fillText("REC ●",W-m-18,H-m-40);
+  if(o.grade!==false){x.globalAlpha=(o.al??.85)*.12;x.lineWidth=1;for(let gx=W/2%120;gx<W;gx+=120){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke()}for(let gy=H/2%120;gy<H;gy+=120){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke()}}
+  if(o.mira){const [X,Y]=o.mira,R=o.miraR||70;x.globalAlpha=o.al??.85;x.lineWidth=2;x.beginPath();x.arc(X,Y,R,0,TAU);x.stroke();x.beginPath();x.arc(X,Y,R*.35,t*2,t*2+4);x.stroke();
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){x.beginPath();x.moveTo(X+dx*R*1.2,Y+dy*R*1.2);x.lineTo(X+dx*R*1.9,Y+dy*R*1.9);x.stroke()}}
+  x.restore()}
+function cenaZ(camZ,camadas,o={}){const f=o.f||4,foco=o.foco??camZ+2;
+  for(const c of [...camadas].sort((a,b)=>b.z-a.z)){const dz=c.z-camZ;if(dz<=.05)continue;const k=f/dz,bl=Math.min(18,Math.abs(c.z-foco)*(o.desfoque??5)),al=cl((dz-.05)/.5,0,1)*cl(1-(dz-(o.longe||40))/10,0,1);if(al<=0||k<.02)continue;
+    x.save();x.globalAlpha*=al;if(bl>.6)x.filter="blur("+bl.toFixed(1)+"px)";x.translate(W/2+(c.x||0)*k,H/2+(c.y||0)*k);x.scale(k,k);c.fn(k);x.restore()}}
+function anelLuz(t,X,Y,R,cor,u,o={}){const a0=o.a0??Math.PI,ab=(o.abre??Math.PI)*cl(u,0,1),r=rnd(o.seed||5);x.save();x.lineCap="round";
+  brilho(cor,30,()=>{x.strokeStyle=cor;x.lineWidth=o.larg||6;x.beginPath();x.arc(X,Y,R,a0,a0+ab);x.stroke()});
+  x.globalCompositeOperation="lighter";for(let i=0;i<(o.n||90);i++){const a=a0+r()*ab,vida=(t*(.4+r()*.6)+r())%1,d=R+(r()-.5)*30-vida*60*r();x.globalAlpha=(1-vida)*.8;x.fillStyle=cor;x.beginPath();x.arc(X+Math.cos(a)*d,Y+Math.sin(a)*d,1.5+r()*2.5,0,TAU);x.fill()}
+  const ap=a0+ab;x.globalAlpha=1;x.fillStyle="#fff";x.shadowColor=cor;x.shadowBlur=30;x.beginPath();x.arc(X+Math.cos(ap)*R,Y+Math.sin(ap)*R,9,0,TAU);x.fill();x.restore()}
+function varredura(t,t0,dur,cor){const u=prog(t,t0,dur);if(u<=0||u>=1)return;const X=-300+u*(W+600);x.save();x.globalCompositeOperation="lighter";const g=x.createLinearGradient(X-260,0,X+260,0);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.5,cor||"rgba(124,255,178,.55)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(X-260,0,520,H);x.restore()}
+function Tpalavras(s,t,t0,X,Y,sz,o={}){const ws=s.split(/\s+/),passo=o.passo||.16,esp=sz*.28,wt=o.w||800;const ls=ws.map(w=>{const e=/^\*.*\*$/.test(w),p=w.replace(/\*/g,"");return {p,e,L:tw(p,e?sz*(o.enfase||1.3):sz,wt,o.f)}});
+  const tot=ls.reduce((a,w)=>a+w.L,0)+esp*(ls.length-1);let px=X-tot/2;ls.forEach((w,i)=>{const u=prog(t,t0+i*passo,.22);if(u>0){const s2=w.e?sz*(o.enfase||1.3):sz;x.save();x.globalAlpha=cl(u*1.5,0,1);x.translate(px+w.L/2,Y+(1-EZ.sai(u))*40);
+    if(w.e&&o.brilho)Tbrilho(w.p,0,0,s2,o.destaque||"#7CFFB2",{f:o.f,w:wt});else T(w.p,0,0,s2,{f:o.f,w:wt,c:w.e?(o.destaque||"#7CFFB2"):(o.cor||"#fff")});x.restore()}px+=w.L+esp})}

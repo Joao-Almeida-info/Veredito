@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<script>/* FALA de mentira só para a vitrine; num pedido com "voz" a fábrica põe a de verdade */
+window.FALA=window.FALA||[{t0:.4,t1:2.6,texto:"E se a nota de um jogo virasse raridade?",palavras:"E se a nota de um jogo virasse *raridade?*".split(" ").map((p,i)=>({p:p.replace(/\*/g,""),e:p.includes("*"),t0:.4+i*.27,t1:.4+(i+1)*.27}))}];</script>
+<script src="lib.js"></script><script>
+/* Vitrine do motion: render(t) 0..6 — câmera atravessando camadas, HUD, anel de luz, legenda karaokê, varredura. */
+const VERDE="#7CFFB2";
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter="none";
+  fundoGradiente(0,["#020806","#06180f","#020806"],0);
+  const camZ=EZ.suave(prog(t,0,5))*9;
+  cenaZ(camZ,[
+    {z:3,fn:()=>{Tbrilho("RARIDADE",0,0,150,VERDE,{f:"Anton"})}},
+    {z:7,fn:()=>{anelLuz(t,0,0,300,VERDE,prog(t,1,2),{a0:Math.PI,abre:Math.PI})}},
+    {z:11,fn:()=>{Tbrilho("LENDÁRIO",0,0,170,"#FFD23F",{f:"Anton"})}},
+    {z:16,fn:()=>{x.strokeStyle=VERDE;x.lineWidth=3;x.strokeRect(-420,-260,840,520)}}],{foco:camZ+4,desfoque:4});
+  hud(t,{cor:VERDE,rotulo:"VEREDITO / RARIDADE",mira:[W/2,H/2],miraR:60,al:.7});
+  legendaFala(t,{Y:1320,sz:70,destaque:VERDE});
+  Tpalavras("dá pra fazer *isso* sem editor",t,3.2,W/2,420,64,{destaque:VERDE,brilho:true});
+  varredura(t,4.6,.7,"rgba(124,255,178,.5)");vinheta(.5)}
+window.pronto=document.fonts.ready;
+</script>
