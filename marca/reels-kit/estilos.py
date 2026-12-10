@@ -113,5 +113,36 @@ def piano(tr, t0, t1, bpm, prog, e):
 def silencio(tr, t0, t1, bpm, prog, e):
     pass
 
-ESTILOS = {"chiptune": chiptune, "lofi": lofi, "trap": trap, "funk": funk, "epico": epico, "suspense": suspense, "piano": piano, "silencio": silencio}
-BPM = {"chiptune": 150, "lofi": 80, "trap": 140, "funk": 130, "epico": 90, "suspense": 70, "piano": 72, "silencio": 100, "synthwave": 128}
+def _ping(tr, f, d=1.6, g=.07):  # sonar: seno puro com ataque curto e cauda longa
+    x = tr.tt(d); return np.sin(2 * np.pi * f * x) * np.exp(-x * 3.2) * tr.env(len(x), .002, .3) * g
+def _bolha(tr, f0, g=.05):  # bolhinha: chirp curto que sobe
+    x = tr.tt(.07); fr = np.geomspace(f0, f0 * 2.4, len(x))
+    return np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.sin(np.pi * np.linspace(0, 1, len(x))) * g
+
+def abismo(tr, t0, t1, bpm, prog, e):
+    # dub submarino: drone grave que respira, acorde abafado com eco nos contratempos, sonar a cada compasso, bolhas.
+    B = 60 / bpm; root = prog[0][0]
+    x = tr.tt(t1 - t0); lfo = .6 + .4 * np.sin(2 * np.pi * x / (8 * B))
+    dr = (np.sin(2 * np.pi * tr.nf(root - 24) * x) + .35 * np.sin(2 * np.pi * tr.nf(root - 12) * x * 1.003)) * .09 * lfo * np.minimum(1, x / 1.2)
+    tr.add(dr, t0, -.1); tr.add(dr * .8, t0 + .013, .1)
+    t = t0; i = 0
+    while t < t1 - 1e-3:
+        r, ch = prog[i % 4]
+        tr.add(_lp(tr.pad([c for c in ch], min(4 * B, t1 - t) + .4, .045), 900), t)
+        if t + .02 < t1: tr.add(_ping(tr, tr.nf(ch[2] + 24), 2.2, .05 + .03 * e), t + .02, .3 if i % 2 else -.3)
+        for b in range(4):
+            tb = t + b * B
+            if tb >= t1 - .05: break
+            if b in (0, 2): tr.add(_lp(tr.kick(.35 * e + .12), 400), tb)
+            if b in (1, 3):  # acorde abafado com eco (3 repetições caindo)
+                st = _lp(sum(tr.saw(tr.nf(n), .12, (-5, 5), 1) for n in ch) / len(ch), 1100) * .09 * (.5 + .5 * e)
+                for k in range(3):
+                    if tb + k * B * .75 < t1 - .05: tr.add(st * (.55 ** k), tb + k * B * .75, (.35, -.35, .2)[k])
+            tr.add(tr.hat(.02 * e), tb + B / 2, .4)
+        for k in range(3):  # bolhas
+            tb = t + tr.rng.uniform(0, 4 * B)
+            if tb < t1 - .1: tr.add(_bolha(tr, tr.rng.uniform(500, 1100), .035), tb, tr.rng.uniform(-.6, .6))
+        t += 4 * B; i += 1
+
+ESTILOS = {"chiptune": chiptune, "lofi": lofi, "trap": trap, "funk": funk, "epico": epico, "suspense": suspense, "piano": piano, "silencio": silencio, "abismo": abismo}
+BPM = {"chiptune": 150, "lofi": 80, "trap": 140, "funk": 130, "epico": 90, "suspense": 70, "piano": 72, "silencio": 100, "synthwave": 128, "abismo": 84}

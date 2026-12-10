@@ -74,6 +74,7 @@ Tudo abaixo é opcional: ferramentas, não estilo. `modelos/amostra-do-kit.html`
 
 **Música** (`som.estilo`): `synthwave` (o antigo), `chiptune` (8-bit), `lofi` (piano e vinil), `trap` (808 e hi-hat), `funk`
 (tamborzão), `epico` (metais e tímpanos), `suspense` (drone e batimento), `piano`, `silencio` (só efeitos).
+`abismo` (dub submarino: drone grave que respira, acorde abafado com eco nos contratempos, sonar a cada compasso e bolhas; 84 bpm).
 Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI, ex.: `[[45,[57,60,64]],[41,[57,60,65]],[48,[55,60,64]],[43,[55,59,62]]]`).
 Efeitos: impact, whoosh, pop, ding, tick, riser, sino, pad.
 
@@ -83,6 +84,10 @@ Efeitos: impact, whoosh, pop, ding, tick, riser, sino, pad.
 - `glitch(t, t0, dur, forca)`, `pixelar(tam)`, `granulado(t, forca)`, `scanlines(alfa)`, `vinheta(forca)`.
 - `transicao(t, t0, dur, tipo, cor)`: `"cortina"`, `"circulo"`, `"pixels"`, `"listras"`, `"diagonal"`.
 - `Tpulso(texto, X, Y, tam, t, {vel, amp, ...})`: texto pulsando.
+- Fundo do mar (10/12): `mar(t, prof)` pinta a água inteira (prof 0 = superfície turquesa, 1 = abismo quase preto);
+  `raiosDeLuz(t, forca)` feixes de sol entrando pela superfície; `caustica(t, forca, y0, y1)` a rede de luz tremulando;
+  `bolhas(t, n, seed, {x0, x1, vel, tam, al, t0})` bolhas subindo; `sonar(t, t0, X, Y, cor, periodo, raio)` anéis de sonar;
+  `neveMarinha(t, n, seed, alfa)` pontinhos descendo (sensação de fundura). Dica: diminua `raiosDeLuz`/`caustica` conforme desce.
 
 **Ampliar o kit** é parte do trabalho do estúdio: toda semana, acrescentar pelo menos uma ferramenta nova
 (uma fonte de licença livre do repositório google/fonts com a licença em `fontes/licencas/`, um estilo em `estilos.py`,

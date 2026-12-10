@@ -104,3 +104,32 @@ function transicao(t,t0,dur,tipo,cor){const u=(t-t0)/dur;if(u<0||u>1)return;cons
   x.restore()}
 /* texto que treme / pulsa / digita: T com escala */
 function Tpulso(s,X,Y,sz,t,o={}){const k=1+Math.sin(t*(o.vel||8))*(o.amp||.06);x.save();x.translate(X,Y);x.scale(k,k);T(s,0,0,sz,o);x.restore()}
+
+/* ===================== KIT: FUNDO DO MAR (10/12/2026) =====================
+   Tudo depende só de t (determinístico). prof vai de 0 (superfície) a 1 (abismo). */
+/* mar: água inteira da tela. Cor muda com a profundidade; o (opcional) {topo:"#..",fundo:"#.."} troca as cores. */
+function mar(t,prof,o={}){const p=cl(prof,0,1),mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+  const raso=[[18,150,170],[6,70,110]],fundo=[[4,22,48],[1,4,14]];
+  const c0=mix(raso[0],fundo[0],Math.min(1,p*1.3)),c1=mix(raso[1],fundo[1],Math.min(1,p*1.1));
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,o.topo||"rgb("+c0+")");g.addColorStop(1,o.fundo||"rgb("+c1+")");x.fillStyle=g;x.fillRect(0,0,W,H)}
+/* raiosDeLuz: feixes de sol entrando pela superfície, balançando devagar. al = força (0..1) */
+function raiosDeLuz(t,al,seed){if(al<=0)return;const r=rnd(seed||11);x.save();x.globalCompositeOperation="lighter";
+  for(let i=0;i<7;i++){const bx=r()*W*1.3-W*.15,lg=60+r()*140,inc=.18+r()*.12,ph=r()*TAU,a=al*(.05+r()*.07)*(.6+.4*Math.sin(t*.7+ph));
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(200,255,250,"+a+")");g.addColorStop(1,"rgba(200,255,250,0)");x.fillStyle=g;
+    const sx=bx+Math.sin(t*.35+ph)*40;x.beginPath();x.moveTo(sx,0);x.lineTo(sx+lg,0);x.lineTo(sx+lg+H*inc+lg*1.5,H);x.lineTo(sx+H*inc-lg*.5,H);x.fill()}x.restore()}
+/* caustica: rede de luz tremulando (aquele brilho de piscina) entre y0 e y1 */
+function caustica(t,al,y0,y1,seed){if(al<=0)return;y0=y0??0;y1=y1??H;const r=rnd(seed||5);x.save();x.globalCompositeOperation="lighter";x.lineCap="round";
+  for(let i=0;i<46;i++){const cx=r()*W,cy=y0+r()*(y1-y0),ph=r()*TAU,s=40+r()*90,k=.5+.5*Math.sin(t*1.6+ph);x.strokeStyle="rgba(190,255,245,"+(al*.2*k)+")";x.lineWidth=2+r()*3;x.filter="blur(1.5px)";
+    x.beginPath();for(let j=0;j<=36;j++){const a=j/36*TAU,rr2=s*(1+.22*Math.sin(a*3+t*2+ph)+.1*Math.sin(a*5-t*1.3+ph));const px=cx+Math.cos(a)*rr2,py=cy+Math.sin(a)*rr2*.55;j?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}x.filter="none";x.restore()}
+/* bolhas: n bolhas subindo com zigue-zague. o = {x0,x1 (faixa horizontal), vel, tam, al, t0 (só a partir de t0)} */
+function bolhas(t,n,seed,o={}){const r=rnd(seed||21),x0=o.x0??0,x1=o.x1??W,u0=t-(o.t0||0);if(u0<0)return;x.save();
+  for(let i=0;i<n;i++){const bx=x0+r()*(x1-x0),v=(o.vel||160)*(.6+r()*.8),s=(o.tam||10)*(.4+r()),ph=r()*TAU,off=r()*H;
+    const by=H+40-((u0*v+off)%(H+80)),dx=Math.sin(u0*2+ph)*14;x.globalAlpha=(o.al??.7)*(.5+.5*r());
+    x.strokeStyle="rgba(220,255,255,.9)";x.lineWidth=2;x.beginPath();x.arc(bx+dx,by,s,0,TAU);x.stroke();
+    x.fillStyle="rgba(255,255,255,.8)";x.beginPath();x.arc(bx+dx-s*.35,by-s*.35,s*.22,0,TAU);x.fill()}x.restore()}
+/* sonar: anéis que se abrem a partir de (X,Y) começando em t0, um a cada "periodo" segundos */
+function sonar(t,t0,X,Y,cor,periodo,raio){if(t<t0)return;periodo=periodo||1.2;raio=raio||420;x.save();
+  for(let k=0;k<3;k++){const u=((t-t0)/periodo+k/3)%1;x.globalAlpha=(1-u)*.8;x.strokeStyle=cor||"#7CFFD4";x.lineWidth=5*(1-u)+1;x.beginPath();x.arc(X,Y,u*raio,0,TAU);x.stroke()}x.restore()}
+/* particulas de "neve marinha": pontinhos que descem devagar (dá sensação de profundidade) */
+function neveMarinha(t,n,seed,al){const r=rnd(seed||31);x.save();x.fillStyle="#d8fff4";
+  for(let i=0;i<n;i++){const px=r()*W+Math.sin(t*.5+i)*8,v=8+r()*22,py=(r()*H+t*v)%H,s=1+r()*2.5;x.globalAlpha=(al??.5)*(.3+r()*.7);x.fillRect(px,py,s,s)}x.restore()}
