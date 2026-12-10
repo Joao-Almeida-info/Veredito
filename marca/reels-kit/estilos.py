@@ -174,3 +174,50 @@ def astral(tr, t0, t1, bpm, prog, e):
 
 ESTILOS["astral"] = astral
 BPM["astral"] = 76
+
+# ---------- forró / baião (10/12/2026) ----------
+def _palheta(tr, n, d, g=.05, vib=5.5):  # sanfona: duas palhetas levemente desafinadas (pulso), vibrato e fole que "respira"
+    x = tr.tt(d); f = tr.nf(n); fv = f * (1 + .004 * np.sin(2 * np.pi * vib * x))
+    ph1 = np.cumsum(fv) / SR; ph2 = np.cumsum(fv * 1.0045) / SR
+    s = np.where(ph1 % 1 < .32, 1., -1.) + np.where(ph2 % 1 < .28, 1., -1.) * .8 + .4 * np.sin(2 * np.pi * ph1 * 2)
+    return _lp(s, 2600) * tr.env(len(x), .025, .06) * (.85 + .15 * np.sin(2 * np.pi * 2.2 * x)) * g
+def _zabumba(tr, g=.5):  # grave: pele solta, mais longo que o bumbo
+    x = tr.tt(.45); f = np.geomspace(110, 52, len(x)); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 7) + _lp(_ruido(tr, .45, 30, .3), 600)) * g
+def _bacalhau(tr, g=.12):  # a varetinha batendo embaixo da zabumba
+    x = tr.tt(.06); return (np.sin(2 * np.pi * 1700 * x) * .5 + _ruido(tr, .06, 90, .8)) * np.exp(-x * 70) * g
+def _triangulo(tr, aberto, g=.05):
+    d = .5 if aberto else .07; x = tr.tt(d)
+    s = sum(np.sin(2 * np.pi * f * x) * a for f, a in ((4250, 1), (5930, .7), (7710, .5), (9100, .3)))
+    return s * np.exp(-x * (6 if aberto else 60)) * tr.env(len(x), .001, .01) * g
+
+def forro(tr, t0, t1, bpm, prog, e):
+    # baião: zabumba (1, "a" do 1, 2), bacalhau nos contratempos, triângulo em semicolcheias (abre no contratempo),
+    # baixo da sanfona no tempo e acorde no contratempo, e uma frase de sanfona em cada compasso (escala mixolídia).
+    B = 60 / bpm; t = t0; i = 0
+    while t < t1 - 1e-3:
+        root, ch = prog[i % 4]
+        for meio in (0, 2):  # duas células de baião por compasso de 4 tempos
+            for p, gz in ((0, .55), (.75, .4), (1, .3)):
+                tb = t + (meio + p) * B
+                if tb < t1 - .05: tr.add(_zabumba(tr, gz * (.5 + .5 * e)), tb)
+            for p in (.5, 1.5):
+                tb = t + (meio + p) * B
+                if tb < t1 - .05: tr.add(_bacalhau(tr, .1 + .06 * e), tb, .25)
+        for s in range(16):
+            tb = t + s * B / 4
+            if tb < t1 - .05: tr.add(_triangulo(tr, s % 4 == 2, (.045 if s % 4 == 2 else .028) * (.6 + .6 * e)), tb, -.35)
+        for b in range(4):  # baixo (tempo) e acorde (contratempo) na mão esquerda
+            tb = t + b * B
+            if tb >= t1 - .05: break
+            tr.add(_palheta(tr, root - 12 + (7 if b % 2 else 0), B * .45, .06), tb)
+            if tb + B / 2 < t1 - .05: tr.add(sum(_palheta(tr, n, B * .3, .025) for n in ch), tb + B / 2, .15)
+        topo = sorted(ch)[-1] + 12  # frase: sobe pelo acorde e desce com a sétima menor (sotaque de forró)
+        frase = [(0, ch[0] + 12, .5), (.75, ch[1] + 12, .25), (1, ch[2] + 12, .5), (1.5, topo, .5), (2.5, topo - 2, .25), (2.75, ch[2] + 12, .5), (3.5, ch[1] + 12, .4)]
+        if i % 2: frase = [(0, topo, .75), (.75, topo - 2, .25), (1, ch[2] + 12, .5), (2, ch[1] + 12, .75), (3, ch[0] + 12, .9)]
+        for p, n, d in frase:
+            tb = t + p * B
+            if tb < t1 - .1: tr.add(_palheta(tr, n, d * B + .05, .05 + .03 * e), tb, .2)
+        t += 4 * B; i += 1
+
+ESTILOS["forro"] = forro
+BPM["forro"] = 116

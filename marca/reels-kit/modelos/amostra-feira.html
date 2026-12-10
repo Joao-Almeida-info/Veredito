@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="lib.js"></script><script>
+/* Vitrine do cenário de feira (10/12/2026): toldo, cartolina, caixote, bancada, sacola, cédula inventada, poeira de sol, porta de aço. */
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter="none";const dx=t*120;
+  mercadoFundo(t,dx);luzDeTarde(t,.6,1);bancada(1250,dx);caixote(540,1060,520,220);
+  cartolina(540,420,640,220,"#FF5FA2",{barbante:240,linhas:[["R$ 19,90",130,{dy:6}]]});
+  cedula(300,1150,420,{rot:-.15});sacola(850,1320,.6,()=>{x.fillStyle="#2FA36B";x.fillRect(-120,-160,200,300)});
+  toldo(t,{dx});poeiraDeSol(t,60,3);portaDeAco(t,cl((t-2)/1,0,1));vinheta(.3)}
+window.pronto=document.fonts.ready;
+</script>

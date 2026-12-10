@@ -73,3 +73,24 @@ SFX = {"laser": laser, "moeda": moeda, "vidro": vidro, "gongo": gongo, "sonar": 
        "digital": digital, "sinos_vento": sinos_vento, "taiko": taiko, "explosao": explosao, "vento": vento, "coracao": coracao,
        "zip": zip_, "bloop": bloop, "queda": queda, "subida": subida, "erro": erro, "acerto": acerto, "tique_taque": tique_taque,
        "caixa_registradora": caixa_reg, "papel": papel, "agua": agua}
+
+# ---------- feira (10/12/2026) ----------
+def _reed(tr, f, d):
+    x = tr.tt(d); ph1 = np.cumsum(f * (1 + .004 * np.sin(2 * np.pi * 5.5 * x))) / SR; ph2 = ph1 * 1.0045
+    return _lp(np.where(ph1 % 1 < .32, 1., -1.) + np.where(ph2 % 1 < .28, 1., -1.) * .8, 2600)
+def fole(tr, g=.3, tom=1):  # sanfona: um "fom!" de acorde maior com o fole abrindo
+    d = .55; x = tr.tt(d); s = sum(_reed(tr, 261.6 * tom * r, d) for r in (1, 1.26, 1.5, 2)) / 4
+    return s * np.minimum(1, x / .03) * np.exp(-x * 3.2) * (1 + .3 * np.exp(-x * 20)) * g
+def sacola(tr, g=.3, tom=1):  # sacola plástica amassando: chiado agudo em rajadas com estalinhos
+    d = .5; x = tr.tt(d); n = _hp(_ru(tr, d)); am = np.repeat(tr.rng.uniform(0, 1, int(d * 60) + 1) ** 3, int(SR / 60) + 1)[:len(x)]
+    cr = (tr.rng.uniform(0, 1, len(x)) > .9985) * tr.rng.uniform(-1, 1, len(x)) * 6
+    return _lp(n * am * 2 + cr, int(9000 * min(tom, 2))) * np.sin(np.linspace(0, np.pi, len(x))) ** .5 * g
+def porta_aco(tr, g=.35, tom=1):  # porta de enrolar de loja descendo: chacoalhar metálico acelerando + baque no chão
+    d = 1.3; out = np.zeros(int(SR * d)); tk = 0.0; k = 0
+    while tk < 1.0:
+        i = int(SR * tk); x = tr.tt(.09); s = sum(np.sin(2 * np.pi * f * tom * x) for f in (523, 811, 1240)) * np.exp(-x * 45) * .35 + _hp(_ru(tr, .09)) * np.exp(-x * 60) * .5
+        j = min(len(out), i + len(s)); out[i:j] += s[:j - i] * (.6 + .4 * tr.rng.uniform()); k += 1; tk += max(.035, .11 - k * .004)
+    i = int(SR * 1.0); x = tr.tt(.3); bq = (np.sin(2 * np.pi * np.cumsum(np.geomspace(140 * tom, 60 * tom, len(x))) / SR) * 1.2 + _lp(_ru(tr, .3), 1200) * 2) * np.exp(-x * 14)
+    out[i:i + len(bq)] += bq[:len(out) - i]; return out * g
+
+SFX.update({"fole": fole, "sacola": sacola, "porta_aco": porta_aco})

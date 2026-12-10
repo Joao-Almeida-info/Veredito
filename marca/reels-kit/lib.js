@@ -287,3 +287,81 @@ function fundoListras(t,c1,c2,larg,vel){larg=larg||80;x.save();x.fillStyle=c1||"
 function quadroNegro(t){x.fillStyle="#1F3B2D";x.fillRect(0,0,W,H);const r=rnd(71);x.save();x.globalAlpha=.06;x.fillStyle="#fff";for(let i=0;i<900;i++)x.fillRect(r()*W,r()*H,2+r()*30,1+r()*2);x.restore();vinheta(.5)}
 function chuvaCodigo(t,cor,seed){const r=rnd(seed||83),col=36,cw=W/col;x.save();x.font="400 34px "+fam("VT323");x.textAlign="center";const CH="01アイウエオカキクケコ<>/{}[]=+*";
   for(let i=0;i<col;i++){const vel=200+r()*500,len=8+Math.floor(r()*18),y0=((t*vel+r()*H*2)%(H+len*34))-len*34;for(let k=0;k<len;k++){const y=y0+k*34;if(y<-40||y>H+40)continue;x.globalAlpha=(k+1)/len;x.fillStyle=k===len-1?"#eaffea":(cor||"#2BFF88");x.fillText(CH[Math.floor((t*8+i*7+k*3+r()*3)%CH.length)],i*cw+cw/2,y)}}x.restore()}
+
+/* ===================== KIT: FEIRA (10/12/2026) =====================
+   Cenário de barraca de feira de dia: toldo listrado com festão que balança, cartolina fluorescente escrita a pincel,
+   caixote de madeira, bancada, sacola plástica, cédula inventada, poeira dourada no sol, fundo de mercado desfocado
+   e porta de aço de enrolar (fecha a barraca). Tudo depende só de t (determinístico). dx = deslocamento da câmera (px). */
+/* mercadoFundo: fundo quente desfocado (outras barracas, luzes, gente sem rosto = manchas). dx anda em paralaxe. */
+function mercadoFundo(t,dx,o={}){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,o.topo||"#F6C77A");g.addColorStop(.55,o.meio||"#E08A4B");g.addColorStop(1,o.fundo||"#7A3B22");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const r=rnd(o.seed||101),cs=o.cores||["#2FA36B","#E83F5B","#2E7BD6","#FFD23F","#8E4FD8","#FF8A2B"],p=(dx||0)*(o.paralaxe??.3);x.save();x.filter="blur(14px)";
+  for(let i=0;i<22;i++){const L=2600,bx=((r()*L-p)%L+L)%L-300,bw=160+r()*260,by=260+r()*500,c=cs[i%cs.length];x.globalAlpha=.55;x.fillStyle=c;x.fillRect(bx,by,bw,70+r()*40);
+    x.globalAlpha=.35;x.fillStyle="#5a2a18";x.fillRect(bx+10,by+90,bw-20,380+r()*300)}
+  x.globalCompositeOperation="lighter";for(let i=0;i<26;i++){const L=2400,bx=((r()*L-p*1.4)%L+L)%L-200,by=r()*900,R=20+r()*60;x.globalAlpha=.18+.1*Math.sin(t*1.5+i);x.fillStyle="#FFE3A8";x.beginPath();x.arc(bx,by,R,0,TAU);x.fill()}
+  x.restore()}
+/* toldo: listras verticais com borda em festão (meia-lua) que balança ao vento. o = {y, h, cores:[c1,c2], larg, dx, amp} */
+function toldo(t,o={}){const y=o.y??0,h=o.h??230,cs=o.cores||["#FF6B1A","#FFF3DC"],l=o.larg||90,dx=o.dx||0,amp=o.amp??7;x.save();
+  const sg=x.createLinearGradient(0,y+h,0,y+h+150);sg.addColorStop(0,"rgba(40,10,0,.38)");sg.addColorStop(1,"rgba(40,10,0,0)");x.fillStyle=sg;x.fillRect(0,y+h,W,150);
+  const j0=Math.floor(dx/l)-1;for(let j=j0;(j*l-dx)<W+l;j++){const X=j*l-dx,yb=y+h+Math.sin(t*2.2+j*.8)*amp,c=cs[((j%cs.length)+cs.length)%cs.length];
+    x.beginPath();x.moveTo(X,y);x.lineTo(X+l,y);x.lineTo(X+l,yb);x.arc(X+l/2,yb,l/2,0,Math.PI);x.closePath();x.fillStyle=c;x.fill();
+    const fg=x.createLinearGradient(X,0,X+l,0);fg.addColorStop(0,"rgba(0,0,0,.16)");fg.addColorStop(.45,"rgba(255,255,255,.08)");fg.addColorStop(1,"rgba(0,0,0,.2)");x.fillStyle=fg;x.fill()}
+  x.fillStyle="#3b2a22";x.fillRect(0,y,W,16);x.fillStyle="rgba(255,255,255,.25)";x.fillRect(0,y+3,W,3);x.restore()}
+/* bancada: tampo de madeira de y até o fim da tela, com veios; dx anda junto com a câmera */
+function bancada(y,dx,o={}){x.save();x.fillStyle=o.cor||"#9A5B2E";x.fillRect(0,y,W,H-y);const r=rnd(o.seed||7),tab=o.tabua||110;
+  for(let k=0;y+k*tab<H;k++){const Y=y+k*tab;x.fillStyle="rgba(0,0,0,.28)";x.fillRect(0,Y,W,4);x.fillStyle=k%2?"rgba(255,220,170,.06)":"rgba(0,0,0,.05)";x.fillRect(0,Y+4,W,tab-4);
+    x.strokeStyle="rgba(60,25,5,.25)";x.lineWidth=2;for(let v=0;v<5;v++){const yy=Y+14+r()*(tab-28),ph=r()*TAU;x.beginPath();for(let X=0;X<=W;X+=30){const py=yy+Math.sin((X+(dx||0))*.008+ph)*4;X?x.lineTo(X,py):x.moveTo(X,py)}x.stroke()}}
+  const g=x.createLinearGradient(0,y,0,y+40);g.addColorStop(0,"rgba(255,230,190,.35)");g.addColorStop(1,"rgba(255,230,190,0)");x.fillStyle=g;x.fillRect(0,y,W,40);x.restore()}
+/* caixote: frente de caixote de madeira (3 tábuas com frestas). X = centro, Y = topo */
+function caixote(X,Y,w,h,o={}){x.save();x.translate(X,Y);if(o.rot)x.rotate(o.rot);const r=rnd(o.seed||13),c=o.cor||"#C98A4B",n=3,gap=10,th=(h-gap*(n-1))/n;
+  x.shadowColor="rgba(40,15,0,.5)";x.shadowBlur=30;x.shadowOffsetY=14;x.fillStyle="#4a2a12";x.fillRect(-w/2,0,w,h);x.shadowColor="transparent";
+  for(let i=0;i<n;i++){const ty=i*(th+gap);x.fillStyle=c;x.fillRect(-w/2,ty,w,th);x.strokeStyle="rgba(90,45,10,.35)";x.lineWidth=2;
+    for(let v=0;v<4;v++){const yy=ty+8+r()*(th-16);x.beginPath();x.moveTo(-w/2,yy);x.bezierCurveTo(-w/6,yy+r()*8-4,w/6,yy+r()*8-4,w/2,yy);x.stroke()}
+    x.fillStyle="rgba(255,240,210,.18)";x.fillRect(-w/2,ty,w,5);x.fillStyle="rgba(0,0,0,.18)";x.fillRect(-w/2,ty+th-5,w,5)}
+  for(const s of[-1,1]){x.fillStyle="#A86A33";x.fillRect(s*w/2-(s>0?46:0),0,46,h);x.fillStyle="rgba(0,0,0,.18)";x.fillRect(s*w/2-(s>0?46:0)+(s>0?0:40),0,6,h);
+    x.fillStyle="#555";for(let i=0;i<n;i++){x.beginPath();x.arc(s*(w/2-23),i*(th+gap)+th/2,5,0,TAU);x.fill()}}
+  x.restore()}
+/* cartolina: placa de papelão fluorescente com borda irregular, escrita a pincel (Permanent Marker).
+   o = {rot, seed, barbante: Y do prego (fio até o topo), fita:true (fita crepe nos cantos), linhas:[[texto, tam, {c, f, dy}], ...], sx (escala X: virar a placa)} */
+function cartolina(X,Y,w,h,cor,o={}){x.save();x.translate(X,Y);if(o.rot)x.rotate(o.rot);
+  if(o.barbante!=null){x.strokeStyle="#5a4632";x.lineWidth=3;x.beginPath();x.moveTo(-w*.3,-h/2+8);x.lineTo(0,o.barbante-Y);x.lineTo(w*.3,-h/2+8);x.stroke()}
+  x.scale(o.sx??1,1);const r=rnd(o.seed||17),pts=[];for(let i=0;i<=12;i++)pts.push([-w/2+w*i/12,-h/2+(r()-.5)*6]);for(let i=0;i<=8;i++)pts.push([w/2+(r()-.5)*6,-h/2+h*i/8]);
+  for(let i=12;i>=0;i--)pts.push([-w/2+w*i/12,h/2+(r()-.5)*6]);for(let i=8;i>=0;i--)pts.push([-w/2+(r()-.5)*6,-h/2+h*i/8]);
+  x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.shadowColor="rgba(50,20,0,.45)";x.shadowBlur=26;x.shadowOffsetY=12;x.fillStyle=cor||"#FFE94D";x.fill();x.shadowColor="transparent";
+  x.save();x.clip();x.globalAlpha=.07;x.fillStyle="#000";for(let i=0;i<260;i++)x.fillRect(-w/2+r()*w,-h/2+r()*h,1+r()*18,1);x.globalAlpha=.12;const g=x.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,"#fff");g.addColorStop(1,"rgba(0,0,0,.4)");x.fillStyle=g;x.fillRect(-w/2,-h/2,w,h);x.restore();
+  if(o.fita){x.fillStyle="rgba(240,225,180,.85)";for(const s of[-1,1]){x.save();x.translate(s*(w/2-20),-h/2+6);x.rotate(s*.5);x.fillRect(-48,-16,96,32);x.restore()}}
+  if(o.barbante!=null){x.fillStyle="#333";for(const s of[-1,1]){x.beginPath();x.arc(s*w*.3,-h/2+12,6,0,TAU);x.fill()}}
+  for(const [s,sz,oo] of (o.linhas||[]))T(s,0,(oo&&oo.dy)||0,sz,Object.assign({f:"Permanent Marker",w:400,c:"#141414",sh:false},oo||{}));
+  x.restore()}
+/* sacola: sacola plástica branca translúcida. dentro() desenha o que está dentro (aparece pela boca e atrás do plástico).
+   X,Y = centro da boca; s = escala; o = {amassa (0..1, balanço quando algo cai), t} */
+function sacola(X,Y,s,dentro,o={}){x.save();x.translate(X,Y);x.scale(s*(1+(o.amassa||0)*.06),s*(1-(o.amassa||0)*.08));
+  x.strokeStyle="rgba(250,250,250,.9)";x.lineWidth=16;x.lineCap="round";for(const sgn of[-1,1]){x.beginPath();x.moveTo(sgn*150,10);x.bezierCurveTo(sgn*190,-170,sgn*40,-170,sgn*60,10);x.stroke()}
+  if(dentro){x.save();x.beginPath();x.rect(-230,-900,460,1300);x.clip();dentro();x.restore()}
+  x.beginPath();x.moveTo(-200,0);x.bezierCurveTo(-215,160,-250,330,-210,420);x.lineTo(210,420);x.bezierCurveTo(250,330,215,160,200,0);x.closePath();
+  x.fillStyle="rgba(255,255,255,.72)";x.fill();x.strokeStyle="rgba(200,200,210,.9)";x.lineWidth=3;x.stroke();
+  x.strokeStyle="rgba(170,170,185,.45)";x.lineWidth=3;const r=rnd(o.seed||5);for(let i=0;i<7;i++){const a=-170+r()*340,b=40+r()*300;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+30,b+40,a+(r()-.5)*60,b+90);x.stroke()}
+  x.fillStyle="rgba(255,255,255,.5)";x.beginPath();x.ellipse(-120,180,22,110,.08,0,TAU);x.fill();x.restore()}
+/* cedula: nota de dinheiro INVENTADA (não copia nenhuma cédula real): papel colorido, valor nos cantos e no meio, guilhoché.
+   X,Y = centro; w = largura; o = {rot, cor, valor:"50"} */
+function cedula(X,Y,w,o={}){const h=w*.48,cor=o.cor||"#E8A23A",v=o.valor||"50";x.save();x.translate(X,Y);if(o.rot)x.rotate(o.rot);if(o.s)x.scale(o.s,o.s);
+  x.shadowColor="rgba(40,15,0,.45)";x.shadowBlur=24;x.shadowOffsetY=10;rr(-w/2,-h/2,w,h,10);x.fillStyle=cor;x.fill();x.shadowColor="transparent";
+  x.save();x.clip();x.globalAlpha=.25;x.strokeStyle="#fff";x.lineWidth=2;for(let k=0;k<14;k++){x.beginPath();for(let a=0;a<=TAU+.01;a+=.05){const R=w*.08+k*9+Math.sin(a*8)*6;a?x.lineTo(w*.18+Math.cos(a)*R,Math.sin(a)*R):x.moveTo(w*.18+Math.cos(a)*R,Math.sin(a)*R)}x.stroke()}x.restore();
+  x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=4;rr(-w/2+14,-h/2+14,w-28,h-28,6);x.stroke();
+  T(v,-w/2+70,-h/2+60,w*.11,{f:"Shrikhand",w:400,c:"#fff",sh:false});T(v,w/2-70,h/2-60,w*.11,{f:"Shrikhand",w:400,c:"#fff",sh:false});
+  T("R$ "+v,-w*.15,0,w*.2,{f:"Shrikhand",w:400,c:"#fff",shc:"rgba(80,30,0,.5)",shb:8});x.restore()}
+/* poeiraDeSol: pontinhos dourados flutuando na luz (fim de tarde). o = {al, tam} */
+function poeiraDeSol(t,n,seed,o={}){const r=rnd(seed||19);x.save();x.globalCompositeOperation="lighter";
+  for(let i=0;i<n;i++){const bx=r()*W,by=r()*H,ph=r()*TAU,v=8+r()*20,px=(bx+Math.sin(t*.4+ph)*40+t*v)%W,py=(by+Math.cos(t*.3+ph)*30-t*v*.4+H)%H,s=(o.tam||3)*(.4+r());
+    x.globalAlpha=(o.al??.6)*(.4+.6*Math.abs(Math.sin(t*1.3+ph)));x.fillStyle="#FFE2A0";x.beginPath();x.arc(px,py,s,0,TAU);x.fill()}x.restore()}
+/* luzDeTarde: feixes de sol quentes vindo do canto de cima (lado = 1 direita, -1 esquerda) */
+function luzDeTarde(t,al,lado){lado=lado||1;x.save();x.globalCompositeOperation="lighter";const X0=lado>0?W+100:-100;
+  for(let k=0;k<5;k++){const a=Math.PI/2+lado*(.45+k*.12)+Math.sin(t*.3+k)*.02,lg=.035+(k%2)*.02;x.globalAlpha=(al??.5)*(.10+.05*Math.sin(t*.8+k*1.7));
+    const g=x.createRadialGradient(X0,-100,0,X0,-100,H*1.3);g.addColorStop(0,"#FFD08A");g.addColorStop(1,"rgba(255,208,138,0)");x.fillStyle=g;
+    x.beginPath();x.moveTo(X0,-100);x.arc(X0,-100,H*1.4,a-lg,a+lg);x.closePath();x.fill()}x.restore()}
+/* portaDeAco: porta de enrolar de loja descendo do topo até a fração u (0 = aberta, 1 = fechada). o = {cor} */
+function portaDeAco(t,u,o={}){if(u<=0)return;const hh=H*cl(u,0,1),c=o.cor||"#9AA3AD",p=34;x.save();x.beginPath();x.rect(0,0,W,hh);x.clip();
+  x.fillStyle=c;x.fillRect(0,0,W,hh);for(let Y=hh;Y>-p;Y-=p){const g=x.createLinearGradient(0,Y-p,0,Y);g.addColorStop(0,"rgba(255,255,255,.28)");g.addColorStop(.5,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.3)");x.fillStyle=g;x.fillRect(0,Y-p,W,p);x.fillStyle="rgba(0,0,0,.35)";x.fillRect(0,Y-2,W,2)}
+  const sj=x.createLinearGradient(0,0,0,hh);sj.addColorStop(0,"rgba(60,40,20,0)");sj.addColorStop(1,"rgba(60,40,20,.22)");x.fillStyle=sj;x.fillRect(0,0,W,hh);
+  x.fillStyle="#5d646c";x.fillRect(0,hh-26,W,26);x.fillStyle="#2b2f34";x.fillRect(W/2-70,hh-20,140,12);x.restore();
+  x.save();const g=x.createLinearGradient(0,hh,0,hh+60);g.addColorStop(0,"rgba(0,0,0,.4)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,hh,W,60);x.restore()}
+/* Shrikhand já está no kit; a feira combina com "Permanent Marker" (cartolina) e "Shrikhand" (letreiro). */

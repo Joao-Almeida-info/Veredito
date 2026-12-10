@@ -77,9 +77,10 @@ Tudo abaixo é opcional: ferramentas, não estilo. `modelos/amostra-do-kit.html`
 (tamborzão), `epico` (metais e tímpanos), `suspense` (drone e batimento), `piano`, `silencio` (só efeitos).
 `abismo` (dub submarino: drone grave que respira, acorde abafado com eco nos contratempos, sonar a cada compasso e bolhas; 84 bpm).
 `astral` (céu noturno: caixinha de música/celesta em arpejo com eco, pad estelar, sub que respira por compasso, shaker leve se `energia` > 0,55; sem bateria; 76 bpm).
+`forro` (baião, 10/12: zabumba no 1, no "a" do 1 e no 2, bacalhau nos contratempos, triângulo em semicolcheias abrindo no contratempo, sanfona sintetizada com palhetas desafinadas e vibrato: baixo/acorde na mão esquerda e uma frase por compasso; 116 bpm, use `bpm` 120 para cortes a cada 0,5 s).
 Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI, ex.: `[[45,[57,60,64]],[41,[57,60,65]],[48,[55,60,64]],[43,[55,59,62]]]`).
 Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sempre: dão déjà vu se usados toda vez).
-**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
+**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
 
 **Câmera e efeitos** (`lib.js`, todos dependem só de `t`):
 - `camera({zoom, rot, dx, dy, cx, cy, skew}, () => { ...desenho... })`: zoom, giro e movimento.
@@ -96,6 +97,12 @@ Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sem
   estrela com halo e 4 pontas (R = núcleo; bom para "brilho = valor"); `estrelaCadente(t, t0, X0, Y0, ang, comp, dur, cor)`;
   `constelacao(pontos, u, {cor, larg, al, tracejado})` liga os pontos como caneta até a fração u (null levanta a caneta);
   `ocular(X, Y, R, () => {...}, {cor, ret, giro})` desenha dentro do círculo de um telescópio com retícula e anel graduado.
+- Feira (10/12; vitrine em `modelos/amostra-feira.html`): `mercadoFundo(t, dx, {topo, meio, fundo, cores})` barracas e luzes desfocadas em paralaxe;
+  `toldo(t, {y, h, cores:[c1,c2], larg, dx, amp})` lona listrada com festão balançando; `bancada(y, dx)` tampo de madeira;
+  `caixote(X, Ytopo, w, h, {rot, cor, seed})` frente de caixote; `cartolina(X, Y, w, h, cor, {rot, barbante: Ydoprego, fita, sx, linhas:[[texto, tam, {c, f, dy}]]})`
+  placa fluorescente escrita a pincel (Permanent Marker), `sx` < 1 vira a placa; `sacola(X, Yboca, s, () => {conteúdo}, {amassa})` sacola plástica
+  translúcida; `cedula(X, Y, w, {valor, cor, rot})` nota de dinheiro inventada (não copia cédula real); `poeiraDeSol(t, n, seed, {al, tam})`;
+  `luzDeTarde(t, al, lado)` feixes quentes; `portaDeAco(t, u)` porta de enrolar fechando (u 0..1), ótima como transição de "fim".
 
 **Animações, partículas, luz e transições** (`lib.js`; vitrine em `modelos/amostra-animacoes.html`):
 - Curvas de movimento `EZ`: `lin`, `sai`, `entra`, `suave`, `volta`, `elastico`, `quica`, `mola`, `degrau`; `prog(t, t0, dur)` dá 0..1.
