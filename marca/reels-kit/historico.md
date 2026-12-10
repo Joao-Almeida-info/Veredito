@@ -11,3 +11,4 @@ Antes de criar um vídeo novo, leia esta lista e faça algo diferente.
 - 2026-12-10 · veredle · capa borrada que vai ficando nítida (Silksong) · capa central com contagem 5→1 · (agendado)
 - 2026-12-12 · pacote · pacote de raridade do Comum ao Lendário · cartas virando · (agendado)
 - 2026-12-15 · preco · "esse jogo já custou quanto?" · preço antigo riscado → preço mínimo · (agendado)
+- 2026-12-10 · teste-detector · "detector de mentira, versão gamer": 3 frases clássicas levam carimbo MENTIRA e só o dado real (Stardew Valley Lendário, 98,5%) dá VERDADE · papel de polígrafo creme com agulha de tinta e carimbos, sem fundo escuro · teste, não publicado
