@@ -49,6 +49,9 @@ Só o que é obrigatório por motivo técnico ou legal:
 - Números sobre jogos (nota, preço, desconto, %) vêm do banco do Veredito, nunca inventados.
 - Sem pessoas reais, logos ou interfaces reconhecíveis de outras marcas, personagens protegidos ou músicas de terceiros.
 
+O `historico.md` é o caderno de quem cria: palpites, resultados e aprendizados. É a única memória entre uma
+semana e outra. Ele informa, mas nunca obriga: aprender com os testes também é uma forma de liberdade.
+
 ## Som (`som.py`)
 `progressao` "P1" (synthwave) ou "P2" (mais leve); `batida` em segundos por tempo (0,3–0,8; alinhe aos cortes);
 `musica`: trechos com groove; `efeitos`: impact, whoosh, pop, ding, tick, riser, sino, pad com o tempo em segundos

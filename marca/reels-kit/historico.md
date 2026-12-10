@@ -1,8 +1,20 @@
-# Histórico de vídeos do Veredito
+# Caderno do estúdio do Veredito
 
-Uma linha por vídeo: data · nome · conceito em uma frase · formato visual · resultado (preencher depois com alcance, pulo e tempo assistido).
-Antes de criar um vídeo novo, leia esta lista e faça algo diferente.
+Este caderno é de quem cria os vídeos. É a memória entre uma semana e outra: cada criação começa do zero e só
+sabe o que estiver escrito aqui. Use como quiser — ele serve à sua liberdade, não a uma fórmula.
 
+Para cada vídeo, uma linha: data · nome · ideia · formato · **palpite** (o que você espera que aconteça e por quê) ·
+**resultado** (alcance, pulo nos 3 s, tempo assistido — preenchido quando sair) · **o que aprendi** (o palpite
+acertou? o que isso muda na sua forma de pensar?).
+
+Números pequenos enganam: um vídeo sozinho pode ser sorte. Uma intuição só vira aprendizado depois de se repetir.
+
+## Aprendizados
+Escreva aqui, com as suas palavras, o que os testes foram ensinando (e risque o que se mostrar errado).
+
+- (vazio)
+
+## Vídeos
 - 2026-11 · varios · contagem regressiva para a abertura, cartões de raridade, "marca aquele amigo" · artes animadas em fundo escuro · pulo 63–95%
 - 2026-11-29 · so-pode-um-1 · duelo "só pode escolher um" com 3 pares de jogos · capas lado a lado · pulo ~40% (um dos melhores)
 - 2026-11-30 · so-100 · "só 100 pessoas vão ter isso" (Fundadores) · moldura RGB · pulo ~40% (um dos melhores)
