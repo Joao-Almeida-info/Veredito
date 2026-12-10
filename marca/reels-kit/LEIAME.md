@@ -24,10 +24,14 @@ Grava reels verticais (1080×1920, 30 fps) com trilha própria, sem ninguém abr
 ## Como escrever o `html`
 A página carrega `lib.js` e define `function render(t)` (t em segundos) que desenha o quadro inteiro no
 canvas `x` (contexto 2D). Opcional: `window.pronto = precarrega([...ids])` para esperar as capas.
-Copie a estrutura de um modelo em `modelos/` (escolhe, veredle, pacote, preco) e mude o conteúdo.
+Os vídeos em `modelos/` (escolhe, veredle, pacote, preco) são **só exemplos técnicos** de como usar `render(t)`,
+`precarrega` e o som. **Não copie o formato nem o visual deles.** Cada vídeo novo deve ter conceito, cenário,
+paleta, ritmo e tipografia próprios: o canvas é livre (dá para desenhar uma tela de chat, um terminal, um recibo,
+um mapa, uma barra de carregamento, um placar, um quadro-negro, o que a ideia pedir). As funções do `lib.js` são
+opcionais: use só as que servirem. Antes de escolher a ideia, leia `historico.md` e não repita o que já foi feito.
 
 Funções do `lib.js`:
-- `fundo(t, cor1, cor2)`: fundo escuro vivo (manchas de luz em rgba, ondas, poeira). Sempre primeiro.
+- `fundo(t, cor1, cor2)`: fundo escuro vivo (manchas de luz em rgba, ondas, poeira). Opcional.
 - `T(texto, X, Y, tamanho, {c, w, f:"B"|"I"|"M", a, st, al})`: texto. B = Bricolage (títulos), I = Instrument Sans, M = mono.
 - `tw(texto, tamanho, peso, fonte)`: largura do texto (para não estourar 1000 px).
 - `pilula(texto, X, Y, tamanho, corBorda, {al})`: legenda em pílula.

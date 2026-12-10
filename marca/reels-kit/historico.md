@@ -1,0 +1,13 @@
+# Histórico de vídeos do Veredito
+
+Uma linha por vídeo: data · nome · conceito em uma frase · formato visual · resultado (preencher depois com alcance, pulo e tempo assistido).
+Antes de criar um vídeo novo, leia esta lista e faça algo diferente.
+
+- 2026-11 · varios · contagem regressiva para a abertura, cartões de raridade, "marca aquele amigo" · artes animadas em fundo escuro · pulo 63–95%
+- 2026-11-29 · so-pode-um-1 · duelo "só pode escolher um" com 3 pares de jogos · capas lado a lado · pulo ~40% (um dos melhores)
+- 2026-11-30 · so-100 · "só 100 pessoas vão ter isso" (Fundadores) · moldura RGB · pulo ~40% (um dos melhores)
+- 2026-12-06 · retrospectiva · "quantas horas você jogou em 2026?" · telas da retrospectiva · alcance 70, pulo 78,6%
+- 2026-12-09 · escolhe · 5 duelos rápidos (CS2×PUBG…) · capas lado a lado, cortes de 1,75 s · alcance 20, pulo 72,7%, 4,2 s de 11,5 s
+- 2026-12-10 · veredle · capa borrada que vai ficando nítida (Silksong) · capa central com contagem 5→1 · (agendado)
+- 2026-12-12 · pacote · pacote de raridade do Comum ao Lendário · cartas virando · (agendado)
+- 2026-12-15 · preco · "esse jogo já custou quanto?" · preço antigo riscado → preço mínimo · (agendado)
