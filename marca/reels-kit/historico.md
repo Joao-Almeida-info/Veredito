@@ -24,3 +24,4 @@ Escreva aqui, com as suas palavras, o que os testes foram ensinando (e risque o 
 - 2026-12-12 · pacote · pacote de raridade do Comum ao Lendário · cartas virando · (agendado)
 - 2026-12-15 · preco · "esse jogo já custou quanto?" · preço antigo riscado → preço mínimo · (agendado)
 - 2026-12-10 · teste-detector · "detector de mentira, versão gamer": 3 frases clássicas levam carimbo MENTIRA e só o dado real (Stardew Valley Lendário, 98,5%) dá VERDADE · papel de polígrafo creme com agulha de tinta e carimbos, sem fundo escuro · teste, não publicado
+- 2026-12-10 · livre-prova · "prova de Steam": o aluno chuta a resposta óbvia em 3 questões (maior % de recomendação, mais barato hoje, menor preço histórico) e a caneta vermelha corrige com o dado real, fecha com REPROVADO e "quantas você acertou?" · folha de caderno pautada, bolinha a lápis, X e círculo em caneta vermelha · teste livre, não publicado
