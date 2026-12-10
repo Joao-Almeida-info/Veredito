@@ -94,3 +94,35 @@ def porta_aco(tr, g=.35, tom=1):  # porta de enrolar de loja descendo: chacoalha
     out[i:i + len(bq)] += bq[:len(out) - i]; return out * g
 
 SFX.update({"fole": fole, "sacola": sacola, "porta_aco": porta_aco})
+
+# ---------- câmara escura e verão (10/12/2026, 2ª leva) ----------
+def obturador(tr, g=.35, tom=1):  # câmera de filme: clique duplo da cortina + mola do avanço
+    out = np.zeros(int(SR * .32))
+    for i0, a in ((0, 1), (int(SR * .055), .7)):
+        x = tr.tt(.04); s = (_hp(_ru(tr, .04)) * 1.4 + np.sin(2 * np.pi * 1900 * tom * x) * .5) * np.exp(-x * 140) * a; out[i0:i0 + len(s)] += s
+    x = tr.tt(.18); mola = _lp(_ru(tr, .18), int(2500 * tom)) * np.exp(-x * 25) * .35; i0 = int(SR * .12); out[i0:i0 + len(mola)] += mola[:len(out) - i0]
+    return out * g * .4
+def pingo(tr, g=.3, tom=1):  # gota caindo na água: "plip" com chirp que sobe e cauda curta
+    x = tr.tt(.22); f = np.geomspace(700 * tom, 2100 * tom, len(x)); s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 26)
+    return (s + _lp(_ru(tr, .22), 3000) * np.exp(-x * 80) * .3) * g
+def interruptor(tr, g=.4, tom=1):  # interruptor de parede: "tlec" seco com corpo de plástico
+    x = tr.tt(.08); return (_hp(_ru(tr, .08)) * np.exp(-x * 220) * 1.5 + np.sin(2 * np.pi * 420 * tom * x) * np.exp(-x * 90) * .6) * g * .45
+def gelo(tr, g=.3, tom=1):  # cubos de gelo batendo no copo / estalando: 3 tilintares agudos e um estalo
+    out = np.zeros(int(SR * .5))
+    for k, (dt, f) in enumerate(((0, 2650), (.07, 3320), (.16, 2210))):
+        x = tr.tt(.3); s = sum(np.sin(2 * np.pi * f * tom * m * x) * a for m, a in ((1, 1), (2.76, .4), (5.4, .2))) * np.exp(-x * 22) * (.9 - k * .2)
+        i = int(SR * dt); out[i:i + len(s)] += s[:len(out) - i]
+    out[:int(SR * .03)] += _hp(_ru(tr, .03)) * np.exp(-tr.tt(.03) * 150) * .8
+    return out * g * .55
+def vibra(tr, g=.35, tom=1):  # celular vibrando em cima da mesa: dois zumbidos "bzz bzz"
+    out = np.zeros(int(SR * .75))
+    for i0 in (0, int(SR * .42)):
+        x = tr.tt(.3); s = np.tanh(3 * np.sin(2 * np.pi * 165 * tom * x)) * (np.sin(2 * np.pi * 31 * x) > -.6) * np.sin(np.pi * np.clip(x / .3, 0, 1)) ** .3
+        s = _lp(s, 1800) + _hp(_ru(tr, .3)) * .06; out[i0:i0 + len(s)] += s[:len(out) - i0]
+    return out * g
+def derreter(tr, g=.3, tom=1):  # algo derretendo e escorrendo: glissando que desce, molhado, com bolhinhas
+    d = 1.1; x = tr.tt(d); f = np.geomspace(900 * tom, 140 * tom, len(x)); s = np.sin(2 * np.pi * np.cumsum(f) / SR) * (.6 + .4 * np.sin(2 * np.pi * 9 * x))
+    s = s * np.exp(-x * 1.6) * tr.env(len(x), .03, .2) * .5 + _lp(_ru(tr, d), 900) * np.exp(-x * 3) * .25
+    return s * g * 1.8
+
+SFX.update({"obturador": obturador, "pingo": pingo, "interruptor": interruptor, "gelo": gelo, "vibra": vibra, "derreter": derreter})

@@ -365,3 +365,91 @@ function portaDeAco(t,u,o={}){if(u<=0)return;const hh=H*cl(u,0,1),c=o.cor||"#9AA
   x.fillStyle="#5d646c";x.fillRect(0,hh-26,W,26);x.fillStyle="#2b2f34";x.fillRect(W/2-70,hh-20,140,12);x.restore();
   x.save();const g=x.createLinearGradient(0,hh,0,hh+60);g.addColorStop(0,"rgba(0,0,0,.4)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,hh,W,60);x.restore()}
 /* Shrikhand já está no kit; a feira combina com "Permanent Marker" (cartolina) e "Shrikhand" (letreiro). */
+
+/* ===================== KIT: CÂMARA ESCURA (10/12/2026, 2ª leva) =====================
+   Laboratório de revelação de fotos: luz vermelha, bandeja com líquido, papel que revela, varal e prendedor.
+   Vitrine em modelos/amostra-revelacao.html. Tudo depende só de t. */
+/* luzSegura: tinge de vermelho tudo que já foi desenhado (k 0..1; 0 = luz branca acesa) e acende a lâmpada em (X,Y). */
+function luzSegura(t,k,o={}){if(k<=0)return;x.save();x.globalCompositeOperation="multiply";x.globalAlpha=cl(k,0,1);x.fillStyle=o.cor||"#ff3020";x.fillRect(0,0,W,H);x.restore();
+  const X=o.X??W/2,Y=o.Y??-80,fl=.92+.08*Math.sin(t*7.3)*Math.sin(t*2.9);x.save();x.globalCompositeOperation="lighter";
+  const g=x.createRadialGradient(X,Y,0,X,Y,o.R||1150);g.addColorStop(0,"rgba(255,50,25,"+(.38*k*fl)+")");g.addColorStop(.5,"rgba(160,10,5,"+(.12*k*fl)+")");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,W,H);x.restore()}
+/* bandeja: bandeja de revelação vista de cima (X,Y = centro). o = {cor, liquido, gotas:[[x,y,t0],...] (anéis na água, coords da tela)} */
+function bandeja(t,X,Y,w,h,o={}){x.save();x.shadowColor="rgba(0,0,0,.7)";x.shadowBlur=60;x.shadowOffsetY=30;rr(X-w/2,Y-h/2,w,h,46);x.fillStyle=o.cor||"#2a2d33";x.fill();x.shadowColor="transparent";
+  const b=34;rr(X-w/2+b,Y-h/2+b,w-2*b,h-2*b,26);const g=x.createLinearGradient(0,Y-h/2,0,Y+h/2);g.addColorStop(0,o.liquido||"#8a8f80");g.addColorStop(1,"#5d6157");x.fillStyle=g;x.fill();x.save();x.clip();
+  x.strokeStyle="rgba(255,255,255,.10)";x.lineWidth=3;for(let i=0;i<7;i++){const yy=Y-h/2+((i*137+t*22)%h);x.beginPath();for(let px=X-w/2;px<=X+w/2;px+=20){const py=yy+Math.sin(px*.012+t*1.4+i)*7;px===X-w/2?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}
+  for(const [gx,gy,g0] of (o.gotas||[])){const u=t-g0;if(u<0||u>1.6)continue;for(let k=0;k<3;k++){const r=(u-k*.18)*260;if(r<=0)continue;x.globalAlpha=cl(1-u/1.6,0,1)*.5;x.strokeStyle="#fff";x.lineWidth=4-k;x.beginPath();x.ellipse(gx,gy,r,r*.55,0,0,TAU);x.stroke()}}
+  x.restore();x.lineWidth=6;x.strokeStyle="rgba(255,255,255,.12)";rr(X-w/2+6,Y-h/2+6,w-12,h-12,42);x.stroke();x.restore()}
+/* fotoRevela: papel fotográfico com margem branca; fn(iw,ih) desenha a imagem centrada em (0,0); u 0..1 = revelação
+   (branco → cinza fraco → imagem inteira, do centro para as bordas). o = {rot, margem, legenda:[texto,tam,{...}], molhado (0..1 brilho), s} */
+function fotoRevela(X,Y,w,h,u,fn,o={}){const m=o.margem??w*.06,iw=w-2*m,ih=h-2*m-(o.legenda?h*.13:0);x.save();x.translate(X,Y);if(o.rot)x.rotate(o.rot);if(o.s)x.scale(o.s,o.s);
+  x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=40;x.shadowOffsetY=16;x.fillStyle=o.papel||"#f4f1ea";x.fillRect(-w/2,-h/2,w,h);x.shadowColor="transparent";
+  const cy=-h/2+m+ih/2;x.save();x.beginPath();x.rect(-iw/2,cy-ih/2,iw,ih);x.clip();x.translate(0,cy);const d=cl(u,0,1);
+  if(d>0){x.globalAlpha=cl(d*1.6,0,1);fn(iw,ih);x.globalAlpha=1}
+  const r=Math.hypot(iw,ih)/2,g=x.createRadialGradient(0,0,r*Math.max(0,d*1.4-.4),0,0,r*Math.max(.05,d*1.4+.1));
+  g.addColorStop(0,"rgba(244,241,234,"+Math.pow(1-d,1.4)*.9+")");g.addColorStop(1,"rgba(244,241,234,"+Math.min(1,(1-d)*1.3)+")");x.fillStyle=g;x.fillRect(-iw/2,-ih/2,iw,ih);x.restore();
+  if(o.legenda){const [s,tam,oo]=o.legenda;T(s,0,h/2-m*.55-h*.065,tam,Object.assign({c:"#2b2522",sh:false},oo||{}))}
+  if(o.molhado){x.save();x.globalCompositeOperation="lighter";x.globalAlpha=o.molhado*.5;const gl=x.createLinearGradient(-w/2,-h/2,w/2,h/2);gl.addColorStop(.35,"rgba(255,255,255,0)");gl.addColorStop(.5,"rgba(255,255,255,.55)");gl.addColorStop(.62,"rgba(255,255,255,0)");x.fillStyle=gl;x.fillRect(-w/2,-h/2,w,h);x.restore()}
+  x.restore()}
+/* varal: fio entre (X0,Y0) e (X1,Y1) com barriga "cai" px; devolve f(X) = altura do fio nesse X (para pendurar fotos) */
+function varal(X0,Y0,X1,Y1,cai,o={}){const f=X=>{const u=cl((X-X0)/(X1-X0),0,1);return Y0+(Y1-Y0)*u+cai*4*u*(1-u)};x.save();x.strokeStyle=o.cor||"#d9d2c3";x.lineWidth=o.larg||4;x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=8;x.shadowOffsetY=6;
+  x.beginPath();for(let X=X0;X<=X1;X+=12)X===X0?x.moveTo(X,f(X)):x.lineTo(X,f(X));x.stroke();x.restore();return f}
+/* prendedor: pregador de madeira com mola (X,Y = onde morde o fio) */
+function prendedor(X,Y,o={}){const s=o.s||1;x.save();x.translate(X,Y);x.rotate(o.rot||0);x.scale(s,s);x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=10;x.shadowOffsetY=5;
+  x.fillStyle=o.cor||"#c9a171";rr(-15,-34,13,100,4);x.fill();rr(2,-34,13,100,4);x.fill();x.shadowColor="transparent";x.fillStyle="rgba(0,0,0,.18)";x.fillRect(-2,-34,4,100);
+  x.strokeStyle="#9aa0a6";x.lineWidth=4;x.beginPath();x.arc(0,8,11,0,TAU);x.stroke();x.restore()}
+/* pingo: gota caindo de (X,Y0) a (X,Y1) entre t0 e t0+dur; devolve true quando já bateu */
+function pingo(t,t0,X,Y0,Y1,o={}){const u=(t-t0)/(o.dur||.5);if(u<0)return false;if(u>=1)return true;const Y=Y0+(Y1-Y0)*u*u,r=o.r||12;x.save();x.fillStyle=o.cor||"rgba(220,235,255,.85)";
+  x.beginPath();x.moveTo(X,Y-r*2.2);x.quadraticCurveTo(X+r,Y-r*.4,X+r,Y);x.arc(X,Y,r,0,Math.PI);x.quadraticCurveTo(X-r,Y-r*.4,X,Y-r*2.2);x.fill();x.restore();return false}
+
+/* ===================== KIT: VERÃO DERRETENDO (10/12/2026, 2ª leva) =====================
+   Calor de 40 graus: sol estourado, miragem, picolé de gelo com a capa dentro que derrete, poça, celular genérico,
+   aviso de notificação do Veredito e a transição "derreteEntre". Vitrine em modelos/amostra-revelacao.html (t ≥ 6). */
+/* ceuQuente: céu de calor (gradiente) + sol enorme com coroa girando. o = {topo, fundo, X, Y, R} */
+function ceuQuente(t,o={}){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,o.topo||"#FF5A36");g.addColorStop(.55,o.meio||"#FF9A3C");g.addColorStop(1,o.fundo||"#FFD86B");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const X=o.X??W*.72,Y=o.Y??330,R=o.R??170;x.save();x.globalCompositeOperation="lighter";const h=x.createRadialGradient(X,Y,R*.6,X,Y,R*4.2);h.addColorStop(0,"rgba(255,250,200,.85)");h.addColorStop(1,"rgba(255,200,80,0)");x.fillStyle=h;x.fillRect(0,0,W,H);
+  x.translate(X,Y);x.rotate(t*.25);x.fillStyle="rgba(255,248,210,.28)";for(let k=0;k<16;k++){x.rotate(TAU/16);x.beginPath();x.moveTo(R*1.15,-18);x.lineTo(R*2.3+Math.sin(t*3+k)*30,0);x.lineTo(R*1.15,18);x.fill()}x.restore();
+  x.save();x.fillStyle="#FFF6CF";x.shadowColor="#fff3b0";x.shadowBlur=80;x.beginPath();x.arc(X,Y,R,0,TAU);x.fill();x.restore()}
+/* miragem: o ar tremendo de calor na faixa y0..y1 (distorce o que já foi desenhado) */
+function miragem(t,y0,y1,amp){amp=amp??8;for(let y=y0;y<y1;y+=6){const k=(y-y0)/(y1-y0),dx=Math.sin(y*.05+t*9)*amp*k+Math.sin(y*.013-t*4)*amp*.5*k;x.drawImage(cv,0,y,W,6,dx,y,W,6)}}
+/* picole: picolé de gelo com a capa (appid) congelada dentro. X = centro, Y = base do gelo (onde entra o palito).
+   u 0..1 = quanto já derreteu (o topo baixa e a capa achata junto, a base escorre). o = {gelo:"rgba(...)", seed, palito} */
+function picole(t,X,Y,w,id,u,o={}){const h=w*1.5,r=rnd(o.seed||5),m=cl(u,0,1),top=Y-h+h*.3*m;x.save();
+  if(o.palito!==false){x.fillStyle="#E8C590";x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=12;rr(X-w*.09,Y-40,w*.18,w*.62,w*.09);x.fill();x.shadowColor="transparent"}
+  const path=()=>{x.beginPath();x.moveTo(X-w/2,Y-10);x.lineTo(X-w/2,top+w*.45);x.arc(X,top+w*.45,w/2,Math.PI,0);x.lineTo(X+w/2,Y-10);const n=7;
+    for(let i=n;i>=0;i--){const px=X-w/2+w*i/n,ext=(i%2?1:.4)*(20+70*m)*(.6+.6*r())+Math.sin(t*2+i)*4*m;x.quadraticCurveTo(px+w/n*.5,Y-10+ext*1.15,px,Y-10+(i%2?4:ext*.2))}x.closePath()};
+  x.save();path();x.shadowColor="rgba(0,60,90,.45)";x.shadowBlur=40;x.shadowOffsetY=20;x.fillStyle="#bfefff";x.fill();x.shadowColor="transparent";x.clip();
+  const im=capa(id);if(im.complete&&im.naturalWidth){const iw=w*.84,y0=top+w*.07,ih=(Y-12)-y0;x.globalAlpha=1;x.drawImage(im,X-iw/2,y0,iw,ih)}
+  x.globalAlpha=1;x.fillStyle=o.gelo||"rgba(170,235,255,.30)";x.fillRect(X-w,Y-h-20,w*2,h+200);
+  const gl=x.createLinearGradient(X-w/2,0,X+w/2,0);gl.addColorStop(0,"rgba(255,255,255,.55)");gl.addColorStop(.18,"rgba(255,255,255,.05)");gl.addColorStop(.8,"rgba(255,255,255,0)");gl.addColorStop(1,"rgba(255,255,255,.4)");x.fillStyle=gl;x.fillRect(X-w/2,Y-h-20,w,h+200);
+  x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=3;for(let i=0;i<5;i++){const a=r()*w-w/2,b=top+w*.3+r()*h*.6;x.beginPath();x.moveTo(X+a,b);x.lineTo(X+a+20+r()*40,b+30+r()*50);x.stroke()}
+  x.restore();x.save();path();x.lineWidth=6;x.strokeStyle="rgba(255,255,255,.75)";x.stroke();x.restore();x.restore()}
+/* poca: poça d'água azul-clara no chão, crescendo com u (0..1). Desenhe antes do picolé. */
+function poca(t,X,Y,R,u,o={}){if(u<=0)return;const k=eo(u);x.save();x.fillStyle=o.cor||"rgba(150,225,255,.75)";x.beginPath();for(let i=0;i<=40;i++){const a=i/40*TAU,rr2=R*k*(1+.12*Math.sin(a*3+1)+.06*Math.sin(a*7+t));const px=X+Math.cos(a)*rr2,py=Y+Math.sin(a)*rr2*.28;i?x.lineTo(px,py):x.moveTo(px,py)}x.fill();
+  x.globalCompositeOperation="lighter";x.globalAlpha=.5;x.strokeStyle="#fff";x.lineWidth=3;x.beginPath();x.ellipse(X-R*k*.2,Y-R*k*.05,R*k*.45,R*k*.08,0,Math.PI*1.1,Math.PI*1.8);x.stroke();x.restore()}
+/* celular: aparelho genérico (sem marca), tela desenhada por fn(sw,sh) com origem no canto de cima da tela. o = {rot, vibra (0..1), cor, tela} */
+function celular(t,X,Y,w,fn,o={}){const h=w*2.05,v=(o.vibra||0)*Math.sin(t*95)*7;x.save();x.translate(X+v,Y);x.rotate((o.rot||0)+(o.vibra||0)*Math.sin(t*80)*.01);
+  x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=50;x.shadowOffsetY=25;rr(-w/2,-h/2,w,h,w*.13);x.fillStyle=o.cor||"#1b1e24";x.fill();x.shadowColor="transparent";
+  const b=w*.045;rr(-w/2+b,-h/2+b,w-2*b,h-2*b,w*.1);x.fillStyle=o.tela||"#0e1630";x.fill();x.save();x.clip();x.translate(-w/2+b,-h/2+b);fn(w-2*b,h-2*b);x.restore();
+  x.fillStyle="#05070a";rr(-w*.12,-h/2+b+14,w*.24,22,11);x.fill();x.restore()}
+/* aviso: cartão de notificação do Veredito (desenho próprio). X,Y = centro; o = {app, titulo, texto, hora, tamT, tam, ic, tamApp, cor, al, s}; a altura sai sozinha e é devolvida */
+function aviso(X,Y,w,o={}){const tT=o.tamT||w*.085,tx=o.tam||w*.052,ic=o.ic||w*.1,pad=w*.05,h=o.h||pad*2+ic+tT*1.15+(o.texto?tx*1.5:0);x.save();x.translate(X,Y);if(o.s)x.scale(o.s,o.s);if(o.al!=null)x.globalAlpha=o.al;
+  x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=30;x.shadowOffsetY=12;rr(-w/2,-h/2,w,h,Math.min(60,h*.18));x.fillStyle=o.fundo||"rgba(255,255,255,.96)";x.fill();x.shadowColor="transparent";
+  const ix=-w/2+pad,iy=-h/2+pad;rr(ix,iy,ic,ic,ic*.25);x.fillStyle=o.cor||"#7C5CFF";x.fill();T("V",ix+ic/2,iy+ic/2+2,ic*.7,{c:"#fff",sh:false,w:900});
+  T(o.app||"VEREDITO",ix+ic+pad*.6,iy+ic/2,o.tamApp||ic*.5,{a:"left",c:"#6b6f7a",sh:false,w:700,f:o.fApp||"I"});if(o.hora)T(o.hora,w/2-pad,iy+ic/2,ic*.4,{a:"right",c:"#9a9ea8",sh:false,w:500,f:"I"});
+  const yT=iy+ic+tT*.75;if(o.titulo)T(o.titulo,ix,yT,tT,{a:"left",c:"#14161c",sh:false,w:800,f:o.f||"I"});if(o.texto)T(o.texto,ix,yT+tT*.45+tx*.85,tx,{a:"left",c:"#3a3e48",sh:false,w:500,f:o.f||"I"});x.restore();return h}
+/* derreteEntre: transição em que a cena A escorre para baixo em colunas com ponta de gota, revelando a cena B */
+function derreteEntre(t,t0,dur,cenaA,cenaB,seed){const u=prog(t,t0,dur);if(t<t0){cenaA(t);return}if(u>=1){cenaB(t);return}
+  cenaA(t);_bA.getContext("2d").drawImage(cv,0,0);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);cenaB(t);
+  const n=18,cw=W/n,r=rnd(seed||7);x.save();for(let i=0;i<n;i++){const atraso=r()*.35,k=EZ.entra(cl((u-atraso)/(1-.35),0,1)),dy=k*H*1.15;
+    x.save();x.beginPath();x.rect(i*cw-1,dy,cw+2,H-cw/2);x.arc(i*cw+cw/2,dy+H-cw/2,cw/2+1,0,Math.PI);x.clip();x.drawImage(_bA,i*cw-1,0,cw+2,H,i*cw-1,dy,cw+2,H);x.restore();
+}x.restore()}
+/* termometro: termômetro de rua com a coluna subindo até "u" (0..1). X,Y = centro do bulbo */
+function termometro(X,Y,h,u,o={}){x.save();x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=20;rr(X-26,Y-h,52,h,26);x.fillStyle="rgba(255,255,255,.92)";x.fill();x.beginPath();x.arc(X,Y,48,0,TAU);x.fill();x.shadowColor="transparent";
+  x.fillStyle=o.cor||"#E5243B";x.beginPath();x.arc(X,Y,34,0,TAU);x.fill();const hh=(h-40)*cl(u,0,1);rr(X-12,Y-hh-10,24,hh+20,12);x.fill();
+  x.strokeStyle="rgba(0,0,0,.35)";x.lineWidth=3;for(let i=1;i<10;i++){const yy=Y-40-(h-60)*i/10;x.beginPath();x.moveTo(X+18,yy);x.lineTo(X+26,yy);x.stroke()}x.restore()}
+/* aguaPorCima: a camada de líquido POR CIMA do que está mergulhado na bandeja (desenhe bandeja → foto → aguaPorCima).
+   Mesmos X,Y,w,h da bandeja; o = {gotas:[[x,y,t0],...], al} */
+function aguaPorCima(t,X,Y,w,h,o={}){const b=34;x.save();rr(X-w/2+b,Y-h/2+b,w-2*b,h-2*b,26);x.clip();x.fillStyle="rgba(120,128,112,"+(o.al??.16)+")";x.fillRect(X-w/2,Y-h/2,w,h);
+  x.globalCompositeOperation="lighter";x.strokeStyle="rgba(255,255,255,.09)";x.lineWidth=3;for(let i=0;i<6;i++){const yy=Y-h/2+((i*173+t*30)%h);x.beginPath();for(let px=X-w/2;px<=X+w/2;px+=20){const py=yy+Math.sin(px*.01+t*1.7+i*2)*9;px===X-w/2?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}
+  for(const [gx,gy,g0] of (o.gotas||[])){const u=t-g0;if(u<0||u>1.6)continue;for(let k=0;k<3;k++){const r=(u-k*.16)*300;if(r<=0)continue;x.globalAlpha=cl(1-u/1.6,0,1)*.55;x.strokeStyle="#fff";x.lineWidth=5-k;x.beginPath();x.ellipse(gx,gy,r,r*.6,0,0,TAU);x.stroke()}}
+  x.restore()}

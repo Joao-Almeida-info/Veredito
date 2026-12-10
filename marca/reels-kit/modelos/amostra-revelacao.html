@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><body><script src="lib.js"></script><script>
+// Vitrine do kit de 10/12 (2ª leva): câmara escura (t < 6) e verão derretendo (t ≥ 6). Só exemplo técnico, não é formato.
+function lab(t){x.fillStyle="#120f0e";x.fillRect(0,0,W,H);bandeja(t,540,1000,940,860,{});
+  fotoRevela(540,1000,600,760,prog(t,.3,2),(iw,ih)=>{x.fillStyle="#2d3b6e";x.fillRect(-iw/2,-ih/2,iw,ih);T("fotoRevela",0,0,70,{f:"Special Elite",w:400,sh:false})},{rot:.03,legenda:["legenda no papel",48,{f:"Special Elite",w:400}],molhado:.6});
+  aguaPorCima(t,540,1000,940,860,{gotas:[[600,900,.3],[480,1100,2.4]]});pingo(t,1,300,200,700);
+  luzSegura(t,t<4?.9:.9*(1-prog(t,4,.6)));T("luzSegura · bandeja · fotoRevela",540,260,52,{f:"Special Elite",w:400,c:"#FFC2B5"});
+  if(t>4){const f=varal(0,1600,1080,1600,80);[270,540,810].forEach((X,i)=>{fotoRevela(X,f(X)+120,180,220,1,(iw,ih)=>{x.fillStyle=["#e85d75","#5dbbe8","#9be85d"][i];x.fillRect(-iw/2,-ih/2,iw,ih)},{rot:Math.sin(t*2+i)*.05});prendedor(X,f(X)+8,{s:.7})})}}
+function verao(t){ceuQuente(t);termometro(110,1300,500,prog(t,6,2));poca(t,540,1330,200,prog(t,7,2));picole(t,540,1150,320,"x",prog(t,6.5,2.5),{});
+  for(let k=0;k<6;k++)pingo(t,7+k*.4,500+k*15,1160,1320);miragem(t,1200,1400,6);
+  aviso(540,420,940,{titulo:"aviso",texto:"cartão de notificação do Veredito",hora:"agora"});
+  celular(t,860,1650,220,(sw,sh)=>{x.fillStyle="#ff7a59";x.fillRect(0,0,sw,sh)},{rot:.1,vibra:t>9?1:0})}
+function render(t){x.setTransform(1,0,0,1,0,0);derreteEntre(t,5.6,.8,lab,verao,3)}
+</script>

@@ -79,8 +79,9 @@ Tudo abaixo é opcional: ferramentas, não estilo. `modelos/amostra-do-kit.html`
 `astral` (céu noturno: caixinha de música/celesta em arpejo com eco, pad estelar, sub que respira por compasso, shaker leve se `energia` > 0,55; sem bateria; 76 bpm).
 `forro` (baião, 10/12: zabumba no 1, no "a" do 1 e no 2, bacalhau nos contratempos, triângulo em semicolcheias abrindo no contratempo, sanfona sintetizada com palhetas desafinadas e vibrato: baixo/acorde na mão esquerda e uma frase por compasso; 116 bpm, use `bpm` 120 para cortes a cada 0,5 s).
 Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI, ex.: `[[45,[57,60,64]],[41,[57,60,65]],[48,[55,60,64]],[43,[55,59,62]]]`).
+`bossa` (bossa nova: violão de nylon dedilhado no baixo 1–3 e acordes sincopados, aro da caixa na clave, vassourinha e uma frase curta de piano; 128 bpm; combina com acordes de sétima, ex.: `[[50,[62,65,69,72]],[43,[59,62,65,69]],[48,[60,64,67,71]],[45,[61,64,67,70]]]`).
 Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sempre: dão déjà vu se usados toda vez).
-**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
+**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Novos (10/12, 2ª leva): `obturador` (clique de câmera de filme), `pingo` (gota na água), `interruptor` (luz de parede), `gelo` (cubos tilintando), `vibra` (celular vibrando na mesa, 2 zumbidos), `derreter` (glissando molhado descendo). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
 
 **Câmera e efeitos** (`lib.js`, todos dependem só de `t`):
 - `camera({zoom, rot, dx, dy, cx, cy, skew}, () => { ...desenho... })`: zoom, giro e movimento.
@@ -103,6 +104,17 @@ Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sem
   placa fluorescente escrita a pincel (Permanent Marker), `sx` < 1 vira a placa; `sacola(X, Yboca, s, () => {conteúdo}, {amassa})` sacola plástica
   translúcida; `cedula(X, Y, w, {valor, cor, rot})` nota de dinheiro inventada (não copia cédula real); `poeiraDeSol(t, n, seed, {al, tam})`;
   `luzDeTarde(t, al, lado)` feixes quentes; `portaDeAco(t, u)` porta de enrolar fechando (u 0..1), ótima como transição de "fim".
+
+- Câmara escura (10/12, 2ª leva; vitrine em `modelos/amostra-revelacao.html`, t < 6): `luzSegura(t, k, {X, Y})` tinge de vermelho tudo
+  que já foi desenhado (k 0..1; tire para "acender a luz" e mostrar as cores); `bandeja(t, X, Y, w, h, {gotas})` bandeja de revelação vista de
+  cima; `fotoRevela(X, Y, w, h, u, (iw, ih) => {imagem centrada}, {rot, legenda:[texto, tam, {f}], molhado, s})` papel que revela do
+  branco para a imagem (u 0..1), com legenda impressa na margem; `aguaPorCima(t, X, Y, w, h, {gotas})` o líquido por cima do que está
+  mergulhado; `varal(X0, Y0, X1, Y1, barriga)` devolve f(X) = altura do fio; `prendedor(X, Y, {s, rot})`; `pingo(t, t0, X, Y0, Y1, {dur, r, cor})`.
+- Verão derretendo (10/12, 2ª leva; mesma vitrine, t ≥ 6): `ceuQuente(t, {X, Y, R})` céu de 40 graus com sol girando; `miragem(t, y0, y1, amp)`
+  ar tremendo de calor; `termometro(X, Y, h, u)`; `picole(t, X, Ybase, w, appid, u)` picolé de gelo com a capa congelada dentro que
+  derrete (achata e escorre) com u; `poca(t, X, Y, R, u)`; `celular(t, X, Y, w, (sw, sh) => {tela}, {rot, vibra})` aparelho genérico sem marca;
+  `aviso(X, Y, w, {app, titulo, texto, hora, tamT, tam})` notificação desenhada pelo Veredito; `derreteEntre(t, t0, dur, cenaA, cenaB, seed)`
+  transição em que a tela escorre em colunas revelando a cena seguinte.
 
 **Animações, partículas, luz e transições** (`lib.js`; vitrine em `modelos/amostra-animacoes.html`):
 - Curvas de movimento `EZ`: `lin`, `sai`, `entra`, `suave`, `volta`, `elastico`, `quica`, `mola`, `degrau`; `prog(t, t0, dur)` dá 0..1.

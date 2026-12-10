@@ -221,3 +221,44 @@ def forro(tr, t0, t1, bpm, prog, e):
 
 ESTILOS["forro"] = forro
 BPM["forro"] = 116
+
+# ---------- bossa (10/12/2026, 2ª leva) ----------
+def _nylon(tr, n, d, g=.06):  # violão de nylon: corda dedilhada (Karplus-Strong simplificado), quente e curta
+    f = tr.nf(n); N = int(SR / f); L = int(SR * d); buf = tr.rng.uniform(-1, 1, N); out = np.zeros(L)
+    for i in range(L):
+        v = buf[i % N]; out[i] = v; buf[i % N] = .5 * (v + buf[(i + 1) % N]) * .996
+    return _lp(out, 3200) * tr.env(L, .002, .05) * g
+def _vassourinha(tr, d, g=.05):  # escovinha na caixa: chiado curto e macio
+    x = tr.tt(d); return _lp(tr.rng.standard_normal(len(x)), 6000) * np.sin(np.pi * np.clip(x / d, 0, 1)) * g
+def _aro(tr, g=.1):  # aro da caixa (rimshot baixinho), a "clave" da bossa
+    x = tr.tt(.06); return (np.sin(2 * np.pi * 1250 * x) * .7 + tr.rng.standard_normal(len(x)) * .25) * np.exp(-x * 75) * g
+
+def bossa(tr, t0, t1, bpm, prog, e):
+    # bossa nova: baixo do violão no 1 e no 3 (alternando quinta), acordes sincopados (padrão do João, em colcheias),
+    # aro da caixa na clave 3-2, vassourinha em semicolcheias e uma melodia curta de piano elétrico no fim do compasso.
+    B = 60 / bpm; t = t0; i = 0
+    acorde = (0, 1.5, 2.5, 3.5)  # onde o acorde do violão cai dentro do compasso (em tempos)
+    while t < t1 - 1e-3:
+        root, ch = prog[i % 4]
+        for b, n in ((0, root - 12), (2, root - 5)):
+            tb = t + b * B
+            if tb < t1 - .05: tr.add(_nylon(tr, n, B * 1.6, .11), tb, -.1)
+        for p in acorde:
+            tb = t + p * B
+            if tb < t1 - .05:
+                for k, n in enumerate(sorted(ch)): tr.add(_nylon(tr, n + 12, B * 1.1, .035), tb + k * .012, .15)
+        for p in ((0, 1.5, 3) if i % 2 == 0 else (1, 2)):
+            tb = t + p * B
+            if tb < t1 - .05: tr.add(_aro(tr, .06 + .05 * e), tb, .3)
+        for s in range(8):
+            tb = t + s * B / 2
+            if tb < t1 - .05: tr.add(_vassourinha(tr, B * .45, (.03 if s % 2 else .018) * (.6 + .6 * e)), tb, -.3)
+        if i % 2 == 1:
+            topo = sorted(ch)[-1] + 12
+            for p, n in ((2.5, topo), (3, topo - 1), (3.5, topo - 3)):
+                tb = t + p * B
+                if tb < t1 - .2: tr.add(_piano(tr, n, 1.2, .035 + .02 * e), tb, .25)
+        tr.add(tr.kick(.12 + .15 * e), t); t += 4 * B; i += 1
+
+ESTILOS["bossa"] = bossa
+BPM["bossa"] = 128
