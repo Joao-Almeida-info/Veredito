@@ -21,14 +21,14 @@ jobs:
           pip install -q numpy scipy pillow
           cd marca/reels-kit && npm init -y >/dev/null && npm i -s playwright@1.49.1 && npx playwright install --with-deps chromium
       - uses: actions/cache@v4
-        with: { path: ~/piper-voz, key: piper-voz-pt_BR-faber-medium-v1 }
-      - name: Voz (Piper, pt_BR faber, CC0)
+        with: { path: ~/piper-voz, key: piper-voz-pt_BR-v2 }
+      - name: "Vozes (Piper pt_BR - faber CC0, edresson CC BY 4.0)"
         continue-on-error: true
         run: |
           pip install -q piper-tts
           mkdir -p ~/piper-voz && cd ~/piper-voz
-          for f in pt_BR-faber-medium.onnx pt_BR-faber-medium.onnx.json; do
-            [ -s "$f" ] || curl -sSLf -o "$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/$f"
+          for f in pt_BR-faber-medium.onnx pt_BR-faber-medium.onnx.json pt_BR-edresson-low.onnx pt_BR-edresson-low.onnx.json; do
+            [ -s "$f" ] || curl -sSLf -o "$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/$(echo $f | cut -d- -f2)/$(echo $f | cut -d- -f3 | cut -d. -f1)/$f"
           done
           ls -la ~/piper-voz
       - name: Gravar
