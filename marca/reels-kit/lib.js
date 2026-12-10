@@ -1,6 +1,8 @@
 // Base comum dos reels de retenção (08/12): fundo vivo escuro, texto grande, capas reais e partículas.
 const W=1080,H=1920,TAU=Math.PI*2;
-const cv=document.createElement("canvas");cv.width=W;cv.height=H;document.body.appendChild(cv);const x=cv.getContext("2d");
+const cv=document.createElement("canvas");cv.width=W;cv.height=H;document.body.appendChild(cv);let x=cv.getContext("2d");
+/* emOutroCanvas(ctx,fn): roda funções do kit desenhando em outro canvas (texturas 3D, camadas) */
+function emOutroCanvas(ctx,fn){const v=x;x=ctx;try{fn()}finally{x=v}}
 document.body.style.cssText="margin:0;background:#000";
 const ff=[["B","bric.ttf"],["I","inst.ttf"],["M","mono.ttf"]];
 for(const [n,f] of ff){const fo=new FontFace(n,"url("+f+")",{weight:"100 900"});document.fonts.add(fo);fo.load()}
@@ -467,7 +469,7 @@ function aguaPorCima(t,X,Y,w,h,o={}){const b=34;x.save();rr(X-w/2+b,Y-h/2+b,w-2*
      olhar:[dx,dy] (pupilas), inclina (rad), pulo (px p/ cima), estica (1 = normal; >1 estica, <1 achata), vira:-1 (espelha),
      piscar:false (desliga a piscada automática), sombra:false.
    mascoteMix(t,poseA,poseB,u,o) — passa de uma pose para outra. u pode ser número ou {corpo,bracos,rosto} para cada camada
-   chegar num tempo diferente (ex.: corpo com EZ.sai, braços com EZ.back um pouco depois = movimento em camadas, não robótico). */
+   chegar num tempo diferente (ex.: corpo com EZ.sai, braços com back() um pouco depois = movimento em camadas, não robótico). */
 const MASC={c1:"#6aa0ff",c2:"#2e6bf0",c3:"#173fa8",braco:"#2457d8",luva:"#ffffff",punho:"#d9dfec",linha:"#8d9ab8",tinta:"#0f1630",rubor:"rgba(255,120,150,.6)"};
 const MASC_POSES={
   parado:t=>({bE:{a1:.28,a2:.12,mao:"punho"},bD:{a1:.28,a2:.12,mao:"punho"},pernas:"parado",olhos:"normal",boca:"sorriso"}),
@@ -552,8 +554,13 @@ function mascote(t,o={}){const p=Object.assign({},_mPose(t,o.pose||"parado"),o);
   // braços por cima do corpo (os ombros saem da lateral)
   _mBraco(-1,-138,-6,p.bE||{a1:.28,a2:.12});_mBraco(1,138,-6,p.bD||{a1:.28,a2:.12});
   x.restore()}
-function mascoteMix(t,A,B,u,o={}){const a=_mPose(t,A),b=_mPose(t,B),uc=typeof u==="object"?(u.corpo??0):u,ub=typeof u==="object"?(u.bracos??uc):u,ur=typeof u==="object"?(u.rosto??uc):u;
+function mascotePoseMix(t,A,B,u){const a=_mPose(t,A),b=_mPose(t,B),uc=typeof u==="object"?(u.corpo??0):u,ub=typeof u==="object"?(u.bracos??uc):u,ur=typeof u==="object"?(u.rosto??uc):u;
   const L=(p,q,k)=>(p??0)+((q??0)-(p??0))*k,br=(p,q)=>({a1:L(p&&p.a1,q&&q.a1,ub),a2:L(p&&p.a2,q&&q.a2,ub),mao:(ub<.5?p:q)?.mao||"punho"});
-  const r={bE:br(a.bE,b.bE),bD:br(a.bD,b.bD),pernas:(uc<.5?a:b).pernas,fase:L(a.fase,b.fase,uc),inclina:L(a.inclina,b.inclina,uc),pulo:L(a.pulo,b.pulo,uc),estica:L(a.estica??1,b.estica??1,uc),
-    olhos:(ur<.5?a:b).olhos,boca:(ur<.5?a:b).boca,olhar:[L((a.olhar||[0,0])[0],(b.olhar||[0,0])[0],ur),L((a.olhar||[0,0])[1],(b.olhar||[0,0])[1],ur)],rubor:L(a.rubor??1,b.rubor??1,ur),piscar:(ur<.5?a:b).piscar};
-  mascote(t,Object.assign({},o,r,{pose:r}))}
+  return {bE:br(a.bE,b.bE),bD:br(a.bD,b.bD),pernas:(uc<.5?a:b).pernas,fase:L(a.fase,b.fase,uc),inclina:L(a.inclina,b.inclina,uc),pulo:L(a.pulo,b.pulo,uc),estica:L(a.estica??1,b.estica??1,uc),
+    olhos:(ur<.5?a:b).olhos,boca:(ur<.5?a:b).boca,olhar:[L((a.olhar||[0,0])[0],(b.olhar||[0,0])[0],ur),L((a.olhar||[0,0])[1],(b.olhar||[0,0])[1],ur)],rubor:L(a.rubor??1,b.rubor??1,ur),piscar:(ur<.5?a:b).piscar}}
+function mascoteMix(t,A,B,u,o={}){const r=mascotePoseMix(t,A,B,u);mascote(t,Object.assign({},o,r,{pose:r}))}
+/* rostoMascote(ctx,t,p): só o rosto + o check (fundo transparente) num canvas 300x306 — usado como textura do mascote 3D */
+function rostoMascote(ctx,t,p){emOutroCanvas(ctx,()=>{x.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);x.save();x.scale(ctx.canvas.width/300,ctx.canvas.height/306);x.translate(150,153);
+  const pisca=p.piscar!==false&&((t+(p.seed||0)*.7)%3.4)<.12;_mOlho(p.olhos||"normal",-44,-30,p,-1,pisca);_mOlho(p.olhos||"normal",70,-30,p,1,pisca);
+  x.fillStyle=MASC.rubor;const rb=p.rubor||1;x.beginPath();x.ellipse(-92,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();x.beginPath();x.ellipse(112,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();
+  _mBoca(p.boca||"sorriso");x.strokeStyle="#ffffff";x.lineWidth=22;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(-56,80);x.lineTo(-14,116);x.lineTo(66,44);x.stroke();x.restore()})}

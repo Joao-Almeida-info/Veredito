@@ -174,3 +174,16 @@ e qualquer parte pode ser trocada: braços (`bE`/`bD` com ângulos e `mao`: punh
 A luva sempre nasce no pulso e aponta na direção do antebraço (polegar, palma, dedos e a bainha do lado certo).
 `mascoteMix(t,A,B,u)` passa de uma pose para outra; com `u={corpo,bracos,rosto}` cada camada chega num tempo — movimento menos robótico.
 Vitrine: `modelos/amostra-mascote.html` (render(0) = folha com todas as poses).
+
+## 3D de verdade (kit3d.js)
+
+three.js (r188, licença MIT em `3d/LICENSE-three.txt`) fica dentro do kit — nada vem da internet na hora de gravar.
+O `render.js` e o `quadros.js` servem a pasta por http e ligam o WebGL (SwiftShader), então páginas com `<script type="module">` funcionam.
+
+- `palco3d()` — cena com luz principal, luz de recorte, reflexos e um chão que só recebe sombra. `P.orbita(ang,alt,dist)` move a câmera.
+  `P.desenha()` cola o 3D no canvas do kit: dá para fazer **fundo 2D → 3D → texto 2D**.
+- `mascote3d(P)` — o mesmo mascote, com volume. Usa as mesmas poses e o mesmo rosto do 2D:
+  `m.pose(t,{pose:"acena",giro:.4,pos:[x,y,z],s})` e `m.mix(t,A,B,{corpo,bracos,rosto})` (transição em camadas).
+- `capa3d(P,id)` — a capa do jogo (`c/<id>.jpg`) como um cartucho com espessura e brilho, para girar, cair, empilhar.
+- Vitrine: `modelos/amostra-3d.html`. Exemplo mínimo no topo de `kit3d.js`.
+- Custa ~0,4 s por quadro (um reel de 20 s grava em uns 5–10 min no Actions). Use quando o volume fizer diferença, não em tudo.

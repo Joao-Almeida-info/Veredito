@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="lib.js"></script>
+<script>window.pronto=new Promise(r=>window._ok=r)</script>
+<script type="module">
+/* Vitrine do 3D: render(0..) — o mascote 3D girando entre poses; render(20+) — capa 3D de um jogo (?id=<appid> ou c/teste.jpg) com o mascote apontando. */
+import {palco3d,mascote3d,capa3d} from './kit3d.js';
+const P=palco3d(),m=mascote3d(P),N=Object.keys(MASC_POSES),cp=capa3d(P,new URLSearchParams(location.search).get('id')||'teste');cp.malha.visible=false;
+window.render=t=>{cp.malha.visible=t>=20;if(t>=20){const u=t-20;fundoGradiente(0,["#3a1c71","#0b0f24"]);
+    m.pose(t,{pose:"aponta",giro:.35,pos:[-1.45,0,0],s:.68});const c=cp.malha;c.position.set(1.75,.2+Math.sin(t*2)*.12,0);c.rotation.set(-.05,-.5+Math.sin(u*1.2)*.35+back(prog(u,0,1))*TAU,0);
+    P.desenha();T("o mascote apresenta",W/2,1560,64,{w:800,c:"#fff"});return}
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;fundoGradiente(0,["#26306b","#0b0f24"]);fundoPontos(0,"rgba(255,255,255,.05)",54,0);
+  const i=Math.floor(t)%N.length,u=t-Math.floor(t);
+  m.mix(t,N[(i+N.length-1)%N.length],N[i],{corpo:EZ.sai(prog(u,0,.4)),bracos:back(prog(u,.1,.45)),rosto:prog(u,.05,.15)},{giro:Math.sin(t*.9)*.55,pos:[0,.6,0]});
+  P.desenha();T(N[i],W/2,1560,72,{w:800,c:"#fff"})};
+Promise.all([document.fonts.ready,cp.pronto]).then(_ok);
+</script>
