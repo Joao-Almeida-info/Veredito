@@ -10,6 +10,7 @@ import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from trilhas import Trilha, groove, P1, P2
 from estilos import ESTILOS, BPM
+from sfx import SFX
 r = json.load(open(sys.argv[1]))
 T = float(r["T"]); tr = Trilha(T, seed=int(r.get("seed", 40)))
 prog = P2 if r.get("progressao") == "P2" else P1
@@ -40,5 +41,9 @@ for e in r.get("efeitos", []):
     elif n == "riser": tr.add(tr.riser(*(a or [.7, .2])), t)
     elif n == "sino": tr.add(tr.sino(*(a or [79, .06])), t)
     elif n == "pad": tr.add(tr.pad(*(a or [[57, 60, 64], 2, .05])), t)
+    elif n in SFX:  # ["nome", t, volume?, tom?, pan?]
+        g = float(a[0]) if len(a) > 0 else None; tom = float(a[1]) if len(a) > 1 else 1.0; pan = float(a[2]) if len(a) > 2 else 0.0
+        s = SFX[n](tr, g, tom) if g is not None else SFX[n](tr, tom=tom)
+        tr.add(s, t, max(-1, min(1, pan)))
 if not (tr.L.any() or tr.R.any()): tr.L[0] = tr.R[0] = 1e-4
 tr.salva(sys.argv[2]); print("som ok", T)

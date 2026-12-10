@@ -22,6 +22,7 @@ Opiniões de quem assiste aos testes. Não são regras, mas pesam: ele conhece o
 - 2026-12-09 · Sobre livre-ceu: "interessante visualmente, só faltou o temperinho do jogo conhecido popularmente". Jogos que
   qualquer gamer brasileiro reconhece na hora (pela capa) seguram mais do que joias pouco conhecidas como A Short Hike.
   Para achar os famosos no banco: muitas avaliações (positive + negative) costumam indicar jogo popular.
+- 2026-12-09 · Os efeitos sonoros também dão déjà vu (sempre impact, whoosh, pop, ding): variar o som tanto quanto o visual.
 
 ## Vídeos
 - 2026-11 · varios · contagem regressiva para a abertura, cartões de raridade, "marca aquele amigo" · artes animadas em fundo escuro · pulo 63–95%

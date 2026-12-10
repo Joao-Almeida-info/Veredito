@@ -78,7 +78,8 @@ Tudo abaixo é opcional: ferramentas, não estilo. `modelos/amostra-do-kit.html`
 `abismo` (dub submarino: drone grave que respira, acorde abafado com eco nos contratempos, sonar a cada compasso e bolhas; 84 bpm).
 `astral` (céu noturno: caixinha de música/celesta em arpejo com eco, pad estelar, sub que respira por compasso, shaker leve se `energia` > 0,55; sem bateria; 76 bpm).
 Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI, ex.: `[[45,[57,60,64]],[41,[57,60,65]],[48,[55,60,64]],[43,[55,59,62]]]`).
-Efeitos: impact, whoosh, pop, ding, tick, riser, sino, pad.
+Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sempre: dão déjà vu se usados toda vez).
+**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
 
 **Câmera e efeitos** (`lib.js`, todos dependem só de `t`):
 - `camera({zoom, rot, dx, dy, cx, cy, skew}, () => { ...desenho... })`: zoom, giro e movimento.

@@ -1,0 +1,75 @@
+# Biblioteca de efeitos sonoros sintetizados (sem material de terceiros).
+# Cada efeito: f(tr, g=volume, tom=1.0) -> array. "tom" muda a altura (0.5 = oitava abaixo, 2 = oitava acima),
+# para o mesmo efeito não soar igual em todo vídeo.
+import numpy as np
+from kit import SR, _lp
+
+def _ru(tr, d): return tr.rng.standard_normal(int(SR * d))
+def _sweep(tr, f0, f1, d, onda="sin"):
+    x = tr.tt(d); f = np.geomspace(f0, f1, len(x)); ph = np.cumsum(f) / SR
+    return np.sin(2 * np.pi * ph) if onda == "sin" else np.where(ph % 1 < .5, 1., -1.)
+def _hp(s, k=1):
+    for _ in range(k): s = np.diff(np.concatenate([[0], s]))
+    return s
+
+def laser(tr, g=.3, tom=1): x = tr.tt(.35); return _sweep(tr, 2400 * tom, 220 * tom, .35, "sq") * np.exp(-x * 7) * g * .5
+def moeda(tr, g=.3, tom=1):
+    a = _sweep(tr, 988 * tom, 988 * tom, .07, "sq") * .5; b = _sweep(tr, 1319 * tom, 1319 * tom, .35, "sq") * np.exp(-tr.tt(.35) * 8) * .5
+    return np.concatenate([a, b]) * g
+def vidro(tr, g=.25, tom=1):
+    x = tr.tt(1.5); return sum(np.sin(2 * np.pi * f * tom * x) * a for f, a in ((2093, 1), (3520, .6), (5274, .35))) * np.exp(-x * 4) * g * .5
+def gongo(tr, g=.4, tom=1):
+    x = tr.tt(3.0); s = sum(np.sin(2 * np.pi * f * tom * x * (1 + .002 * np.sin(2 * np.pi * 3 * x))) * a for f, a in ((110, 1), (164, .7), (233, .5), (311, .4), (415, .25)))
+    return s * np.exp(-x * 1.1) * tr.env(len(x), .01, .5) * g * .4
+def sonar(tr, g=.25, tom=1):
+    x = tr.tt(1.6); return np.sin(2 * np.pi * 1200 * tom * x) * np.exp(-x * 3) * (1 + .4 * np.exp(-((x - .45) ** 2) / .002)) * g * .5
+def estalo(tr, g=.35, tom=1): x = tr.tt(.05); return _hp(_ru(tr, .05), 2) * np.exp(-x * 160) * g * .4
+def carimbo(tr, g=.6, tom=1):
+    x = tr.tt(.45); f = np.geomspace(140 * tom, 55 * tom, len(x)); b = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 14)
+    return (b + _lp(_ru(tr, .45), 900) * np.exp(-x * 40) * 3) * g * .6
+def digital(tr, g=.25, tom=1):  # ruído digital / glitch
+    x = tr.tt(.4); n = np.repeat(tr.rng.uniform(-1, 1, len(x) // 300 + 1), 300)[:len(x)]
+    return n * (np.sin(2 * np.pi * 37 * tom * x) > 0) * tr.env(len(x), .002, .05) * g * .6
+def sinos_vento(tr, g=.12, tom=1):
+    out = np.zeros(int(SR * 2.4)); notas = [84, 88, 91, 93, 96, 100]
+    for k in range(7):
+        n = notas[int(tr.rng.integers(0, len(notas)))]; i = int(SR * (k * .22 + tr.rng.uniform(0, .08))); x = tr.tt(1.2)
+        s = np.sin(2 * np.pi * tr.nf(n) * tom * x) * np.exp(-x * 4); j = min(len(out), i + len(s)); out[i:j] += s[:j - i]
+    return out * g
+def taiko(tr, g=.6, tom=1):
+    x = tr.tt(.9); f = np.geomspace(90 * tom, 60 * tom, len(x)); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 5) + _lp(_ru(tr, .9), 400) * np.exp(-x * 25) * 2) * g * .6
+def explosao(tr, g=.6, tom=1):
+    x = tr.tt(2.2); n = _lp(_ru(tr, 2.2), int(700 * tom)) * 3; f = np.geomspace(70 * tom, 28 * tom, len(x))
+    return (n * np.exp(-x * 2.5) + np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 3)) * g * .5
+def vento(tr, g=.2, tom=1, d=2.5):
+    x = tr.tt(d); n = _lp(_ru(tr, d), int(500 * tom)) * 4; return n * (.6 + .4 * np.sin(2 * np.pi * .7 * x)) * np.sin(np.linspace(0, np.pi, len(x))) * g
+def coracao(tr, g=.5, tom=1):
+    a = tr.kick(.8); b = tr.kick(.5); out = np.zeros(int(SR * .7)); out[:len(a)] += a; i = int(SR * .2); out[i:i + len(b)] += b[:len(out) - i]
+    return _lp(out, int(300 * tom)) * g
+def zip_(tr, g=.25, tom=1): x = tr.tt(.25); return _hp(_ru(tr, .25)) * (np.sin(2 * np.pi * 60 * tom * x) > .2) * np.linspace(.3, 1, len(x)) * g * .5
+def bloop(tr, g=.3, tom=1): x = tr.tt(.18); return _sweep(tr, 300 * tom, 900 * tom, .18) * np.exp(-x * 14) * g
+def queda(tr, g=.3, tom=1): x = tr.tt(.9); return _sweep(tr, 1600 * tom, 120 * tom, .9) * tr.env(len(x), .01, .2) * g * .5
+def subida(tr, g=.3, tom=1): x = tr.tt(.9); return _sweep(tr, 150 * tom, 1500 * tom, .9) * tr.env(len(x), .05, .1) * g * .5
+def erro(tr, g=.3, tom=1):
+    a = _sweep(tr, 196 * tom, 196 * tom, .18, "sq"); b = _sweep(tr, 147 * tom, 147 * tom, .3, "sq") * np.exp(-tr.tt(.3) * 4)
+    return np.concatenate([a, np.zeros(int(SR * .05)), b]) * g * .35
+def acerto(tr, g=.3, tom=1):
+    return np.concatenate([_sweep(tr, f * tom, f * tom, .09, "sq") * .5 for f in (523, 659, 784)] + [_sweep(tr, 1047 * tom, 1047 * tom, .3, "sq") * np.exp(-tr.tt(.3) * 6) * .5]) * g
+def tique_taque(tr, g=.2, tom=1, n=4):
+    out = np.zeros(int(SR * n * .5))
+    for k in range(n):
+        x = tr.tt(.04); s = np.sin(2 * np.pi * (2200 if k % 2 else 1700) * tom * x) * np.exp(-x * 120); i = int(SR * k * .5); out[i:i + len(s)] += s
+    return out * g
+def caixa_reg(tr, g=.3, tom=1):  # "ka-ching"
+    return np.concatenate([estalo(tr, 1) * .8, np.zeros(int(SR * .04)), vidro(tr, 1, tom * 1.2)]) * g
+def papel(tr, g=.2, tom=1): x = tr.tt(.3); return _hp(_lp(_ru(tr, .3), int(3000 * tom))) * np.sin(np.linspace(0, np.pi, len(x))) * g * 4
+def agua(tr, g=.2, tom=1):
+    out = np.zeros(int(SR * .8))
+    for k in range(5):
+        i = int(SR * tr.rng.uniform(0, .5)); s = bloop(tr, .6, tom * tr.rng.uniform(.8, 1.6)); j = min(len(out), i + len(s)); out[i:j] += s[:j - i]
+    return out * g
+
+SFX = {"laser": laser, "moeda": moeda, "vidro": vidro, "gongo": gongo, "sonar": sonar, "estalo": estalo, "carimbo": carimbo,
+       "digital": digital, "sinos_vento": sinos_vento, "taiko": taiko, "explosao": explosao, "vento": vento, "coracao": coracao,
+       "zip": zip_, "bloop": bloop, "queda": queda, "subida": subida, "erro": erro, "acerto": acerto, "tique_taque": tique_taque,
+       "caixa_registradora": caixa_reg, "papel": papel, "agua": agua}
