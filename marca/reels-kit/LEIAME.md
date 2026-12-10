@@ -41,6 +41,54 @@ Funções do `lib.js`:
 - Utilidades: `cl`, `sm(a,b,t)` (suave), `eo` (desacelera), `back` (passa e volta), `rnd(seed)`, `rr`, `dig` (texto digitado).
 `capas` = appids da Steam (números) de todas as capas usadas; elas são baixadas antes de gravar.
 
+## O kit (e ele cresce toda semana)
+Tudo abaixo é opcional: ferramentas, não estilo. `modelos/amostra-do-kit.html` mostra as fontes e os efeitos.
+
+**Fontes** (`T(texto, X, Y, tam, {f:"Família", w:400})`; a maioria só tem peso 400). As da marca: `"B"` Bricolage, `"I"` Instrument Sans, `"M"` JetBrains Mono.
+- `Press Start 2P`: pixel de fliperama 8-bit
+- `Silkscreen`: pixel limpo, minúsculo
+- `VT323`: terminal antigo / monitor de fósforo
+- `Bangers`: balão de história em quadrinhos
+- `Luckiest Guy`: cartoon gordinho
+- `Bebas Neue`: pôster alto e estreito
+- `Anton`: manchete condensada pesada
+- `Archivo Black`: grotesca preta, outdoor
+- `Permanent Marker`: caneta piloto
+- `Caveat`: escrita à mão, caderno
+- `Special Elite`: máquina de escrever gasta, dossiê
+- `Playfair Display`: serifa elegante de revista
+- `DM Serif Display`: serifa de jornal/título
+- `Abril Fatface`: serifa gorda de cartaz antigo
+- `Black Ops One`: estêncil militar
+- `Orbitron`: ficção científica, HUD
+- `Russo One`: esporte/automobilismo
+- `Creepster`: terror escorrendo
+- `Nosifer`: terror sangrento, larga
+- `Monoton`: neon de linhas, anos 80
+- `Pacifico`: letreiro surfista cursivo
+- `Shrikhand`: display itálica gorda, retrô
+- `Fredoka`: arredondada, fofa
+- `Bungee`: letreiro urbano
+- `Righteous`: geométrica anos 70
+- `Rubik Mono One`: mono gorda de placar
+
+**Música** (`som.estilo`): `synthwave` (o antigo), `chiptune` (8-bit), `lofi` (piano e vinil), `trap` (808 e hi-hat), `funk`
+(tamborzão), `epico` (metais e tímpanos), `suspense` (drone e batimento), `piano`, `silencio` (só efeitos).
+Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI, ex.: `[[45,[57,60,64]],[41,[57,60,65]],[48,[55,60,64]],[43,[55,59,62]]]`).
+Efeitos: impact, whoosh, pop, ding, tick, riser, sino, pad.
+
+**Câmera e efeitos** (`lib.js`, todos dependem só de `t`):
+- `camera({zoom, rot, dx, dy, cx, cy, skew}, () => { ...desenho... })`: zoom, giro e movimento.
+- `tremor(t, t0, dur, forca)` → `[dx, dy]` para tremer a câmera; `flash(t, t0, dur, cor)`.
+- `glitch(t, t0, dur, forca)`, `pixelar(tam)`, `granulado(t, forca)`, `scanlines(alfa)`, `vinheta(forca)`.
+- `transicao(t, t0, dur, tipo, cor)`: `"cortina"`, `"circulo"`, `"pixels"`, `"listras"`, `"diagonal"`.
+- `Tpulso(texto, X, Y, tam, t, {vel, amp, ...})`: texto pulsando.
+
+**Ampliar o kit** é parte do trabalho do estúdio: toda semana, acrescentar pelo menos uma ferramenta nova
+(uma fonte de licença livre do repositório google/fonts com a licença em `fontes/licencas/`, um estilo em `estilos.py`,
+um efeito ou cenário em `lib.js`), testar e anotar aqui. Regras: só acrescentar (não mudar o que já existe),
+tudo determinístico e sem rede, e testar antes (`node quadros.js modelos/amostra-do-kit.html 0.5,3.45 /tmp/x`).
+
 ## Liberdade
 Não existe formato, estilo ou fórmula a seguir: a ideia, o visual, o ritmo e o tom são de quem cria.
 Só o que é obrigatório por motivo técnico ou legal:
@@ -48,6 +96,9 @@ Só o que é obrigatório por motivo técnico ou legal:
 - No Instagram a legenda cobre a parte de baixo do vídeo: o que precisa ser lido fica acima de y ≈ 1500.
 - Números sobre jogos (nota, preço, desconto, %) vêm do banco do Veredito, nunca inventados.
 - Sem pessoas reais, logos ou interfaces reconhecíveis de outras marcas, personagens protegidos ou músicas de terceiros.
+
+Nada mais é obrigatório: nem pedir comentário no final, nem o endereço do site no rodapé (ele pode aparecer do jeito
+que a ideia pedir, ou ficar só na legenda do post).
 
 O `historico.md` é o caderno de quem cria: palpites, resultados e aprendizados. É a única memória entre uma
 semana e outra. Ele informa, mas nunca obriga: aprender com os testes também é uma forma de liberdade.

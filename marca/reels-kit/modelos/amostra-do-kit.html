@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="lib.js"></script><script>
+function render(t){
+ const pag=Math.floor(t);x.setTransform(1,0,0,1,0,0);
+ if(pag===0){x.fillStyle="#F4EFE6";x.fillRect(0,0,W,H);
+   FONTES.slice(0,13).forEach(([n],i)=>{T(n+" · Ação é já!",W/2,200+i*100,58,{f:n,w:400,c:"#1A1A1A"})});}
+ else if(pag===1){x.fillStyle="#101018";x.fillRect(0,0,W,H);
+   FONTES.slice(13).forEach(([n],i)=>{T(n+" · Ação é já!",W/2,200+i*100,58,{f:n,w:400,c:"#F2F3F5"})});}
+ else if(pag===2){x.fillStyle="#0A2";x.fillRect(0,0,W,H);camera({zoom:1.3,rot:.08},()=>{T("CÂMERA",W/2,700,160,{f:"Bangers",w:400,c:"#fff"})});
+   T("GAME OVER",W/2,1100,90,{f:"Press Start 2P",w:400,c:"#ff0"});scanlines(.2);vinheta(.7);}
+ else {x.fillStyle="#222";x.fillRect(0,0,W,H);T("GLITCH",W/2,800,200,{f:"Orbitron",w:900,c:"#0ff"});glitch(t,3,1,80,3);granulado(t,.1);pixelar(4);transicao(t,3.3,.6,"circulo","#000")}
+}
+window.pronto=document.fonts.ready;
+</script>
