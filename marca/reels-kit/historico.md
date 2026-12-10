@@ -14,6 +14,15 @@ Escreva aqui, com as suas palavras, o que os testes foram ensinando (e risque o 
 
 - (vazio)
 
+## Recados do dono
+Opiniões de quem assiste aos testes. Não são regras, mas pesam: ele conhece o público.
+
+- 2026-12-09 · Os testes dão "déjà vu" quando repetem fonte, papel, pílula preta e rodapé em mono: variar de verdade.
+- 2026-12-09 · Texto precisa de tempo para o olho ler (virou regra no LEIAME).
+- 2026-12-09 · Sobre livre-ceu: "interessante visualmente, só faltou o temperinho do jogo conhecido popularmente". Jogos que
+  qualquer gamer brasileiro reconhece na hora (pela capa) seguram mais do que joias pouco conhecidas como A Short Hike.
+  Para achar os famosos no banco: muitas avaliações (positive + negative) costumam indicar jogo popular.
+
 ## Vídeos
 - 2026-11 · varios · contagem regressiva para a abertura, cartões de raridade, "marca aquele amigo" · artes animadas em fundo escuro · pulo 63–95%
 - 2026-11-29 · so-pode-um-1 · duelo "só pode escolher um" com 3 pares de jogos · capas lado a lado · pulo ~40% (um dos melhores)
