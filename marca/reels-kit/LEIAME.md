@@ -97,6 +97,21 @@ Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sem
   `constelacao(pontos, u, {cor, larg, al, tracejado})` liga os pontos como caneta até a fração u (null levanta a caneta);
   `ocular(X, Y, R, () => {...}, {cor, ret, giro})` desenha dentro do círculo de um telescópio com retícula e anel graduado.
 
+**Animações, partículas, luz e transições** (`lib.js`; vitrine em `modelos/amostra-animacoes.html`):
+- Curvas de movimento `EZ`: `lin`, `sai`, `entra`, `suave`, `volta`, `elastico`, `quica`, `mola`, `degrau`; `prog(t, t0, dur)` dá 0..1.
+- Entrada/saída de qualquer desenho: `anima(t, t0, dur, tipo, () => {...}, {X, Y, sai})` com `escala`, `quica`, `mola`, `cai`, `sobe`,
+  `esquerda`, `direita`, `gira`, `desfoca`, `pisca`, `estica`, `porta`.
+- Texto: `Tmaquina` (digitando com cursor), `Tletras` (letra por letra: `cai`, `sobe`, `gira`, `escala`, `onda`, `embaralha`),
+  `Tcontador` (número rolando), `Tneon` (neon que pisca), `T3D` (texto com profundidade), `Tcontorno` (contorno se desenhando),
+  `Testilhaca` (letras explodindo).
+- Partículas: `confete`, `faiscas`, `chuva`, `neve`, `fumaca`, `brasas`.
+- Luz: `holofote`, `lensFlare`, `aberracao` (separação de cor).
+- Distorções da tela: `onda`, `espelho`, `zoomBlur`, `estatica` (TV fora do ar).
+- Transição entre duas cenas: `transEntre(t, t0, dur, tipo, cenaA, cenaB)` com `empurra`, `desliza`, `zoom`, `giro`, `cubo`,
+  `persiana`, `vidro` (estilhaça), `tinta`, `pagina`, `glitch`, `dissolve`.
+- Fundos animados: `fundoGradiente`, `fundoPontos`, `fundoListras`, `quadroNegro`, `chuvaCodigo`.
+Para testar uma página que está em `modelos/`, `node quadros.js modelos/arquivo.html 0.5,2 /tmp/x` funciona direto.
+
 **Ampliar o kit** é parte do trabalho do estúdio: toda semana, acrescentar pelo menos uma ferramenta nova
 (uma fonte de licença livre do repositório google/fonts com a licença em `fontes/licencas/`, um estilo em `estilos.py`,
 um efeito ou cenário em `lib.js`), testar e anotar aqui. Regras: só acrescentar (não mudar o que já existe),

@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="lib.js"></script><script>
+/* Vitrine das animações do kit: cada segundo mostra um grupo. */
+const A=t=>{fundoGradiente(t,["#2A0845","#6441A5"]);Tletras("CAI LETRA",W/2,500,110,t,0,{modo:"cai",f:"Bangers",w:400,c:"#FFD23F"});
+  Tmaquina("digitando...",120,800,70,t,.2,{f:"VT323",w:400,c:"#fff"});Tcontador(0,946,W/2,1100,140,t,.2,1,{f:"Anton",w:400,c:"#fff"});confete(t,.3,120,3)};
+const B=t=>{x.fillStyle="#05070D";x.fillRect(0,0,W,H);chuvaCodigo(t);Tneon("NEON",W/2,600,170,t,{c:"#ff2bd6"});T3D("3D",W/2,1000,260,{f:"Archivo Black",w:400,c:"#FFB020",lado:"#7a3d00",prof:18});holofote(W/2,0,Math.PI/2,.5,.35)};
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter="none";
+  if(t<1.2)A(t);else if(t<2.4)transEntre(t,1.2,1,"vidro",A,B);else if(t<3.6)transEntre(t,2.4,1,"cubo",B,t=>{quadroNegro(t);Tcontorno("CONTORNO",W/2,700,120,prog(t,2.4,1),{f:"Permanent Marker",w:400})});
+  else{fundoListras(t,"#0e2a47","#123456");anima(t,3.6,.8,"quica",()=>T("QUICA",W/2,600,150,{f:"Luckiest Guy",w:400,c:"#fff"}));Tletras("ONDA ONDA",W/2,900,110,t,3.6,{modo:"onda",f:"Righteous",w:400,c:"#7CF"});faiscas(t,W/2,1200,50,2);lensFlare(800,300,.7)}}
+window.pronto=document.fonts.ready;
+</script>
