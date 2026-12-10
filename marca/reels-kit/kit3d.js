@@ -85,8 +85,9 @@ export function mascote3d(P,o={}){const g=new THREE.Group(),raiz=new THREE.Group
   function tubo(m,a,c,b,r){m.geometry.dispose();const cv=new THREE.QuadraticBezierCurve3(a,c,b);m.geometry=new THREE.TubeGeometry(cv,28,r,14,false);return cv}
   function braco(i,d,b){const sx=d*138,sy=-6,L1=105,L2=98,dir=a=>[d*Math.sin(a),Math.cos(a)];const u=dir(b.a1),E=[sx+u[0]*L1,sy+u[1]*L1],v=dir(b.a2),Hd=[E[0]+v[0]*L2,E[1]+v[1]*L2];
     const C=[2*E[0]-(sx+Hd[0])/2,2*E[1]-(sy+Hd[1])/2];const A=p3(sx,sy,0),Cc=p3(C[0],C[1],zBraco(C[0])),B=p3(Hd[0],Hd[1],zBraco(Hd[0]));
-    const cv=tubo(tubos[i],A,Cc,B,.21),tg=cv.getTangent(1).normalize(),fr=V(0,0,1),yy=new THREE.Vector3().crossVectors(fr,tg).normalize().multiplyScalar(d),zz=new THREE.Vector3().crossVectors(tg,yy).normalize();
-    const lv=luvas[i];lv.matrixAutoUpdate=true;lv.position.copy(B).addScaledVector(tg,-.04);lv.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg,yy,zz.multiplyScalar(d)));lv.scale.setScalar(1);lv.formato(b.mao)}
+    const cv=tubo(tubos[i],A,Cc,B,.21),tg=cv.getTangent(1).normalize(),yy=new THREE.Vector3().crossVectors(V(0,0,1),tg).normalize(),zz=new THREE.Vector3().crossVectors(tg,yy).normalize();
+    // rotação de verdade (base destra) + espelho pela escala: a mão esquerda é a direita refletida, sem torcer
+    const lv=luvas[i];lv.position.copy(B).addScaledVector(tg,-.04);lv.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tg,yy,zz));lv.scale.set(1,d,1);lv.formato(b.mao)}
   function pernas(p){const m=p.pernas||'parado';[-1,1].forEach((d,i)=>{const hx=d*62,hy=140;let kx=d*68,ky=250,fx=d*72,fy=330,kz=0,fz=0;
     if(m==='abertas'){kx=d*100;fx=d*128;fy=325}else if(m==='pulo'){kx=d*105;ky=215;fx=d*80;fy=280;kz=.4}else if(m==='sentado'){kx=d*110;ky=150;fx=d*112;fy=235;kz=1.6;fz=1.7}
     else if(m==='corre'){const ph=(p.fase||0)+(d>0?Math.PI:0),sw=Math.sin(ph),lift=Math.max(0,Math.cos(ph));fx=d*60;fy=330-lift*62;fz=sw*1.1;kx=d*62;ky=245-lift*30;kz=sw*.7+.3}
