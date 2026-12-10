@@ -164,3 +164,13 @@ semana e outra. Ele informa, mas nunca obriga: aprender com os testes também é
 ## Imagens paradas
 Para posts de imagem ou cartões, adicione `"quadros":[0.5,1.5,...]` (tempos de `render(t)`) e `"soQuadros":true`
 (sem vídeo). Saem PNGs 1080×1920 em `prontos/<nome>-<i>.png`.
+
+## Mascote (lib.js)
+
+`mascote(t,{X,Y,s,pose})` desenha o quadradinho azul do Veredito. 15 poses prontas em `MASC_POSES`
+(parado, acena, aponta, comemora, pensa, surpreso, triste, joinha, bravo, sentado, corre, danca, dorme, timido, paz),
+e qualquer parte pode ser trocada: braços (`bE`/`bD` com ângulos e `mao`: punho, aberta, aponta, joinha, paz),
+`pernas`, `olhos`, `boca`, `olhar`, `inclina`, `pulo`, `estica`, `vira`.
+A luva sempre nasce no pulso e aponta na direção do antebraço (polegar, palma, dedos e a bainha do lado certo).
+`mascoteMix(t,A,B,u)` passa de uma pose para outra; com `u={corpo,bracos,rosto}` cada camada chega num tempo — movimento menos robótico.
+Vitrine: `modelos/amostra-mascote.html` (render(0) = folha com todas as poses).

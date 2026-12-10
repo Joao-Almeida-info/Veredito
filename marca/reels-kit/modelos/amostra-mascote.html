@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="lib.js"></script><script>
+/* Vitrine do mascote: render(0) = folha com todas as poses; render(1+i/10) = pose i grande; render(10+) = transição em camadas. */
+const NOMES=Object.keys(MASC_POSES);
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;fundoGradiente(0,["#1b2350","#0b0f24"]);fundoPontos(0,"rgba(255,255,255,.05)",54,0);
+  if(t<1){NOMES.forEach((n,i)=>{const c=i%3,l=Math.floor(i/3),X=190+c*350,Y=170+l*360;mascote(.4+i*.37,{pose:n,X,Y,s:.4,seed:i,piscar:false});T(n,X,Y+190,40,{f:"M",w:700,c:"#cfe0ff"})});return}
+  if(t<10){const n=NOMES[Math.round((t-1)*10)%NOMES.length];mascote(t*1.3,{pose:n,X:W/2,Y:800,s:1.25,piscar:false});T(n,W/2,1380,80,{w:800,c:"#fff"});return}
+  // 10..12: parado → comemora, braços chegam depois do corpo (camadas)
+  const u=t-10;mascoteMix(t,"parado","comemora",{corpo:EZ.sai(prog(u,0,.5)),bracos:back(prog(u,.12,.55)),rosto:prog(u,.05,.2)},{X:W/2,Y:820,s:1.2});
+  T("camadas: corpo → rosto → braços",W/2,1500,48,{f:"M",w:700,c:"#cfe0ff"})}
+window.pronto=document.fonts.ready;
+</script>

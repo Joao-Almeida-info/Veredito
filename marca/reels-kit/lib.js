@@ -453,3 +453,107 @@ function aguaPorCima(t,X,Y,w,h,o={}){const b=34;x.save();rr(X-w/2+b,Y-h/2+b,w-2*
   x.globalCompositeOperation="lighter";x.strokeStyle="rgba(255,255,255,.09)";x.lineWidth=3;for(let i=0;i<6;i++){const yy=Y-h/2+((i*173+t*30)%h);x.beginPath();for(let px=X-w/2;px<=X+w/2;px+=20){const py=yy+Math.sin(px*.01+t*1.7+i*2)*9;px===X-w/2?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}
   for(const [gx,gy,g0] of (o.gotas||[])){const u=t-g0;if(u<0||u>1.6)continue;for(let k=0;k<3;k++){const r=(u-k*.16)*300;if(r<=0)continue;x.globalAlpha=cl(1-u/1.6,0,1)*.55;x.strokeStyle="#fff";x.lineWidth=5-k;x.beginPath();x.ellipse(gx,gy,r,r*.6,0,0,TAU);x.stroke()}}
   x.restore()}
+
+/* ===================== MASCOTE — o quadradinho azul do Veredito =====================
+   mascote(t,{X,Y,s,pose,...}) desenha com o centro do CORPO em X,Y. s=1 → corpo de 300 px; os pés ficam ~Y+375·s.
+   Poses prontas (MASC_POSES): parado, acena, aponta, comemora, pensa, surpreso, triste, joinha, bravo, sentado, corre, danca, dorme, timido, paz.
+   Qualquer campo da pose pode ser sobrescrito no objeto:
+     bE / bD = braço esquerdo / direito da tela: {a1,a2,mao}. Ângulos medidos a partir de "para baixo", positivo = para fora do corpo
+               (π/2 = horizontal, π = para cima, negativo = cruza para dentro). a1 = ombro→cotovelo, a2 = cotovelo→mão.
+     mao     : punho | aberta | aponta | joinha | paz        (a luva sempre sai do pulso, na direção do antebraço)
+     pernas  : parado | abertas | corre | pulo | sentado
+     olhos   : normal | feliz | sono | surpreso | triste | bravo | pensa | estrela | piscadela
+     boca    : sorriso | aberta | o | triste | reta | dentes
+     olhar:[dx,dy] (pupilas), inclina (rad), pulo (px p/ cima), estica (1 = normal; >1 estica, <1 achata), vira:-1 (espelha),
+     piscar:false (desliga a piscada automática), sombra:false.
+   mascoteMix(t,poseA,poseB,u,o) — passa de uma pose para outra. u pode ser número ou {corpo,bracos,rosto} para cada camada
+   chegar num tempo diferente (ex.: corpo com EZ.sai, braços com EZ.back um pouco depois = movimento em camadas, não robótico). */
+const MASC={c1:"#6aa0ff",c2:"#2e6bf0",c3:"#173fa8",braco:"#2457d8",luva:"#ffffff",punho:"#d9dfec",linha:"#8d9ab8",tinta:"#0f1630",rubor:"rgba(255,120,150,.6)"};
+const MASC_POSES={
+  parado:t=>({bE:{a1:.28,a2:.12,mao:"punho"},bD:{a1:.28,a2:.12,mao:"punho"},pernas:"parado",olhos:"normal",boca:"sorriso"}),
+  acena:t=>({bE:{a1:.28,a2:.12,mao:"punho"},bD:{a1:2.2,a2:2.75+Math.sin(t*9)*.42,mao:"aberta"},pernas:"parado",olhos:"feliz",boca:"aberta",inclina:Math.sin(t*9)*.025}),
+  aponta:t=>({bE:{a1:.3,a2:.15,mao:"punho"},bD:{a1:1.45,a2:1.55,mao:"aponta"},pernas:"parado",olhos:"normal",boca:"sorriso",olhar:[10,0],inclina:.04}),
+  comemora:t=>{const k=Math.abs(Math.sin(t*6));return {bE:{a1:2.45,a2:2.85,mao:"punho"},bD:{a1:2.45,a2:2.85,mao:"punho"},pernas:k>.35?"pulo":"parado",olhos:"feliz",boca:"aberta",pulo:k*120,estica:1+k*.06}},
+  pensa:t=>({bE:{a1:.25,a2:-.55,mao:"punho"},bD:{a1:.32,a2:-2.45,mao:"punho"},pernas:"parado",olhos:"pensa",boca:"reta",olhar:[9,-10],inclina:-.05}),
+  surpreso:t=>({bE:{a1:1.25,a2:2.55,mao:"aberta"},bD:{a1:1.25,a2:2.55,mao:"aberta"},pernas:"abertas",olhos:"surpreso",boca:"o",estica:1.05,pulo:20}),
+  triste:t=>({bE:{a1:.12,a2:.02,mao:"punho"},bD:{a1:.12,a2:.02,mao:"punho"},pernas:"parado",olhos:"triste",boca:"triste",inclina:.06,estica:.95,olhar:[0,8]}),
+  joinha:t=>({bE:{a1:.28,a2:.12,mao:"punho"},bD:{a1:.85,a2:1.75,mao:"joinha"},pernas:"parado",olhos:"piscadela",boca:"dentes"}),
+  bravo:t=>({bE:{a1:.95,a2:-.75,mao:"punho"},bD:{a1:.95,a2:-.75,mao:"punho"},pernas:"abertas",olhos:"bravo",boca:"reta",estica:1.03}),
+  sentado:t=>({bE:{a1:.55,a2:-.35,mao:"punho"},bD:{a1:.55,a2:-.35,mao:"punho"},pernas:"sentado",olhos:"feliz",boca:"sorriso"}),
+  corre:t=>{const p=t*11,b=Math.abs(Math.sin(p));return {bE:{a1:Math.sin(p)*.7+.2,a2:Math.sin(p)*.7+1.4,mao:"punho"},bD:{a1:-Math.sin(p)*.7+.2,a2:-Math.sin(p)*.7+1.4,mao:"punho"},pernas:"corre",fase:p,olhos:"normal",boca:"aberta",inclina:.08,pulo:b*28,olhar:[10,0]}},
+  danca:t=>{const p=t*7,s=Math.sin(p);return {bE:{a1:1.6+s*.6,a2:2.4+s*.6,mao:"paz"},bD:{a1:1.6-s*.6,a2:2.4-s*.6,mao:"paz"},pernas:Math.cos(p)>0?"abertas":"parado",olhos:"feliz",boca:"aberta",inclina:s*.09,pulo:Math.abs(Math.cos(p))*30}},
+  dorme:t=>({bE:{a1:.1,a2:0,mao:"aberta"},bD:{a1:.1,a2:0,mao:"aberta"},pernas:"sentado",olhos:"sono",boca:"o",inclina:.12+Math.sin(t*1.6)*.02,estica:1+Math.sin(t*1.6)*.02,piscar:false}),
+  timido:t=>({bE:{a1:.25,a2:-1.05,mao:"punho"},bD:{a1:.25,a2:-1.05,mao:"punho"},pernas:"parado",olhos:"feliz",boca:"sorriso",inclina:-.08,estica:.97,rubor:1.6}),
+  paz:t=>({bE:{a1:.28,a2:.12,mao:"punho"},bD:{a1:2.0,a2:2.9,mao:"paz"},pernas:"parado",olhos:"piscadela",boca:"aberta"})
+};
+function _mPose(t,p){return typeof p==="string"?MASC_POSES[p](t):typeof p==="function"?p(t):p||{}}
+function _mLimb(a,c,b,wd,cor){x.strokeStyle=cor;x.lineWidth=wd;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(a[0],a[1]);x.quadraticCurveTo(c[0],c[1],b[0],b[1]);x.stroke()}
+function _mEl(cx,cy,rx,ry,r){x.beginPath();x.ellipse(cx,cy,rx,ry,r||0,0,TAU);x.fill();x.stroke()}
+/* luva: no espaço local o eixo +x aponta do pulso para os dedos; o polegar fica do lado +y (espelhado por lado) */
+function luva(X,Y,ang,mao,lado,s){x.save();x.translate(X,Y);x.rotate(ang);x.scale(s||1,(s||1)*(lado||1));x.fillStyle=MASC.luva;x.strokeStyle=MASC.linha;x.lineWidth=3.2;x.lineJoin="round";
+  const nos=ys=>{for(const y of ys)_mEl(52,y,11,10)};
+  const polegarDentro=()=>_mEl(36,17,15,9,-.35);
+  if(mao==="aberta"){for(const [a,l] of [[-.5,1],[-.17,1.08],[.15,1.05],[.45,.92]]){const cx=30+Math.cos(a)*30*l,cy=Math.sin(a)*30*l-2;_mEl(cx,cy,15*l,8.5,a)}_mEl(26,26,15,8.5,1.05);_mEl(28,0,24,23)}
+  else if(mao==="aponta"){_mEl(68,-9,24,8.5);nos([4,15]);_mEl(30,0,25,23);polegarDentro()}
+  else if(mao==="paz"){_mEl(62,-17,22,8,-.32);_mEl(64,1,22,8,.05);nos([14]);_mEl(30,0,25,23);polegarDentro()}
+  else if(mao==="joinha"){nos([-14,-2,10]);_mEl(31,0,26,24);_mEl(30,-30,9,17,.12);x.strokeStyle="rgba(141,154,184,.7)";x.lineWidth=2.5;for(const y of [-6,6]){x.beginPath();x.moveTo(44,y);x.lineTo(56,y);x.stroke()}}
+  else{nos([-14,-2,10]);_mEl(31,0,26,24);x.strokeStyle="rgba(141,154,184,.7)";x.lineWidth=2.5;for(const y of [-8,4]){x.beginPath();x.moveTo(46,y);x.lineTo(58,y);x.stroke()}x.strokeStyle=MASC.linha;x.lineWidth=3.2;polegarDentro()}
+  // punho (a bainha da luva) — sempre no pulso, entre o braço e a palma
+  x.fillStyle=MASC.punho;x.beginPath();x.moveTo(-2,-19);x.lineTo(12,-23);x.quadraticCurveTo(17,0,12,23);x.lineTo(-2,19);x.quadraticCurveTo(-5,0,-2,-19);x.fill();x.stroke();
+  x.restore()}
+function _mBraco(d,sx,sy,b){const L1=105,L2=98,dir=a=>[d*Math.sin(a),Math.cos(a)];const u=dir(b.a1),E=[sx+u[0]*L1,sy+u[1]*L1],v=dir(b.a2),Hd=[E[0]+v[0]*L2,E[1]+v[1]*L2];
+  const C=[2*E[0]-(sx+Hd[0])/2,2*E[1]-(sy+Hd[1])/2];_mLimb([sx,sy],C,Hd,42,MASC.braco);
+  let tx=Hd[0]-C[0],ty=Hd[1]-C[1];if(Math.hypot(tx,ty)<1){tx=v[0];ty=v[1]}luva(Hd[0]-tx/Math.hypot(tx,ty)*4,Hd[1]-ty/Math.hypot(tx,ty)*4,Math.atan2(ty,tx),b.mao||"punho",d,1.3)}
+function _mTenis(px,py,flip){x.save();x.translate(px,py);if(flip)x.scale(-1,1);x.fillStyle="#f4f4f6";x.strokeStyle="#59607a";x.lineWidth=3;x.beginPath();x.moveTo(-40,10);x.bezierCurveTo(-42,-30,10,-34,46,-6);x.bezierCurveTo(58,4,56,20,40,22);x.lineTo(-38,22);x.closePath();x.fill();x.stroke();
+  x.fillStyle="#ff4d5e";x.beginPath();x.moveTo(-30,-8);x.bezierCurveTo(-10,-22,10,-20,24,-10);x.lineTo(14,0);x.bezierCurveTo(4,-8,-14,-8,-26,2);x.closePath();x.fill();x.fillStyle="#d8dbe6";x.fillRect(-40,16,96,8);x.restore()}
+function _mPernas(o){const m=o.pernas||"parado";
+  const perna=(d,cor)=>{const hx=d*62,hy=140;let kx=d*68,ky=250,fx=d*72,fy=330;
+    if(m==="abertas"){kx=d*100;fx=d*128;fy=325}
+    else if(m==="pulo"){kx=d*105;ky=215;fx=d*80;fy=280}
+    else if(m==="sentado"){kx=d*118;ky=190;fx=d*112;fy=255}
+    else if(m==="corre"){const p=(o.fase||0)+(d>0?Math.PI:0),sw=Math.sin(p),lift=Math.max(0,Math.cos(p));fx=d*55+sw*62;fy=330-lift*62;kx=d*60+sw*40+12;ky=245-lift*30}
+    _mLimb([hx,hy],[2*kx-(hx+fx)/2,2*ky-(hy+fy)/2],[fx,fy],58,cor);_mTenis(fx+d*24,fy+22,d<0)};
+  perna(-1,MASC.c3);perna(1,MASC.braco)}
+function _mOlho(tipo,cx,cy,o,lado,pisca){x.strokeStyle=MASC.tinta;x.fillStyle=MASC.tinta;x.lineCap="round";const [dx,dy]=o.olhar||[0,0];
+  const arco=()=>{x.lineWidth=9;x.beginPath();x.arc(cx,cy+6,22,1.15*Math.PI,1.85*Math.PI);x.stroke()};
+  const oval=(rx,ry)=>{if(pisca){x.lineWidth=9;x.beginPath();x.moveTo(cx-18,cy+2);x.quadraticCurveTo(cx,cy+10,cx+18,cy+2);x.stroke();return}
+    x.beginPath();x.ellipse(cx+dx*.6,cy+dy*.6,rx,ry,0,0,TAU);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx+dx*.6+6,cy+dy*.6-10,7,0,TAU);x.fill();x.fillStyle=MASC.tinta};
+  const sob=(a,b)=>{x.lineWidth=8;x.beginPath();x.moveTo(cx-22*lado,cy-44+a);x.lineTo(cx+20*lado,cy-44+b);x.stroke()};
+  if(tipo==="feliz"||(tipo==="piscadela"&&lado>0))arco();
+  else if(tipo==="sono"){x.lineWidth=9;x.beginPath();x.moveTo(cx-20,cy);x.lineTo(cx+22,cy);x.stroke()}
+  else if(tipo==="surpreso"){if(pisca){oval(0,0);return}x.fillStyle="#fff";x.lineWidth=5;x.beginPath();x.arc(cx,cy-4,27,0,TAU);x.fill();x.stroke();x.fillStyle=MASC.tinta;x.beginPath();x.arc(cx+dx*.5,cy-4+dy*.5,12,0,TAU);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx+dx*.5+4,cy-9+dy*.5,4,0,TAU);x.fill()}
+  else if(tipo==="estrela"){x.fillStyle="#FFD23F";x.lineWidth=4;x.beginPath();for(let i=0;i<10;i++){const r=i%2?11:27,a=-Math.PI/2+i*Math.PI/5;x.lineTo(cx+Math.cos(a)*r,cy-4+Math.sin(a)*r)}x.closePath();x.fill();x.stroke()}
+  else{oval(17,24);if(tipo==="triste")sob(-12,6);else if(tipo==="bravo")sob(8,-8)}}
+function _mBoca(tipo){const cx=14,cy=10;x.strokeStyle=MASC.tinta;x.fillStyle=MASC.tinta;x.lineCap="round";x.lineWidth=7;
+  if(tipo==="aberta"){x.beginPath();x.moveTo(cx-28,cy-8);x.quadraticCurveTo(cx,cy+50,cx+28,cy-8);x.closePath();x.fill();x.fillStyle="#ff6b8a";x.beginPath();x.ellipse(cx,cy+16,12,7,0,0,TAU);x.fill()}
+  else if(tipo==="o"){x.beginPath();x.ellipse(cx,cy+8,11,15,0,0,TAU);x.fill()}
+  else if(tipo==="triste"){x.beginPath();x.arc(cx,cy+28,20,1.2*Math.PI,1.8*Math.PI);x.stroke()}
+  else if(tipo==="reta"){x.beginPath();x.moveTo(cx-16,cy+8);x.lineTo(cx+16,cy+8);x.stroke()}
+  else if(tipo==="dentes"){x.beginPath();x.moveTo(cx-34,cy-6);x.quadraticCurveTo(cx,cy+48,cx+34,cy-6);x.closePath();x.fill();x.fillStyle="#fff";x.beginPath();x.moveTo(cx-30,cy-4);x.lineTo(cx+30,cy-4);x.lineTo(cx+26,cy+6);x.lineTo(cx-26,cy+6);x.closePath();x.fill()}
+  else{x.beginPath();x.arc(cx,cy-8,20,.15*Math.PI,.85*Math.PI);x.stroke()}}
+function mascote(t,o={}){const p=Object.assign({},_mPose(t,o.pose||"parado"),o);delete p.pose;const s=o.s||1,X=o.X??W/2,Y=o.Y??H/2,pulo=p.pulo||0;
+  x.save();
+  if(p.sombra!==false){x.fillStyle="rgba(0,0,0,"+(.28*Math.max(.35,1-pulo/260))+")";x.beginPath();x.ellipse(X,Y+(p.pernas==="sentado"?290:378)*s,(150-pulo*.25)*s,24*s,0,0,TAU);x.fill()}
+  x.translate(X,Y-pulo*s);x.scale(s*(p.vira||1),s);x.rotate(p.inclina||0);
+  const sq=(p.estica||1)*(1+.012*Math.sin(t*2.4));
+  _mPernas(p);
+  // corpo
+  x.save();x.translate(0,150);x.scale(1/Math.sqrt(sq),sq);x.translate(0,-150);
+  const S=300,g=x.createLinearGradient(-S/2,-S/2,S/2,S/2);g.addColorStop(0,MASC.c1);g.addColorStop(.45,MASC.c2);g.addColorStop(1,MASC.c3);
+  x.fillStyle=g;x.beginPath();x.roundRect(-S/2,-S/2,S,S*1.02,86);x.fill();
+  x.strokeStyle="rgba(190,220,255,.5)";x.lineWidth=5;x.beginPath();x.roundRect(-S/2+6,-S/2+6,S-12,S*1.02-12,80);x.stroke();
+  x.fillStyle="rgba(255,255,255,.28)";x.beginPath();x.ellipse(-64,-110,64,20,-.25,0,TAU);x.fill();
+  const pisca=p.piscar!==false&&((t+(o.seed||0)*.7)%3.4)<.12;
+  _mOlho(p.olhos||"normal",-44,-30,p,-1,pisca);_mOlho(p.olhos||"normal",70,-30,p,1,pisca);
+  x.fillStyle=MASC.rubor;const rb=p.rubor||1;x.beginPath();x.ellipse(-92,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();x.beginPath();x.ellipse(112,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();
+  _mBoca(p.boca||"sorriso");
+  x.strokeStyle="#ffffff";x.lineWidth=22;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(-56,80);x.lineTo(-14,116);x.lineTo(66,44);x.stroke();
+  x.restore();
+  // braços por cima do corpo (os ombros saem da lateral)
+  _mBraco(-1,-138,-6,p.bE||{a1:.28,a2:.12});_mBraco(1,138,-6,p.bD||{a1:.28,a2:.12});
+  x.restore()}
+function mascoteMix(t,A,B,u,o={}){const a=_mPose(t,A),b=_mPose(t,B),uc=typeof u==="object"?(u.corpo??0):u,ub=typeof u==="object"?(u.bracos??uc):u,ur=typeof u==="object"?(u.rosto??uc):u;
+  const L=(p,q,k)=>(p??0)+((q??0)-(p??0))*k,br=(p,q)=>({a1:L(p&&p.a1,q&&q.a1,ub),a2:L(p&&p.a2,q&&q.a2,ub),mao:(ub<.5?p:q)?.mao||"punho"});
+  const r={bE:br(a.bE,b.bE),bD:br(a.bD,b.bD),pernas:(uc<.5?a:b).pernas,fase:L(a.fase,b.fase,uc),inclina:L(a.inclina,b.inclina,uc),pulo:L(a.pulo,b.pulo,uc),estica:L(a.estica??1,b.estica??1,uc),
+    olhos:(ur<.5?a:b).olhos,boca:(ur<.5?a:b).boca,olhar:[L((a.olhar||[0,0])[0],(b.olhar||[0,0])[0],ur),L((a.olhar||[0,0])[1],(b.olhar||[0,0])[1],ur)],rubor:L(a.rubor??1,b.rubor??1,ur),piscar:(ur<.5?a:b).piscar};
+  mascote(t,Object.assign({},o,r,{pose:r}))}
