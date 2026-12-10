@@ -135,3 +135,41 @@ function neveMarinha(t,n,seed,al){const r=rnd(seed||31);x.save();x.fillStyle="#d
   for(let i=0;i<n;i++){const px=r()*W+Math.sin(t*.5+i)*8,v=8+r()*22,py=(r()*H+t*v)%H,s=1+r()*2.5;x.globalAlpha=(al??.5)*(.3+r()*.7);x.fillRect(px,py,s,s)}x.restore()}
 /* tempo mínimo (s) que um texto precisa ficar parado e inteiro na tela para ser lido no celular */
 function tempoLeitura(s){const n=String(s).trim().split(/\s+/).filter(Boolean).length;return 0.6+0.3*n}
+
+/* ===================== KIT: CÉU NOTURNO (10/12/2026) =====================
+   Fonte nova Cinzel (serifa de inscrição romana, maiúsculas; variável 400–900) e cenário de céu/observatório.
+   Tudo depende só de t (determinístico). */
+FONTES.push(["Cinzel","fontes/Cinzel.ttf"]);
+try{const fo=new FontFace("Cinzel","url(fontes/Cinzel.ttf)",{weight:"400 900"});document.fonts.add(fo);fo.load().catch(()=>{})}catch(e){}
+/* ceu: céu noturno inteiro (gradiente). o = {topo, meio, fundo} */
+function ceu(t,o={}){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,o.topo||"#02030a");g.addColorStop(.62,o.meio||"#081030");g.addColorStop(1,o.fundo||"#1a1236");x.fillStyle=g;x.fillRect(0,0,W,H)}
+/* nebulosa: nuvens de cor que andam devagar. cores = lista de "rgba(...)" (opcional); al = força */
+function nebulosa(t,cores,seed,al){const r=rnd(seed||13);cores=cores||["rgba(110,80,255,.55)","rgba(255,80,160,.4)","rgba(50,150,255,.45)"];x.save();x.globalCompositeOperation="lighter";
+  for(let i=0;i<9;i++){const cx=r()*W,cy=r()*H,R=260+r()*460,ph=r()*TAU,X=cx+Math.sin(t*.12+ph)*60,Y=cy+Math.cos(t*.1+ph)*50;
+    const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,cores[i%cores.length]);g.addColorStop(1,"rgba(0,0,0,0)");x.globalAlpha=(al??.35)*(.5+.5*r());x.fillStyle=g;x.fillRect(X-R,Y-R,2*R,2*R)}x.restore()}
+/* estrela: núcleo branco, halo colorido e 4 pontas, cintilando. R = raio do núcleo; cor = "#rrggbb"
+   o = {al, halo (raio do halo em R, padrão 7), pontas (comprimento em R, padrão 14; 0 = sem), vel, fase, cintila:false} */
+function estrela(t,X,Y,R,cor,o={}){if(R<=0)return;const k=o.cintila===false?1:.8+.2*Math.sin(t*(o.vel||3)+(o.fase||0));x.save();x.globalCompositeOperation="lighter";x.globalAlpha=cl(o.al??1,0,1);
+  const h=R*(o.halo||7)*k,g=x.createRadialGradient(X,Y,0,X,Y,h);g.addColorStop(0,cor);g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.globalAlpha*=.55;x.beginPath();x.arc(X,Y,h,0,TAU);x.fill();x.globalAlpha/=.55;
+  const L=R*(o.pontas??14)*k;if(L>0)for(const [sx,sy] of [[1,.045],[.045,1]]){x.save();x.translate(X,Y);x.scale(sx,sy);const s=x.createRadialGradient(0,0,0,0,0,L);s.addColorStop(0,cor);s.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=s;x.beginPath();x.arc(0,0,L,0,TAU);x.fill();x.restore()}
+  x.fillStyle="#fff";x.beginPath();x.arc(X,Y,R*k,0,TAU);x.fill();x.restore()}
+/* campoEstrelas: n estrelinhas de fundo cintilando; o = {dx, dy (deriva em px/s), al, tam, cores:[...]} */
+function campoEstrelas(t,n,seed,o={}){const r=rnd(seed||17),cs=o.cores||["#ffffff","#cfe0ff","#fff1d6"];x.save();
+  for(let i=0;i<n;i++){let px=(r()*W+t*(o.dx||0))%W,py=(r()*H+t*(o.dy||0))%H;if(px<0)px+=W;if(py<0)py+=H;const s=(o.tam||2.2)*(.35+r()*r()*1.6),ph=r()*TAU,v=1+r()*3;
+    x.globalAlpha=(o.al??.85)*(.35+.65*(.5+.5*Math.sin(t*v+ph)));x.fillStyle=cs[i%cs.length];x.beginPath();x.arc(px,py,s,0,TAU);x.fill()}x.restore()}
+/* estrelaCadente: risco de luz de (X0,Y0) na direção ang (rad), comprimento comp, entre t0 e t0+dur */
+function estrelaCadente(t,t0,X0,Y0,ang,comp,dur,cor){const u=(t-t0)/(dur||.6);if(u<0||u>1)return;const p=eo(u)*comp,X=X0+Math.cos(ang)*p,Y=Y0+Math.sin(ang)*p,tl=Math.min(p,comp*.35);
+  const g=x.createLinearGradient(X,Y,X-Math.cos(ang)*tl,Y-Math.sin(ang)*tl);g.addColorStop(0,cor||"#fff");g.addColorStop(1,"rgba(255,255,255,0)");
+  x.save();x.globalAlpha=1-u*u;x.strokeStyle=g;x.lineWidth=4;x.lineCap="round";x.beginPath();x.moveTo(X,Y);x.lineTo(X-Math.cos(ang)*tl,Y-Math.sin(ang)*tl);x.stroke();x.restore();estrela(t,X,Y,3,cor||"#ffffff",{al:1-u,pontas:6,cintila:false})}
+/* constelacao: liga os pontos em ordem até a fração u (0..1), como uma caneta. pts = [[x,y],...]; null levanta a caneta.
+   o = {cor, larg, al, tracejado:[a,b]} */
+function constelacao(pts,u,o={}){const seg=[];for(let i=1;i<pts.length;i++)if(pts[i]&&pts[i-1])seg.push([pts[i-1],pts[i]]);const tot=seg.reduce((s,[a,b])=>s+Math.hypot(b[0]-a[0],b[1]-a[1]),0);
+  let rest=cl(u,0,1)*tot;x.save();x.globalAlpha=o.al??1;x.strokeStyle=o.cor||"rgba(255,220,150,.85)";x.lineWidth=o.larg||3;x.lineCap="round";if(o.tracejado)x.setLineDash(o.tracejado);
+  for(const [a,b] of seg){if(rest<=0)break;const L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.min(1,rest/L);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);x.stroke();rest-=L}x.restore()}
+/* ocular: desenha fn() recortado num círculo (visão pelo telescópio), com anel, retícula e marcas de grau.
+   o = {cor (anel), ret (alfa da retícula), giro (rad, gira as marcas)} */
+function ocular(X,Y,R,fn,o={}){x.save();x.beginPath();x.arc(X,Y,R,0,TAU);x.clip();fn();
+  const v=x.createRadialGradient(X,Y,R*.55,X,Y,R);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.75)");x.fillStyle=v;x.fillRect(X-R,Y-R,2*R,2*R);
+  x.globalAlpha=o.ret??.35;x.strokeStyle="#e8f0ff";x.lineWidth=2;x.beginPath();x.moveTo(X-R,Y);x.lineTo(X-R*.12,Y);x.moveTo(X+R*.12,Y);x.lineTo(X+R,Y);x.moveTo(X,Y-R);x.lineTo(X,Y-R*.12);x.moveTo(X,Y+R*.12);x.lineTo(X,Y+R);x.stroke();x.restore();
+  x.save();x.translate(X,Y);x.rotate(o.giro||0);x.strokeStyle=o.cor||"#d9c38a";x.lineWidth=10;x.beginPath();x.arc(0,0,R+5,0,TAU);x.stroke();x.lineWidth=3;
+  for(let i=0;i<72;i++){const a=i/72*TAU,l=i%6?14:30;x.beginPath();x.moveTo(Math.cos(a)*(R+14),Math.sin(a)*(R+14));x.lineTo(Math.cos(a)*(R+14+l),Math.sin(a)*(R+14+l));x.stroke()}x.restore()}

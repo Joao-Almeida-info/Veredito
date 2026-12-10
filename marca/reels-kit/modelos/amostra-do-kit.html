@@ -1,6 +1,7 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0"><script src="lib.js"></script><script>
 function render(t){
  const pag=Math.floor(t);x.setTransform(1,0,0,1,0,0);
+ if(t>=5){ceu(t);nebulosa(t,null,13,.4);campoEstrelas(t,260,17,{dx:-8});estrelaCadente(t,5.1,200,300,.5,600,.7);const P=[[300,700],[520,620],[760,760],[640,1000],[380,960],[300,700]];constelacao(P,(t-5)*1.2);P.forEach(([a,b],i)=>estrela(t,a,b,5,"#ffcf6b",{fase:i}));ocular(W/2,1350,260,()=>{x.fillStyle="#0a1030";x.fillRect(0,0,W,H);estrela(t,W/2,1350,14,"#9fc4ff")},{giro:t*.1});T("CÉU NOTURNO · Cinzel",W/2,300,72,{f:"Cinzel",w:700,c:"#f3e6c4"});return}
  if(pag===0){x.fillStyle="#F4EFE6";x.fillRect(0,0,W,H);
    FONTES.slice(0,13).forEach(([n],i)=>{T(n+" · Ação é já!",W/2,200+i*100,58,{f:n,w:400,c:"#1A1A1A"})});}
  else if(pag===1){x.fillStyle="#101018";x.fillRect(0,0,W,H);

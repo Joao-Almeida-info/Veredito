@@ -146,3 +146,31 @@ def abismo(tr, t0, t1, bpm, prog, e):
 
 ESTILOS = {"chiptune": chiptune, "lofi": lofi, "trap": trap, "funk": funk, "epico": epico, "suspense": suspense, "piano": piano, "silencio": silencio, "abismo": abismo}
 BPM = {"chiptune": 150, "lofi": 80, "trap": 140, "funk": 130, "epico": 90, "suspense": 70, "piano": 72, "silencio": 100, "synthwave": 128, "abismo": 84}
+
+def _celesta(tr, n, d=1.8, g=.06):  # caixinha de música / celesta: fundamental + parcial 4 (metálico), cauda longa
+    x = tr.tt(d); f = tr.nf(n)
+    s = np.sin(2 * np.pi * f * x) + .35 * np.sin(2 * np.pi * f * 4 * x) * np.exp(-x * 6) + .12 * np.sin(2 * np.pi * f * 2.01 * x)
+    return s * np.exp(-x * 2.6) * tr.env(len(x), .002, .25) * g
+
+def astral(tr, t0, t1, bpm, prog, e):
+    # céu noturno: caixinha de música em arpejo (subindo e descendo), pad estelar com brilho lento, sub grave
+    # que respira a cada compasso, eco curto nas notas e um "shaker" leve só com energia alta. Sem bateria pesada.
+    B = 60 / bpm; t = t0; i = 0
+    padrao = [0, 1, 2, 3, 2, 1, 0, 2]  # índices no acorde (+12 no 3)
+    while t < t1 - 1e-3:
+        root, ch = prog[i % 4]; d = min(4 * B, t1 - t) + .6
+        tr.add(_lp(tr.pad([c + 12 for c in ch] + [ch[0] + 24], d, .03), 2600), t)
+        x = tr.tt(d); tr.add(np.sin(2 * np.pi * tr.nf(root - 12) * x) * np.sin(np.pi * np.clip(x / d, 0, 1)) * .10, t)
+        notas = ch[:3] + [ch[0] + 12]
+        for s, k in enumerate(padrao):
+            tb = t + s * B / 2
+            if tb >= t1 - .08: break
+            n = notas[k] + 12
+            nota = _celesta(tr, n, 1.6, .05 + .02 * e)
+            pan = (-.4, .4)[s % 2]
+            tr.add(nota, tb, pan); tr.add(nota * .35, tb + B * .75, -pan)  # eco
+            if e > .55 and s % 2: tr.add(_lp(_ruido(tr, .06, 60, .05 * e), 7000), tb, .5)
+        t += 4 * B; i += 1
+
+ESTILOS["astral"] = astral
+BPM["astral"] = 76

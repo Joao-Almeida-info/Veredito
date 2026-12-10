@@ -71,10 +71,12 @@ Tudo abaixo é opcional: ferramentas, não estilo. `modelos/amostra-do-kit.html`
 - `Bungee`: letreiro urbano
 - `Righteous`: geométrica anos 70
 - `Rubik Mono One`: mono gorda de placar
+- `Cinzel`: inscrição romana em maiúsculas (atlas de estrelas, mapa antigo, troféu); variável, aceita `w` de 400 a 900
 
 **Música** (`som.estilo`): `synthwave` (o antigo), `chiptune` (8-bit), `lofi` (piano e vinil), `trap` (808 e hi-hat), `funk`
 (tamborzão), `epico` (metais e tímpanos), `suspense` (drone e batimento), `piano`, `silencio` (só efeitos).
 `abismo` (dub submarino: drone grave que respira, acorde abafado com eco nos contratempos, sonar a cada compasso e bolhas; 84 bpm).
+`astral` (céu noturno: caixinha de música/celesta em arpejo com eco, pad estelar, sub que respira por compasso, shaker leve se `energia` > 0,55; sem bateria; 76 bpm).
 Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI, ex.: `[[45,[57,60,64]],[41,[57,60,65]],[48,[55,60,64]],[43,[55,59,62]]]`).
 Efeitos: impact, whoosh, pop, ding, tick, riser, sino, pad.
 
@@ -88,11 +90,18 @@ Efeitos: impact, whoosh, pop, ding, tick, riser, sino, pad.
   `raiosDeLuz(t, forca)` feixes de sol entrando pela superfície; `caustica(t, forca, y0, y1)` a rede de luz tremulando;
   `bolhas(t, n, seed, {x0, x1, vel, tam, al, t0})` bolhas subindo; `sonar(t, t0, X, Y, cor, periodo, raio)` anéis de sonar;
   `neveMarinha(t, n, seed, alfa)` pontinhos descendo (sensação de fundura). Dica: diminua `raiosDeLuz`/`caustica` conforme desce.
+- Céu noturno (10/12): `ceu(t, {topo, meio, fundo})` pinta o céu; `nebulosa(t, cores, seed, al)` nuvens de cor lentas;
+  `campoEstrelas(t, n, seed, {dx, dy, al, tam, cores})` estrelinhas cintilando com deriva; `estrela(t, X, Y, R, "#cor", {al, halo, pontas, fase, cintila})`
+  estrela com halo e 4 pontas (R = núcleo; bom para "brilho = valor"); `estrelaCadente(t, t0, X0, Y0, ang, comp, dur, cor)`;
+  `constelacao(pontos, u, {cor, larg, al, tracejado})` liga os pontos como caneta até a fração u (null levanta a caneta);
+  `ocular(X, Y, R, () => {...}, {cor, ret, giro})` desenha dentro do círculo de um telescópio com retícula e anel graduado.
 
 **Ampliar o kit** é parte do trabalho do estúdio: toda semana, acrescentar pelo menos uma ferramenta nova
 (uma fonte de licença livre do repositório google/fonts com a licença em `fontes/licencas/`, um estilo em `estilos.py`,
 um efeito ou cenário em `lib.js`), testar e anotar aqui. Regras: só acrescentar (não mudar o que já existe),
 tudo determinístico e sem rede, e testar antes (`node quadros.js modelos/amostra-do-kit.html 0.5,3.45 /tmp/x`).
+Obs.: como a página usa `lib.js` relativo, rode o teste com uma cópia na pasta do kit
+(`cp modelos/amostra-do-kit.html _a.html && node quadros.js _a.html 0.5,1.5,2.5,3.45,5.5 /tmp/a; rm _a.html`); t ≥ 5 mostra o céu noturno.
 
 ## Liberdade
 Não existe formato, estilo ou fórmula a seguir: a ideia, o visual, o ritmo e o tom são de quem cria.
