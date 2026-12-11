@@ -72,6 +72,7 @@ Tudo abaixo é opcional: ferramentas, não estilo. `modelos/amostra-do-kit.html`
 - `Righteous`: geométrica anos 70
 - `Rubik Mono One`: mono gorda de placar
 - `Cinzel`: inscrição romana em maiúsculas (atlas de estrelas, mapa antigo, troféu); variável, aceita `w` de 400 a 900
+- `Lilita One` (11/12): display gordinha e arredondada, cara de fliperama, brinquedo e placa de prêmio (só peso 400)
 
 **Música** (`som.estilo`): `synthwave` (o antigo), `chiptune` (8-bit), `lofi` (piano e vinil), `trap` (808 e hi-hat), `funk`
 (tamborzão), `epico` (metais e tímpanos), `suspense` (drone e batimento), `piano`, `silencio` (só efeitos).
@@ -82,7 +83,7 @@ Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI
 `bossa` (bossa nova: violão de nylon dedilhado no baixo 1–3 e acordes sincopados, aro da caixa na clave, vassourinha e uma frase curta de piano; 128 bpm; combina com acordes de sétima, ex.: `[[50,[62,65,69,72]],[43,[59,62,65,69]],[48,[60,64,67,71]],[45,[61,64,67,70]]]`).
 Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sempre: dão déjà vu se usados toda vez).
 `metro` (11/12: trem à noite; o ritmo é o "ta-tac" do trilho, piano elétrico com trêmolo, sub macio, vassourinha nos contratempos e ronco de túnel; 92 bpm).
-**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Novos (10/12, 2ª leva): `obturador` (clique de câmera de filme), `pingo` (gota na água), `interruptor` (luz de parede), `gelo` (cubos tilintando), `vibra` (celular vibrando na mesa, 2 zumbidos), `derreter` (glissando molhado descendo). Novos (11/12, metrô): `chegada` (aviso de estação, 3 notas de vibrafone subindo), `portas` (porta pneumática abrindo/fechando), `freio` (chiado metálico do trem freando, ~1,8 s), `trilho` ("ta-tac" da roda na emenda do trilho). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
+**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Novos (10/12, 2ª leva): `obturador` (clique de câmera de filme), `pingo` (gota na água), `interruptor` (luz de parede), `gelo` (cubos tilintando), `vibra` (celular vibrando na mesa, 2 zumbidos), `derreter` (glissando molhado descendo). Novos (11/12, metrô): `chegada` (aviso de estação, 3 notas de vibrafone subindo), `portas` (porta pneumática abrindo/fechando), `freio` (chiado metálico do trem freando, ~1,8 s), `trilho` ("ta-tac" da roda na emenda do trilho). Novos (11/12, fliperama): `motor_garra` (zumbido de servo da garra andando/descendo, ~1,2 s), `ficha` (ficha caindo no moedeiro: tlim, rolamento e baque). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
 
 **Câmera e efeitos** (`lib.js`, todos dependem só de `t`):
 - `camera({zoom, rot, dx, dy, cx, cy, skew}, () => { ...desenho... })`: zoom, giro e movimento.
@@ -120,6 +121,11 @@ Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sem
 - Metrô (11/12): `letreiroLED(t, texto, X, Y, w, h, {cor, ponto, fonte, al, rola, liga})` painel de LED de ponto (fonte Silkscreen, letra ≈ 80% da altura;
   com h 72 e ponto 8 a letra tem ~58 px; `liga` 0..1 acende da esquerda para a direita, `rola` faz rolar); `trilhosTunel(t, s, X, Y, w, h, {vel, cor, passo})`
   túnel visto da janela, com lâmpadas que passam pela posição `s` e esticam com a velocidade. Exemplo completo: o pedido `prontos/linha-raridade.json`.
+
+- Fliperama (11/12; vitrine em `modelos/amostra-garra.html`): `fliperama(t, {c1, c2, chao})` salão à noite com neons desfocados que
+  piscam e carpete em perspectiva (o chão começa em y 1380); `maquinaGarra(t, X, Y, w, h, (ix,iy,iw,ih) => {interior}, {cor, luz, titulo, fTitulo, buraco:[x0,larg]})`
+  gabinete de máquina de pelúcia com lâmpadas que correm, letreiro, vidro com reflexo, joystick e moedeiro (devolve o retângulo do interior);
+  `garra(t, X, Ytrilho, Y, abre, {cor, metal, bal, s})` garra no cabo (abre 0 = fechada, 1 = aberta; `bal` = balanço); `ficha(X, Y, r, {rot, cor})` ficha inventada.
 
 **Animações, partículas, luz e transições** (`lib.js`; vitrine em `modelos/amostra-animacoes.html`):
 - Curvas de movimento `EZ`: `lin`, `sai`, `entra`, `suave`, `volta`, `elastico`, `quica`, `mola`, `degrau`; `prog(t, t0, dur)` dá 0..1.

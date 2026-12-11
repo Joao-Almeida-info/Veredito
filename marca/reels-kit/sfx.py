@@ -150,3 +150,18 @@ def trilho(tr, g=.3, tom=1):  # a roda passando na emenda do trilho: "ta-tac" gr
         i = int(SR * dt); out[i:i + len(s)] += s[:len(out) - i]
     return out * g
 SFX.update({"chegada": chegada, "portas": portas, "freio": freio, "trilho": trilho})
+
+# ---------- máquina de garra (11/12/2026) ----------
+def motor_garra(tr, g=.25, tom=1, d=1.2):  # motorzinho da garra andando/descendo: zumbido de servo com engrenagem e leve oscilação
+    x = tr.tt(d); f = 180 * tom * (1 + .04 * np.sin(2 * np.pi * 3 * x))
+    ph = np.cumsum(f) / SR; s = np.where(ph % 1 < .5, 1., -1.) * .25 + np.sin(2 * np.pi * ph * 2) * .3
+    s = _lp(s, int(2200 * tom)) + _lp(_ru(tr, d), 3000) * .12 * (np.sin(2 * np.pi * 38 * tom * x) > 0)
+    return s * tr.env(len(x), .06, .12) * g
+def ficha(tr, g=.3, tom=1):  # ficha de fliperama caindo no moedeiro: tlim metálico + rolamento curto + baque
+    out = np.zeros(int(SR * .7)); x = tr.tt(.5)
+    tl = sum(np.sin(2 * np.pi * f * tom * x) * a for f, a in ((2637, 1), (3951, .5), (5600, .25))) * np.exp(-x * 14)
+    out[:len(tl)] += tl * .6
+    r = tr.tt(.3); rol = _lp(_ru(tr, .3), 4000) * (np.sin(2 * np.pi * 26 * r) > .3) * .25; i = int(SR * .12); out[i:i + len(rol)] += rol
+    b = tr.tt(.15); bq = np.sin(2 * np.pi * 110 * tom * b) * np.exp(-b * 40); i = int(SR * .44); out[i:i + len(bq)] += bq[:len(out) - i] * .7
+    return out * g
+SFX.update({"motor_garra": motor_garra, "ficha": ficha})

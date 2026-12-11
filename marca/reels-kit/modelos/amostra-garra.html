@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body><script src="lib.js"></script><script>
+// Vitrine do fliperama (11/12/2026): máquina de garra, garra abrindo/fechando, fichas e a fonte Lilita One.
+function render(t){fliperama(t);
+  const ab=.5+.5*Math.sin(t*2.2);
+  maquinaGarra(t,90,220,900,1260,(ix,iy,iw,ih)=>{const r=rnd(4);for(let i=0;i<14;i++){x.fillStyle=["#6c5ce7","#00b894","#fdcb6e","#e17055"][i%4];rr(ix+20+r()*(iw-160),iy+ih*.62+r()*ih*.25,120,170,10);x.fill()}
+    garra(t,ix+iw*.5+Math.sin(t)*160,iy,iy+260+ab*120,ab,{bal:Math.sin(t*1.7)*.06})},{titulo:"PEGA-PEGA",buraco:[0,200]});
+  ficha(220,1620,70,{rot:t});ficha(380,1650,58,{rot:-t*.7});
+  T("Lilita One: FICHA, GARRA, PRÊMIO",W/2,1790,64,{f:"Lilita One",w:400,c:"#ffe27a"})}
+</script>
