@@ -13,7 +13,7 @@ async function baixa(id){const f=path.join(K,'c',id+'.jpg');if(fs.existsSync(f))
 (async()=>{const fila=fs.readdirSync(path.join(K,'fila')).filter(f=>f.endsWith('.json'));
   for(const arq of fila){const p=JSON.parse(fs.readFileSync(path.join(K,'fila',arq),'utf8'));const nome=String(p.nome||arq.replace(/\.json$/,'')).toLowerCase().replace(/[^a-z0-9-]/g,'-').slice(0,40);
     const st={nome,status:'ok',erros:[]};
-    try{const seg=Math.min(Math.max(+p.segundos||10,4),45);
+    try{const seg=Math.min(Math.max(+p.segundos||10,4),120);
       for(const id of p.capas||[])await baixa(String(id));
       const html=path.join(K,'_'+nome+'.html');let pagina=p.html;
       const vozWav=path.join(K,'_'+nome+'.voz.wav'),vozJson=path.join(K,'_'+nome+'.fala.json'),vozRec=path.join(K,'_'+nome+'.voz.rec.json');
