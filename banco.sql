@@ -4680,3 +4680,17 @@ revoke all on function internal.pedidos_steamspy(text,int,numeric,int) from publ
 
 -- 27/11: os 19 jogos manuais sem capa (Cyberpunk 2077, Hollow Knight, Stardew Valley...) ganharam a capa vertical da Steam
 -- (IStoreBrowseService/GetItems, asset library_capsule). Antes o site usava a imagem deitada embutida.
+
+-- ============================================================================================================
+-- 10/12/2026 · migração precos_fila_sem_fome
+-- A fila de preços dava as 500 vagas de cada rodada só aos jogos prioritários (promoção, lista de desejos, 300 mais
+-- populares). Eles passavam de 500, então os outros ~5.800 jogos ficaram até 16 dias sem conferir preço e promoções
+-- novas (ex.: Blasphemous a -90%) não apareciam. Agora a fila é:
+--   até 200 prioritários conferidos há mais de 9 min  +  os 300 conferidos há mais tempo (o catálogo todo dá a volta em ~4 h).
+-- (corpo igual ao anterior; só o trecho "fila as (...)" mudou)
+--    fila as (
+--      (select appid, game_id from cand
+--        where prio and (prices_checked_at is null or prices_checked_at < now() - interval '9 minutes')
+--        order by prices_checked_at nulls first, game_id limit 200)
+--      union
+--      (select appid, game_id from cand order by prices_checked_at nulls first, game_id limit 300))
