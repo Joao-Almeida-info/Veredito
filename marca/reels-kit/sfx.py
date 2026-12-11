@@ -126,3 +126,27 @@ def derreter(tr, g=.3, tom=1):  # algo derretendo e escorrendo: glissando que de
     return s * g * 1.8
 
 SFX.update({"obturador": obturador, "pingo": pingo, "interruptor": interruptor, "gelo": gelo, "vibra": vibra, "derreter": derreter})
+
+# ---------- metrô (11/12/2026) ----------
+def chegada(tr, g=.3, tom=1):  # aviso de estação: três notas de vibrafone subindo (sol, si, ré), com trêmolo leve
+    out = np.zeros(int(SR * 2.2))
+    for k, (dt, f) in enumerate(((0, 784), (.28, 988), (.56, 1175))):
+        x = tr.tt(1.6); s = (np.sin(2 * np.pi * f * tom * x) + .25 * np.sin(2 * np.pi * f * tom * 4 * x) * np.exp(-x * 8)) * np.exp(-x * 2.2) * (1 + .15 * np.sin(2 * np.pi * 6 * x))
+        i = int(SR * dt); out[i:i + len(s)] += s[:len(out) - i] * (1 - k * .12)
+    return out * g * .45
+def portas(tr, g=.3, tom=1):  # porta pneumática: sopro de ar que abre e um baque de borracha no fim
+    d = .9; x = tr.tt(d); s = _lp(_ru(tr, d), int(5000 * tom)) * np.sin(np.pi * np.clip(x / .75, 0, 1)) ** .6 * .5
+    b = tr.tt(.2); baque = np.sin(2 * np.pi * 90 * tom * b) * np.exp(-b * 25); i = int(SR * .72); s[i:i + len(baque)] += baque[:len(s) - i] * .8
+    return s * g
+def freio(tr, g=.25, tom=1):  # freio de trem: chiado metálico agudo que desce e um sopro no fim
+    d = 1.8; x = tr.tt(d); f = np.geomspace(2600 * tom, 1500 * tom, len(x)) * (1 + .01 * np.sin(2 * np.pi * 7 * x))
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR) * .12
+    s = s * tr.env(len(x), .3, .5) + _lp(_ru(tr, d), 1200) * np.linspace(.1, .5, len(x))
+    return s * g
+def trilho(tr, g=.3, tom=1):  # a roda passando na emenda do trilho: "ta-tac" grave e metálico
+    out = np.zeros(int(SR * .4))
+    for dt, a in ((0, 1), (.13, .8)):
+        x = tr.tt(.2); s = (np.sin(2 * np.pi * 70 * tom * x) * 1.2 + _lp(_ru(tr, .2), 2500) * .6 + np.sin(2 * np.pi * 1350 * tom * x) * .15) * np.exp(-x * 30) * a
+        i = int(SR * dt); out[i:i + len(s)] += s[:len(out) - i]
+    return out * g
+SFX.update({"chegada": chegada, "portas": portas, "freio": freio, "trilho": trilho})

@@ -615,3 +615,24 @@ function varredura(t,t0,dur,cor){const u=prog(t,t0,dur);if(u<=0||u>=1)return;con
 function Tpalavras(s,t,t0,X,Y,sz,o={}){const ws=s.split(/\s+/),passo=o.passo||.16,esp=sz*.28,wt=o.w||800;const ls=ws.map(w=>{const e=/^\*.*\*$/.test(w),p=w.replace(/\*/g,"");return {p,e,L:tw(p,e?sz*(o.enfase||1.3):sz,wt,o.f)}});
   const tot=ls.reduce((a,w)=>a+w.L,0)+esp*(ls.length-1);let px=X-tot/2;ls.forEach((w,i)=>{const u=prog(t,t0+i*passo,.22);if(u>0){const s2=w.e?sz*(o.enfase||1.3):sz;x.save();x.globalAlpha=cl(u*1.5,0,1);x.translate(px+w.L/2,Y+(1-EZ.sai(u))*40);
     if(w.e&&o.brilho)Tbrilho(w.p,0,0,s2,o.destaque||"#7CFFB2",{f:o.f,w:wt});else T(w.p,0,0,s2,{f:o.f,w:wt,c:w.e?(o.destaque||"#7CFFB2"):(o.cor||"#fff")});x.restore()}px+=w.L+esp})}
+
+/* ===================== METRÔ (11/12/2026) =====================
+   letreiroLED(t,texto,X,Y,w,h,o): painel de LED de ponto (trem, ônibus, estação). X,Y = canto superior esquerdo.
+     o={cor:"#FFB020", ponto (px por LED, padrão 8), fonte ("Silkscreen"), al (alinhamento "center"|"left"), rola (px/s de rolagem; 0 = parado),
+        liga (0..1: LEDs acendendo da esquerda para a direita), apagado (alfa dos LEDs apagados)}. A letra ocupa ~80% da altura do painel.
+   trilhosTunel(t,s,X,Y,w,h,o): túnel visto da janela: parede escura, cabos e lâmpadas que passam conforme a posição s (px de trilho)
+     e se esticam com a velocidade o.vel (px/s). o={cor (lâmpadas), passo (distância entre lâmpadas)} */
+const _led=document.createElement("canvas");
+function letreiroLED(t,s,X,Y,w,h,o={}){const p=o.ponto||8,cols=Math.floor(w/p),rows=Math.floor(h/p);_led.width=cols;_led.height=rows;const c=_led.getContext("2d",{willReadFrequently:true});
+  c.clearRect(0,0,cols,rows);c.fillStyle="#fff";c.font="400 "+Math.round(rows*.95)+"px "+fam(o.fonte||"Silkscreen");c.textBaseline="middle";const lw=c.measureText(s).width;
+  let x0=o.al==="left"?1:(cols-lw)/2;if(o.rola)x0=cols-((t*o.rola/p)%(cols+lw));c.textAlign="left";c.imageSmoothingEnabled=false;c.fillText(s,Math.round(x0),Math.round(rows/2)+1);
+  const d=c.getImageData(0,0,cols,rows).data,cor=o.cor||"#FFB020",liga=o.liga??1;x.save();x.fillStyle="#07070a";rr(X-p,Y-p,w+2*p,h+2*p,p*1.5);x.fill();
+  x.fillStyle=cor;x.globalAlpha=o.apagado??.08;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){x.beginPath();x.arc(X+i*p+p/2,Y+j*p+p/2,p*.36,0,TAU);x.fill()}
+  x.globalAlpha=1;x.shadowColor=cor;x.shadowBlur=p*1.6;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){if(d[(j*cols+i)*4+3]<110||i/cols>liga)continue;x.beginPath();x.arc(X+i*p+p/2,Y+j*p+p/2,p*.42,0,TAU);x.fill()}x.restore()}
+function trilhosTunel(t,s,X,Y,w,h,o={}){const v=o.vel||0,ps=o.passo||520,cor=o.cor||"#ffd9a0";x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();
+  const g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,"#0b0c10");g.addColorStop(.5,"#16171c");g.addColorStop(1,"#08080b");x.fillStyle=g;x.fillRect(X,Y,w,h);
+  x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=6;for(const k of [.22,.27,.74]){x.beginPath();x.moveTo(X,Y+h*k);for(let i=0;i<=20;i++){const xx=X+i*w/20;x.lineTo(xx,Y+h*k+Math.sin((xx+s)*.004)*8)}x.stroke()}
+  const bl=cl(Math.abs(v)*.045,0,900),i0=Math.floor((s-bl)/ps)-1,i1=Math.ceil((s+w+bl)/ps)+1;x.globalCompositeOperation="lighter";
+  for(let i=i0;i<=i1;i++){const px=X+i*ps-s,py=Y+h*.16;const lg=x.createLinearGradient(px-bl,0,px+20,0);lg.addColorStop(0,"rgba(0,0,0,0)");lg.addColorStop(1,cor);x.fillStyle=lg;rr(px-bl,py-9,bl+28,18,9);x.fill();
+    x.globalAlpha=.25;x.fillStyle=cor;x.beginPath();x.ellipse(px+10,py,90+bl*.3,50,0,0,TAU);x.fill();x.globalAlpha=1}
+  x.restore()}

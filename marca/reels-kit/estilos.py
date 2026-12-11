@@ -262,3 +262,36 @@ def bossa(tr, t0, t1, bpm, prog, e):
 
 ESTILOS["bossa"] = bossa
 BPM["bossa"] = 128
+
+# ---------- metrô noturno (11/12/2026) ----------
+def _rhodes(tr, n, d, g=.05):  # piano elétrico: seno com sino curto no ataque e trêmolo estéreo lento
+    x = tr.tt(d); f = tr.nf(n); s = np.sin(2 * np.pi * f * x) + .3 * np.sin(2 * np.pi * f * 2 * x) * np.exp(-x * 3) + .2 * np.sin(2 * np.pi * f * 7 * x) * np.exp(-x * 25)
+    return s * np.exp(-x * 1.1) * (1 + .18 * np.sin(2 * np.pi * 4.5 * x)) * tr.env(len(x), .004, .3) * g
+def _emenda(tr, g=.2):  # percussão de trilho: batida grave abafada com um clique de metal
+    x = tr.tt(.18); return (np.sin(2 * np.pi * 62 * x) * 1.1 + _lp(tr.rng.standard_normal(len(x)), 1800) * .4 + np.sin(2 * np.pi * 1500 * x) * .08) * np.exp(-x * 28) * g
+
+def metro(tr, t0, t1, bpm, prog, e):
+    # trem à noite: o ritmo é o trilho ("ta-tac" no 1 e no "e" do 1, de novo no 3), piano elétrico em acordes longos
+    # com trêmolo, sub macio que segue o baixo, chimbal de vassoura nos contratempos e um ar de túnel ao fundo.
+    B = 60 / bpm; t = t0; i = 0
+    tr.add(_lp(tr.rng.standard_normal(int(SR * (t1 - t0))), 400) * .02, t0)  # ronco do túnel
+    while t < t1 - 1e-3:
+        root, ch = prog[i % 4]; d = min(4 * B, t1 - t) + .8
+        for k, n in enumerate(sorted(ch)): tr.add(_rhodes(tr, n, d, .045), t + k * .02, (-.3, 0, .3, 0)[k % 4])
+        x = tr.tt(d); tr.add(np.sin(2 * np.pi * tr.nf(root - 12) * x) * tr.env(len(x), .05, .4) * np.exp(-x * .5) * .14, t)
+        for b in (0, 2):
+            for p, a in ((0, 1), (.5, .75)):
+                tb = t + (b + p) * B
+                if tb < t1 - .05: tr.add(_emenda(tr, (.12 + .18 * e) * a), tb)
+        for s in range(8):
+            tb = t + s * B / 2
+            if s % 2 and tb < t1 - .05: tr.add(_lp(_ruido(tr, .09, 40, .04 + .04 * e), 7000), tb, .35)
+        if i % 2 == 1:
+            topo = sorted(ch)[-1] + 12
+            for p, n in ((1.5, topo), (2, topo - 2), (3, topo - 5)):
+                tb = t + p * B
+                if tb < t1 - .3: tr.add(_rhodes(tr, n, 1.4, .03 + .02 * e), tb, .2)
+        t += 4 * B; i += 1
+
+ESTILOS["metro"] = metro
+BPM["metro"] = 92
