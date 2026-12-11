@@ -249,3 +249,15 @@ Resumo, com as nossas palavras, do pacote aberto "instagram-skills" (Sergey Bula
 - Texto com "cara de IA": travessão em excesso, trio de adjetivos, "não é só X, é Y", "mergulhar", "no mundo de hoje",
   vulnerabilidade fabricada e emojis em fila. Escreva como gente: frase curta, concreta, um detalhe real.
 - Responder os comentários na primeira hora ajuda (isso é com o dono; vale lembrar na resposta final).
+
+## Nota de gancho (o nosso "preditor", de graça)
+Antes de agendar, dê ao vídeo uma NOTA DE GANCHO de 0 a 100 olhando só os primeiros 2 segundos
+(gere quadros em 0; 0,5; 1; 1,5; 2 s com node quadros.js e olhe com Read). Critérios iniciais, 0 a 20 pontos cada:
+1. Movimento ou mudança já no primeiro quadro (nada de tela parada, logo ou fundo vazio abrindo).
+2. Texto legível (≥ 48 px) que já diz do que se trata em até 1 s.
+3. Promessa ou pergunta que só se resolve se a pessoa ficar (curiosidade aberta).
+4. Algo concreto e específico: um número real, um jogo conhecido, um preço.
+5. A primeira frase da narração (se houver) entra no assunto direto, sem "olá" nem apresentação.
+Anote no caderno: nota de gancho, o critério mais fraco e o que você mudaria. Depois que o vídeo sair, compare com o real
+(Instagram: % que pulou, IGRE30, e tempo médio, IGRE24). Quando a nota e o real discordarem, AJUSTE os critérios e os pesos
+aqui nesta seção (com a data e o motivo). Com o tempo a régua fica calibrada para a NOSSA audiência.
