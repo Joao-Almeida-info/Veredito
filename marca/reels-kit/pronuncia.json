@@ -1,0 +1,22 @@
+{
+ "_leia": "Como o narrador (voz pt-BR) deve FALAR nomes em inglês. A legenda continua com o nome certo. Chave = como se escreve (sem diferenciar maiúsculas), valor = como se fala, escrito 'à brasileira'. Os nomes mais longos são trocados primeiro. Para um caso só, use no roteiro {Nome|como fala}. Acrescente aqui sempre que um nome sair errado.",
+ "Counter-Strike 2": "Cáunter Stráique dois", "Counter-Strike": "Cáunter Stráique", "CS2": "cê ésse dois", "CS:GO": "cê ésse gô",
+ "PUBG: Battlegrounds": "pâbji bétougráunds", "PUBG": "pâbji", "Battlegrounds": "bétougráunds", "Battlefield": "Bétoufíld",
+ "Overwatch": "Ôuverguótch", "Dota 2": "Dóta dois", "Dota": "Dóta", "Rainbow Six Siege": "Rêinbou Síks Sídj", "Rainbow Six": "Rêinbou Síks",
+ "Helldivers": "Réudáivers", "Cyberpunk": "Sáiberpânk", "Silksong": "Sílksón", "Hollow Knight": "Rólou Náit", "Elden Ring": "Élden Rín",
+ "Red Dead Redemption": "Réd Déd Ridémpxan", "The Witcher": "Dâ Uítcher", "Witcher": "Uítcher", "Stardew Valley": "Stárdiu Véli",
+ "Hades": "Rêidis", "Steam": "Stím", "Minecraft": "Máincréft", "Fortnite": "Fórtnáit", "Grand Theft Auto": "Grénd Théft Ôto", "GTA": "gê tê á",
+ "League of Legends": "Líg óv Lédjends", "Valorant": "Válorant", "Baldur's Gate": "Bóldurs Gueit", "God of War": "Gód óv Uór", "Skyrim": "Scáirim",
+ "Hogwarts Legacy": "Rógüórts Légassi", "The Last of Us": "Dâ Lést óv Âs", "Resident Evil": "Rézident Ívil", "Call of Duty": "Cól óv Diúti",
+ "Among Us": "Âmong Âs", "Undertale": "Ândertêil", "Cuphead": "Câp-réd", "Dead Cells": "Déd Séls", "Black Myth: Wukong": "Bléc Mít Uucóng",
+ "Wukong": "Uucóng", "Palworld": "Páu-uôrld", "Lethal Company": "Lítal Câmpani", "Blasphemous": "Blésfemâs", "Dark Souls": "Dárc Sôuls",
+ "Apex Legends": "Êipex Lédjends", "Destiny": "Déstini", "Team Fortress": "Tím Fórtress", "Half-Life": "Réf Láif", "Left 4 Dead": "Léft fór Déd",
+ "Rocket League": "Rókit Líg", "Fall Guys": "Fól Gáis", "Phasmophobia": "Fasmofóbia", "Rust": "Râst", "Valheim": "Válraim",
+ "No Man's Sky": "Nôu Méns Scái", "RimWorld": "Rim-uôrld", "Slay the Spire": "Slêi dâ Spáier", "Vampire Survivors": "Vémpaier Survaivors",
+ "Disco Elysium": "Dísco Elízium", "Outer Wilds": "Áuter Uáilds", "It Takes Two": "Ít Têiks Tú", "Split Fiction": "Split Fícxan",
+ "Hollow": "Rólou", "Knight": "Náit", "Souls": "Sôuls", "Legends": "Lédjends", "Survivors": "Survaivors", "Simulator": "Simuleitor",
+ "Deluxe": "Delúx", "Edition": "Edíxan", "Remastered": "Rimástered", "game": "guêim", "games": "guêims", "gamer": "guêimer", "gameplay": "guêimplei",
+ "Silent Hill": "Sáilent Ríl", "Metal Gear": "Métau Guír", "Monster Hunter": "Mónster Rânter", "Street Fighter": "Strít Fáiter",
+ "Final Fantasy": "Fáinal Féntassi", "Persona": "Persôna", "Sekiro": "Sequíro", "Hitman": "Rítmén", "Far Cry": "Fár Crái",
+ "Assassin's Creed": "Assássins Críd", "Battlefield 6": "Bétoufíld seis", "Portal 2": "Pórtal dois"
+}

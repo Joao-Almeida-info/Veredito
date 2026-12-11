@@ -5,16 +5,21 @@
 // e marca/reels-kit/prontos/<nome>.jpg (folha de quadros para conferir) e <nome>.json (o pedido, com "status").
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const K=__dirname,RAIZ=path.resolve(K,'../..');
-async function baixa(id){const f=path.join(K,'c',id+'.jpg');if(fs.existsSync(f))return;
+// capa: "appid" ou ["appid","url da capa"] (a url do banco, game_steam.cover_url, resolve jogos novos com caminho embaralhado)
+const okImg=b=>b.length>5000&&((b[0]===0xFF&&b[1]===0xD8)||(b[0]===0x89&&b[1]===0x50)||(b[0]===0x52&&b[1]===0x49));
+async function baixa(c){const [id,url]=Array.isArray(c)?[String(c[0]),c[1]]:[String(c),null];const f=path.join(K,'c',id+'.jpg');if(fs.existsSync(f))return null;
   if(!/^\d+$/.test(id))throw new Error('capa sem appid numérico: '+id);
-  for(const u of[`https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${id}/library_600x900_2x.jpg`,`https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${id}/library_600x900.jpg`,`https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg`]){
-    const r=await fetch(u);if(r.ok){fs.writeFileSync(f,Buffer.from(await r.arrayBuffer()));return}}
-  throw new Error('capa não encontrada na Steam: '+id)}
+  const base=`https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${id}/`;
+  const us=[url,base+'library_600x900_2x.jpg',base+'library_600x900.jpg',base+'library_capsule.jpg'].filter(u=>u&&/^https:\/\/[a-z0-9.-]*steamstatic\.com\//.test(u));
+  for(const u of us){try{const r=await fetch(u);if(r.ok){const b=Buffer.from(await r.arrayBuffer());if(okImg(b)){fs.writeFileSync(f,b);return null}}}catch(e){}}
+  // plano B: imagem horizontal (fica estranha numa capa em pé, por isso avisa)
+  for(const u of[base+'header.jpg']){try{const r=await fetch(u);if(r.ok){const b=Buffer.from(await r.arrayBuffer());if(okImg(b)){fs.writeFileSync(f,b);return 'capa '+id+' sem versão em pé: usei a horizontal (passe ["'+id+'","<cover_url do banco>"])'}}}catch(e){}}
+  throw new Error('capa não encontrada na Steam: '+id+' (passe ["'+id+'","<cover_url do banco>"] em capas)')}
 (async()=>{const fila=fs.readdirSync(path.join(K,'fila')).filter(f=>f.endsWith('.json'));
   for(const arq of fila){const p=JSON.parse(fs.readFileSync(path.join(K,'fila',arq),'utf8'));const nome=String(p.nome||arq.replace(/\.json$/,'')).toLowerCase().replace(/[^a-z0-9-]/g,'-').slice(0,40);
     const st={nome,status:'ok',erros:[]};
     try{const seg=Math.min(Math.max(+p.segundos||10,4),120);
-      for(const id of p.capas||[])await baixa(String(id));
+      for(const c of p.capas||[]){const av=await baixa(c);if(av)st.erros.push(av)}
       const html=path.join(K,'_'+nome+'.html');let pagina=p.html;
       const vozWav=path.join(K,'_'+nome+'.voz.wav'),vozJson=path.join(K,'_'+nome+'.fala.json'),vozRec=path.join(K,'_'+nome+'.voz.rec.json');
       if(p.voz&&!p.soQuadros){ // narração: gera a fala antes de gravar e entrega os tempos de cada palavra à página (window.FALA)

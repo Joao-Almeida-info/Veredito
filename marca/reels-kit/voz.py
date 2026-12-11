@@ -5,6 +5,7 @@ receita = {"T": segundos, "falas": [...], "velocidade": 1.05, "pausa": 0.25, "in
 cada fala: "texto"  ou  {"texto": "...", "t": 3.2, "personagem": "mascote", "voz": "faber", "tom": 4, "efeito": "radio",
                          "emocao": "animado", "velocidade": 1.1, "volume": 1.0}
 - *palavra* = ênfase visual (a voz lê sem asteriscos).
+- NOMES EM INGLÊS: pronuncia.json ensina o narrador a falar (Hollow Knight → "Rólou Náit"); num caso só, {Nome|como fala}.
 - PAUSAS: "..." ou "…" = 0,6 s; "[pausa 1.2]" = o tempo que quiser; ". " no meio da fala = 0,3 s. A legenda espera junto.
 - VOZES (modelos Piper pt_BR): "faber" (CC0, masculina, a mais natural) e "edresson" (CC BY 4.0, masculina, mais crua;
   se usar, credite "Voz: Edresson Casanova, CC BY 4.0" na descrição do post).
@@ -26,6 +27,26 @@ PERSONAGENS = {  # o dono escolheu: só o narrador (os outros testados em 10/12 
     "narrador": {"voz": "faber", "tom": -1.5, "efeito": "sala", "emocao": "calmo"},
 }
 _cache = {}
+
+# ---------- pronúncia de nomes em inglês (pronuncia.json + {Legenda|como fala} no roteiro) ----------
+CHAVE = re.compile(r"\{([^|{}]*)\|([^{}]*)\}")
+def _carrega_pron():
+    try: d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pronuncia.json"), encoding="utf-8"))
+    except Exception: return []
+    L = "A-Za-zÀ-ÿ0-9"
+    return [(re.compile(r"(?<![" + L + "])" + re.escape(k) + r"(?![" + L + "])", re.I), v) for k, v in sorted(d.items(), key=lambda kv: -len(kv[0])) if not k.startswith("_")]
+PRON = _carrega_pron()
+def legenda(t): return CHAVE.sub(lambda m: m.group(1), t)
+def falado(t):
+    partes, ult, out = [], 0, ""
+    for m in CHAVE.finditer(t):  # trecho com pronúncia manual fica protegido do dicionário
+        partes.append((t[ult:m.start()], True)); partes.append((m.group(2), False)); ult = m.end()
+    partes.append((t[ult:], True))
+    for txt, dic in partes:
+        if dic:
+            for rx, v in PRON: txt = rx.sub(v, txt)
+        out += txt
+    return out
 
 def carrega(voz):
     if voz not in _cache:
@@ -111,11 +132,11 @@ def fala_audio(f, vel_padrao):
     vel = float(p.get("velocidade", vel_padrao)); k = 2 ** (float(p.get("tom", 0)) / 12); voz = carrega(p.get("voz", "faber"))
     partes, trechos, pos = [], [], 0
     for trecho, pausa in pedacos(p["texto"]):
-        fala = re.sub(r"(\.\.\.|…)$", ".", trecho.replace("*", ""))
+        fala = falado(re.sub(r"(\.\.\.|…)$", ".", trecho.replace("*", "")))
         # tom sem mudar a duração: pede ao Piper uma fala k× mais lenta e depois toca k× mais rápido
         a, sr = sintetiza(voz, fala, ls / vel * k, ns, nw)
         a = apara(reamostra(a, sr * k, SR) if abs(k - 1) > 1e-3 else reamostra(a, sr, SR))
-        trechos.append((trecho, pos / SR, len(a) / SR)); partes += [a, np.zeros(int(pausa * SR), np.float32)]; pos += len(a) + int(pausa * SR)
+        trechos.append((legenda(trecho), pos / SR, len(a) / SR)); partes += [a, np.zeros(int(pausa * SR), np.float32)]; pos += len(a) + int(pausa * SR)
     a = efeito(np.concatenate(partes), p.get("efeito"))
     pk = np.max(np.abs(a)) or 1
     return (a / pk * .8 * float(p.get("volume", 1))).astype(np.float32), p.get("personagem") or p.get("voz", "faber"), trechos
@@ -141,7 +162,7 @@ def main(rec, saida, saida_json):
         i = int(t * SR); a = a[: max(0, len(pista) - i)]; pista[i:i + len(a)] += a
         d = trechos[-1][1] + trechos[-1][2] if trechos else 0
         pal = [w for tr, o, du in trechos for w in palavras(tr, t + o, t + o + du)]
-        F.append({"t0": round(t, 3), "t1": round(t + d, 3), "texto": re.sub(r"\s*\[pausa[^\]]*\]\s*", " ", f["texto"]).replace("*", "").strip(), "personagem": quem, "palavras": pal})
+        F.append({"t0": round(t, 3), "t1": round(t + d, 3), "texto": legenda(re.sub(r"\s*\[pausa[^\]]*\]\s*", " ", f["texto"])).replace("*", "").strip(), "personagem": quem, "palavras": pal})
         t = t + d + float(f.get("pausa", R.get("pausa", .25)))
     pk = np.max(np.abs(pista)) or 1; pista = (pista / pk * .75)[: int(T * SR)]
     with wave.open(saida, "wb") as w:

@@ -193,6 +193,10 @@ O `render.js` e o `quadros.js` servem a pasta por http e ligam o WebGL (SwiftSha
 - Vitrine: `modelos/amostra-3d.html`. Exemplo mínimo no topo de `kit3d.js`.
 - Custa ~0,4 s por quadro (um reel de 20 s grava em uns 5–10 min no Actions). Use quando o volume fizer diferença, não em tudo.
 
+## Capas de jogos novos
+Jogos recentes têm a capa num endereço embaralhado. Em "capas", passe ["appid","<cover_url do banco>"] (public.game_steam.cover_url).
+Se a fábrica precisar usar a imagem horizontal, ela avisa em prontos/<nome>.json.
+
 ## Narração (voz.py, Piper)
 
 Um pedido pode ter voz: `"voz":{"falas":["E se a nota virasse *raridade?*",{"texto":"Lendário.","t":6}],"velocidade":1.05,"pausa":0.3}`.
@@ -201,6 +205,8 @@ Um pedido pode ter voz: `"voz":{"falas":["E se a nota virasse *raridade?*",{"tex
 - A VOZ É O NARRADOR: o dono ouviu 8 personagens (mascote agudo, trailer, rádio, robô, telefone, sussurro, TV) e aprovou só o
   narrador (faber, um pouco grave, calmo, com som de sala). Ele é o padrão de toda fala. Varie pelo ROTEIRO (ritmo, pausas,
   frases curtas, perguntas), não pela voz. Ainda dá para ajustar "emocao" (calmo, normal, animado, tenso) ou "velocidade" numa fala.
+- NOMES EM INGLÊS: o narrador lê tudo "em português". pronuncia.json ensina como falar (Hollow Knight → "Rólou Náit",
+  Counter-Strike → "Cáunter Stráique"); a legenda continua certa. Para um caso só: {Nome|como fala}. Saiu errado? acrescente lá.
 - PAUSAS no roteiro: "..." ou "…" = 0,6 s; "[pausa 1.2]" = o tempo que quiser; ". " no meio da fala = 0,3 s. A legenda espera junto.
 - A fábrica gera a fala ANTES de gravar e entrega à página `window.FALA` (início e fim de cada frase e de cada palavra).
   Assim a página monta as cenas no ritmo da voz: `falaEm(t)` diz qual frase está sendo dita; `palavraEm(t)`, a palavra.
