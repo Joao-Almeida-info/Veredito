@@ -53,4 +53,6 @@ async function baixa(c){const [id,url]=Array.isArray(c)?[String(c[0]),c[1]]:[Str
       for(const f of[html,mudo,wav,rec,vozWav,vozJson,vozRec,...qs])fs.rmSync(f,{force:true});
     }catch(e){if(!(e&&e.ok)){st.status='falhou';st.erros.push(String(e.message||e).slice(0,800))}}
     fs.writeFileSync(path.join(K,'prontos',nome+'.json'),JSON.stringify(Object.assign({},p,{html:undefined},st),null,1));
-    fs.rmSync(path.join(K,'fila',arq));console.log(nome,st.status,st.erros.join(' | '))}})();
+    fs.rmSync(path.join(K,'fila',arq));console.log(nome,st.status,st.erros.join(' | '));
+    if(process.env.GITHUB_ACTIONS){try{execFileSync('bash',[path.join(K,'publicar.sh'),nome],{stdio:'inherit'})}catch(e){console.log('publicar falhou: '+e.message)}} // cada vídeo sai assim que fica pronto
+  }})();

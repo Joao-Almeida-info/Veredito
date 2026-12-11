@@ -32,7 +32,9 @@ jobs:
           done
           ls -la ~/piper-voz
       - name: Gravar
-        run: node marca/reels-kit/fazer.js
+        run: |
+          git config user.name "Equipe Veredito"; git config user.email "vereditoequipe@gmail.com"
+          node marca/reels-kit/fazer.js
       - name: Publicar
         run: |
           rm -rf marca/reels-kit/node_modules marca/reels-kit/package*.json
