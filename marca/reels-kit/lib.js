@@ -526,8 +526,9 @@ function _mOlho(tipo,cx,cy,o,lado,pisca){x.strokeStyle=MASC.tinta;x.fillStyle=MA
   else if(tipo==="surpreso"){if(pisca){oval(0,0);return}x.fillStyle="#fff";x.lineWidth=5;x.beginPath();x.arc(cx,cy-4,27,0,TAU);x.fill();x.stroke();x.fillStyle=MASC.tinta;x.beginPath();x.arc(cx+dx*.5,cy-4+dy*.5,12,0,TAU);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(cx+dx*.5+4,cy-9+dy*.5,4,0,TAU);x.fill()}
   else if(tipo==="estrela"){x.fillStyle="#FFD23F";x.lineWidth=4;x.beginPath();for(let i=0;i<10;i++){const r=i%2?11:27,a=-Math.PI/2+i*Math.PI/5;x.lineTo(cx+Math.cos(a)*r,cy-4+Math.sin(a)*r)}x.closePath();x.fill();x.stroke()}
   else{oval(17,24);if(tipo==="triste")sob(-12,6);else if(tipo==="bravo")sob(8,-8)}}
-function _mBoca(tipo){const cx=14,cy=10;x.strokeStyle=MASC.tinta;x.fillStyle=MASC.tinta;x.lineCap="round";x.lineWidth=7;
-  if(tipo==="aberta"){x.beginPath();x.moveTo(cx-28,cy-8);x.quadraticCurveTo(cx,cy+50,cx+28,cy-8);x.closePath();x.fill();x.fillStyle="#ff6b8a";x.beginPath();x.ellipse(cx,cy+16,12,7,0,0,TAU);x.fill()}
+function _mBoca(tipo,ab){const cx=14,cy=10;x.strokeStyle=MASC.tinta;x.fillStyle=MASC.tinta;x.lineCap="round";x.lineWidth=7;
+  if(tipo==="fala"){const h=6+34*ab,w=26+10*(1-ab);x.beginPath();x.ellipse(cx,cy+6,w,h/2+2,0,0,TAU);x.fill();if(ab>.45){x.fillStyle="#ff6b8a";x.beginPath();x.ellipse(cx,cy+6+h*.22,w*.5,h*.18,0,0,TAU);x.fill()}}
+  else if(tipo==="aberta"){x.beginPath();x.moveTo(cx-28,cy-8);x.quadraticCurveTo(cx,cy+50,cx+28,cy-8);x.closePath();x.fill();x.fillStyle="#ff6b8a";x.beginPath();x.ellipse(cx,cy+16,12,7,0,0,TAU);x.fill()}
   else if(tipo==="o"){x.beginPath();x.ellipse(cx,cy+8,11,15,0,0,TAU);x.fill()}
   else if(tipo==="triste"){x.beginPath();x.arc(cx,cy+28,20,1.2*Math.PI,1.8*Math.PI);x.stroke()}
   else if(tipo==="reta"){x.beginPath();x.moveTo(cx-16,cy+8);x.lineTo(cx+16,cy+8);x.stroke()}
@@ -548,7 +549,7 @@ function mascote(t,o={}){const p=Object.assign({},_mPose(t,o.pose||"parado"),o);
   const pisca=p.piscar!==false&&((t+(o.seed||0)*.7)%3.4)<.12;
   _mOlho(p.olhos||"normal",-44,-30,p,-1,pisca);_mOlho(p.olhos||"normal",70,-30,p,1,pisca);
   x.fillStyle=MASC.rubor;const rb=p.rubor||1;x.beginPath();x.ellipse(-92,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();x.beginPath();x.ellipse(112,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();
-  _mBoca(p.boca||"sorriso");
+  _mBoca(...(()=>{const ab=p.fala!==false&&window.FALA?bocaFala(t):0;return ab>.06?["fala",ab]:[p.boca||"sorriso"]})());
   x.strokeStyle="#ffffff";x.lineWidth=22;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(-56,80);x.lineTo(-14,116);x.lineTo(66,44);x.stroke();
   x.restore();
   // braços por cima do corpo (os ombros saem da lateral)
@@ -563,14 +564,14 @@ function mascoteMix(t,A,B,u,o={}){const r=mascotePoseMix(t,A,B,u);mascote(t,Obje
 function rostoMascote(ctx,t,p){emOutroCanvas(ctx,()=>{x.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);x.save();x.scale(ctx.canvas.width/300,ctx.canvas.height/306);x.translate(150,153);
   const pisca=p.piscar!==false&&((t+(p.seed||0)*.7)%3.4)<.12;_mOlho(p.olhos||"normal",-44,-30,p,-1,pisca);_mOlho(p.olhos||"normal",70,-30,p,1,pisca);
   x.fillStyle=MASC.rubor;const rb=p.rubor||1;x.beginPath();x.ellipse(-92,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();x.beginPath();x.ellipse(112,10,24*rb,12*Math.sqrt(rb),0,0,TAU);x.fill();
-  _mBoca(p.boca||"sorriso");x.strokeStyle="#ffffff";x.lineWidth=22;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(-56,80);x.lineTo(-14,116);x.lineTo(66,44);x.stroke();x.restore()})}
+  _mBoca(...(()=>{const ab=p.fala!==false&&window.FALA?bocaFala(t):0;return ab>.06?["fala",ab]:[p.boca||"sorriso"]})());x.strokeStyle="#ffffff";x.lineWidth=22;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(-56,80);x.lineTo(-14,116);x.lineTo(66,44);x.stroke();x.restore()})}
 
 /* ===================== NARRAÇÃO (voz do Piper) =====================
    Com "voz" no pedido, a fábrica gera a fala ANTES de gravar e entrega à página:
      window.FALA = [{t0,t1,texto,palavras:[{p,t0,t1,e}]}]   (segundos; e = palavra marcada com *asteriscos* no roteiro)
    falaEm(t) → {i,f} a frase que está (ou acabou de ser) dita.  palavraEm(t) → a palavra sendo dita agora.
    legendaFala(t,o): a legenda "karaokê" — cada palavra surge quando é dita, a atual em destaque, as *marcadas* maiores.
-     o = {Y, sz, larg, f, w, cor, destaque, enfase(escala), fica(s depois do fim), alinhar} */
+     o = {Y, sz, larg, f, w, cor, destaque, enfase(escala), fica(s depois do fim), alinhar, caixa (marcador colorido atrás da palavra dita), corCaixa} */
 const _FALA=()=>window.FALA||[];
 function falaEm(t){const F=_FALA();for(let i=F.length-1;i>=0;i--)if(t>=F[i].t0-.05)return {i,f:F[i]};return null}
 function palavraEm(t){const r=falaEm(t);if(!r)return null;for(const w of r.f.palavras)if(t>=w.t0&&t<w.t1)return w;return null}
@@ -582,7 +583,7 @@ function legendaFala(t,o={}){const r=falaEm(t);if(!r)return;const F=_FALA(),f=r.
   for(const l of linhas){const h=alt(l),tot=l.reduce((a,p)=>a+p.L,0)+esp*(l.length-1);let X=(o.alinhar==="esq"?(o.X??70):W/2-tot/2);y+=h/2;
     for(const p of l){const u=back(prog(t,p.w.t0-.04,.2));if(t>=p.w.t0-.04){const agora=t>=p.w.t0&&t<p.w.t1;
       x.save();x.globalAlpha=cl(u*1.4,0,1)*sai;x.translate(X+p.L/2,y+(1-cl(u,0,1))*sz*.35);const k=.7+.3*u;x.scale(k,k);
-      T(p.w.p,0,0,p.s,{f:ff,w:wt,c:agora||p.w.e?(o.destaque||"#ffd23f"):(o.cor||"#fff"),shc:agora?(o.destaque||"#ffd23f"):"rgba(0,0,0,.7)",shb:agora?28:16});x.restore()}
+      if(o.caixa&&agora){x.fillStyle=o.destaque||"#ffd23f";rr(-p.L/2-p.s*.18,-p.s*.62,p.L+p.s*.36,p.s*1.24,p.s*.2);x.fill();T(p.w.p,0,0,p.s,{f:ff,w:wt,c:o.corCaixa||"#0b0f24",sh:false})}else T(p.w.p,0,0,p.s,{f:ff,w:wt,c:agora||p.w.e?(o.destaque||"#ffd23f"):(o.cor||"#fff"),shc:agora?(o.destaque||"#ffd23f"):"rgba(0,0,0,.7)",shb:agora?28:16});x.restore()}
       X+=p.L+esp}y+=h/2}}
 
 /* ===================== MOTION (acabamento de vídeo de editor) =====================
@@ -636,3 +637,8 @@ function trilhosTunel(t,s,X,Y,w,h,o={}){const v=o.vel||0,ps=o.passo||520,cor=o.c
   for(let i=i0;i<=i1;i++){const px=X+i*ps-s,py=Y+h*.16;const lg=x.createLinearGradient(px-bl,0,px+20,0);lg.addColorStop(0,"rgba(0,0,0,0)");lg.addColorStop(1,cor);x.fillStyle=lg;rr(px-bl,py-9,bl+28,18,9);x.fill();
     x.globalAlpha=.25;x.fillStyle=cor;x.beginPath();x.ellipse(px+10,py,90+bl*.3,50,0,0,TAU);x.fill();x.globalAlpha=1}
   x.restore()}
+
+/* bocaFala(t): o quanto a boca abre agora (0–1), seguindo as sílabas da palavra que a narração está dizendo.
+   O mascote (2D e 3D) mexe a boca sozinho quando o vídeo tem narração; use {fala:false} para ele ficar calado. */
+function bocaFala(t){const w=palavraEm(t);if(!w)return 0;const s=Math.max(1,(w.p.toLowerCase().match(/[aeiouáéíóúâêôãõày]+/g)||[]).length);
+  const u=(t-w.t0)/Math.max(.05,w.t1-w.t0);return Math.pow(Math.abs(Math.sin(Math.PI*s*u)),.7)*(.55+.45*Math.min(1,w.p.length/6))}

@@ -221,3 +221,25 @@ e detalhes pequenos de painel que ninguém lê mas que dão acabamento.
 ## Chamada para comentar
 Pedir comentário funciona ("comenta X"), mas só prometa o que alguém vai cumprir de verdade: ninguém responde DMs automaticamente.
 Pergunta aberta ("qual jogo te fez virar a noite?") é sempre honesta.
+
+## Mascote que fala + modelo "apresentador"
+
+- Com narração no vídeo, o mascote (2D e 3D) mexe a boca sozinho no ritmo das sílabas (`bocaFala(t)`); `{fala:false}` deixa calado.
+- `legendaFala(t,{caixa:true,destaque,corCaixa})`: a palavra dita ganha um marcador colorido atrás (estilo legenda de criador).
+- `modelos/apresentador.html`: tela dividida — em cima o assunto (claro, limpo, uma cena por frase da narração),
+  no meio a legenda com marcador, embaixo o mascote 3D apresentando (aponta quando a frase tem *ênfase*).
+  É um ponto de partida, não um formato obrigatório.
+
+## Ganchos, legendas e o que o Instagram empurra
+Resumo, com as nossas palavras, do pacote aberto "instagram-skills" (Sergey Bulaev, licença MIT). Informa, não obriga.
+- O Reel se decide nos primeiros 1–3 s: texto na tela + primeira frase já no assunto (nada de "olá, pessoal").
+  Quebra de padrão e pergunta aberta seguram; a promessa precisa ser paga até o fim, senão a pessoa pula e o algoritmo pune.
+- O que mais espalha: ENVIOS (mandar para um amigo) e SALVAMENTOS. Depois, comentários e tempo assistido. Curtida pesa pouco.
+  Pergunta útil antes de postar: alguém mandaria isso para um amigo específico, ou salvaria para ver depois?
+- Um número específico no gancho (947, R$ 13,39, 90%) vale mais que "barato" ou "muitos". Nunca inventar o número.
+- "Comenta SIM", "marca 3 amigos", "dá dois toques" são isca de engajamento: o Instagram rebaixa. Pergunta de verdade, sim.
+- Final que emenda no começo (o último quadro "volta" para o primeiro) aumenta quem assiste de novo.
+- Legenda: o que importa são os ~125 primeiros caracteres (antes do "mais"). 3 a 5 hashtags no fim, não 30 no topo.
+- Texto com "cara de IA": travessão em excesso, trio de adjetivos, "não é só X, é Y", "mergulhar", "no mundo de hoje",
+  vulnerabilidade fabricada e emojis em fila. Escreva como gente: frase curta, concreta, um detalhe real.
+- Responder os comentários na primeira hora ajuda (isso é com o dono; vale lembrar na resposta final).

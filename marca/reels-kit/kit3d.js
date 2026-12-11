@@ -96,7 +96,7 @@ export function mascote3d(P,o={}){const g=new THREE.Group(),raiz=new THREE.Group
   const api={grupo:raiz,corpo,
     aplica(t,p){const s=p.s||1;raiz.position.set(...(p.pos||[0,0,0]));raiz.scale.setScalar(s);raiz.rotation.y=p.giro||0;
       g.position.set(0,(p.pulo||0)*k,0);g.rotation.z=-(p.inclina||0);
-      const sq=(p.estica||1)*(1+.012*Math.sin(t*2.4));corpoG.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
+      const sq=(p.estica||1)*(1+.012*Math.sin(t*2.4))*(1+(p.fala!==false&&window.FALA?bocaFala(t)*.02:0));corpoG.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
       rostoMascote(fx,t,p);tex.needsUpdate=true;
       braco(0,-1,p.bE||{a1:.28,a2:.12});braco(1,1,p.bD||{a1:.28,a2:.12});pernas(p);
       const pe=(p.pernas==='sentado')?-2.45:-3.78;if(P.chao)P.chao.position.y=raiz.position.y+pe*s},

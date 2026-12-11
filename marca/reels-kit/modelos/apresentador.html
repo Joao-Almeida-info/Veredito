@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<script>/* FALA de mentira só para testar sem voz; num pedido com "voz" a fábrica põe a de verdade antes deste script */
+window.FALA=window.FALA||(()=>{const fr=["Sabia que a nota de um jogo... pode virar *raridade?*","São cinco: Comum, Incomum, Raro, Épico e *Lendário.*","E só *947* jogos chegam ao topo.","Descobre os teus no Veredito."];let t=.4;return fr.map(f=>{const ws=f.split(" "),d=ws.length*.34,o={t0:t,t1:t+d,texto:f.replace(/\*/g,""),personagem:"narrador",palavras:ws.map((w,i)=>({p:w.replace(/\*/g,""),e:w.includes("*"),t0:t+i*.34,t1:t+(i+1)*.34}))};t+=d+.5;return o})})();</script>
+<script src="lib.js"></script>
+<script>window.pronto=new Promise(r=>window._ok=r)</script>
+<script type="module">
+/* MODELO "APRESENTADOR" (tela dividida): em cima o assunto, animado; no meio a legenda karaokê com marcador;
+   embaixo o mascote 3D apresentando — a boca segue a narração sozinha. Copie e troque as cenas de cima (CENAS[i] = frase i). */
+import {palco3d,mascote3d} from './kit3d.js';
+const TOPO=1000,AZ="#2e6bf0";
+const P=palco3d({h:H-TOPO,fov:28,sombra:.3}),m=mascote3d(P);
+P.cam.position.set(0,.9,12.5);P.cam.lookAt(0,-.2,0);
+const CORES=[["Comum","#8a94a6"],["Incomum","#3fae5a"],["Raro","#2f7de1"],["Épico","#9b4dff"],["Lendário","#e0a100"]];
+const CENAS=[
+  (t,t0)=>{const u=back(prog(t,t0,.4));x.save();x.translate(W/2,500);x.scale(u,u);T("nota",0,-150,90,{w:800,c:"#5b6478",sh:false});T("→",0,-20,90,{w:800,c:"#5b6478",sh:false});T("raridade",0,110,130,{w:900,c:AZ,sh:false});x.restore()},
+  (t,t0)=>{CORES.forEach(([n,c],i)=>{const u=back(prog(t,t0+.35+i*.42,.35));if(u<=0)return;x.save();x.globalAlpha=cl(u,0,1);x.translate(W/2,190+i*150);x.scale(u,u);x.fillStyle="#fff";x.shadowColor="rgba(20,30,60,.12)";x.shadowBlur=24;rr(-330,-56,660,112,28);x.fill();x.shadowBlur=0;x.fillStyle=c;rr(-310,-36,72,72,18);x.fill();T(n,40,0,62,{w:800,c:"#1b2233",sh:false});x.restore()})},
+  (t,t0)=>{const u=EZ.sai(prog(t,t0,1.2));T(String(Math.round(947*u)),W/2,430,230,{w:900,c:"#e0a100",sh:false});T("de 6.886 jogos",W/2,600,64,{w:700,c:"#5b6478",sh:false,al:prog(t,t0+.5,.3)})},
+  (t,t0)=>{const u=back(prog(t,t0,.4));x.save();x.translate(W/2,480);x.scale(u,u);x.fillStyle="#fff";x.shadowColor="rgba(20,30,60,.14)";x.shadowBlur=30;rr(-420,-110,840,220,36);x.fill();x.shadowBlur=0;T("vereditogame.com.br",0,0,70,{w:800,c:AZ,sh:false});x.restore()}];
+window.render=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter="none";
+  // em cima: claro e limpo
+  x.fillStyle="#eef1f6";x.fillRect(0,0,W,TOPO);fundoPontos(0,"rgba(46,107,240,.07)",48,0);
+  const c=falaEm(t),i=c?c.i:0;(CENAS[i]||CENAS[CENAS.length-1])(t,c?c.f.t0:0);
+  // embaixo: o estúdio escuro com o mascote
+  const g=x.createLinearGradient(0,TOPO,0,H);g.addColorStop(0,"#0d1330");g.addColorStop(1,"#05070f");x.fillStyle=g;x.fillRect(0,TOPO,W,H-TOPO);
+  const ex=c&&c.f.palavras.some(w=>w.e&&t>=w.t0&&t<w.t1+.4);
+  m.pose(t,{pose:ex?"aponta":"parado",giro:Math.sin(t*.6)*.12,pos:[0,0,0],olhos:"normal",piscar:true});P.desenha(1,0,TOPO,W,H-TOPO);
+  legendaFala(t,{Y:TOPO+90,sz:58,caixa:true,destaque:"#c6ff3d",corCaixa:"#0b0f24",fica:.6})};
+document.fonts.ready.then(_ok);
+</script>
