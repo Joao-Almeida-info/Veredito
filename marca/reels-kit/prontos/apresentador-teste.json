@@ -1,0 +1,21 @@
+{
+ "nome": "apresentador-teste",
+ "segundos": 16,
+ "voz": "voz ok 13.41 de 16.0",
+ "som": {
+  "seed": 12,
+  "estilo": "lofi",
+  "bpm": 84,
+  "energia": 0.3,
+  "musica": [
+   [
+    0,
+    16
+   ]
+  ],
+  "efeitos": []
+ },
+ "status": "ok",
+ "erros": [],
+ "video": "https://vereditogame.com.br/marca/videos/veredito-auto-apresentador-teste.mp4"
+}
