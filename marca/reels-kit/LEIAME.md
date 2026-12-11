@@ -160,6 +160,10 @@ Só o que é obrigatório por motivo técnico ou legal:
   minuto no celular. Se a ideia pede ritmo rápido, use menos palavras por tela, não menos tempo.
 - Números sobre jogos (nota, preço, desconto, %) vêm do banco do Veredito, nunca inventados.
 - Sem pessoas reais, logos ou interfaces reconhecíveis de outras marcas, personagens protegidos ou músicas de terceiros.
+- **Tem que dar pra ver que é do Veredito** (pedido do dono, 11/12): todo vídeo mostra, dentro do próprio vídeo, pelo
+  menos UM ponto característico nosso. Qual e como é escolha sua: o mascote (quadradinho azul com check), o check azul,
+  a escala de raridade com as cores e nomes (Comum → Lendário), o nome "Veredito", o endereço do site, o Veredle, o selo
+  de Fundador... Pode ser discreto ou parte da ideia, mas tem que estar lá. Não precisa virar anúncio nem pedir nada.
 
 Nada mais é obrigatório: nem pedir comentário no final, nem o endereço do site no rodapé (ele pode aparecer do jeito
 que a ideia pedir, ou ficar só na legenda do post).
