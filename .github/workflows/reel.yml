@@ -37,4 +37,8 @@ jobs:
         run: |
           rm -rf marca/reels-kit/node_modules marca/reels-kit/package*.json
           git config user.name "Equipe Veredito"; git config user.email "vereditoequipe@gmail.com"
-          git add -A marca && git commit -m "Reel automático gravado" && git push || echo "nada para publicar"
+          git add -A marca
+          git commit -m "Reel automático gravado" || { echo "nada para publicar"; exit 0; }
+          # o main pode ter andado durante a gravação (que leva até ~40 min): junta e tenta de novo, sem perder o vídeo
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && exit 0; sleep $((i*5)); done
+          echo "não consegui publicar"; exit 1
