@@ -1763,7 +1763,7 @@ const SEED_T=[
 /* ---------- estado ---------- */
 const state={filt:{plat:"todas",sort:"recentes",rec:"todas"},limit:10,plim:30,
   rank:{gen:"todos",plat:"todas",faixa:"todas",idade:"todas",sort:"nota"},
-  promo:{plat:"todas",faixa:"todas",idade:"todas",sort:"desconto"},
+  promo:{plat:"todas",faixa:"todas",idade:"todas",rar:"todas",sort:"desconto"},
   faixa:{sel:"ate25",sort:"nota"},
   com:{cat:"todas",open:null},drafts:{}};
 const flags={min:false,lista:false,pt:false,dub:false,seg:false};
@@ -3923,12 +3923,12 @@ function viewPromo(){
     let d=g.deal;
     if(p.plat!=="todas"){const [c,o]=g.pt[p.plat];d={plat:p.plat,cur:c,orig:o,pct:Math.round((1-c/o)*100)}}
     return {g:g,d:d};
-  }).filter(x=>ageOk(x.g,p.idade)&&(p.faixa==="todas"||BM[p.faixa].f(x.d.cur))&&(!(flags.min&&STEAM.minOk)||x.g.min)&&(!flags.lista||WISH.has(x.g.id))&&ptOk(x.g));
+  }).filter(x=>ageOk(x.g,p.idade)&&(!p.rar||p.rar==="todas"||(ST[x.g.id]&&ST[x.g.id].nota!=null&&tier(ST[x.g.id].nota)===p.rar))&&(p.faixa==="todas"||BM[p.faixa].f(x.d.cur))&&(!(flags.min&&STEAM.minOk)||x.g.min)&&(!flags.lista||WISH.has(x.g.id))&&ptOk(x.g));
   list.sort((a,b)=>p.sort==="preco"?a.d.cur-b.d.cur:p.sort==="nota"?porConf(a.g,b.g):b.d.pct-a.d.pct);
   const bar=!ev?"":'<div class="bfbar"><b>'+(ev.k==="conta"?(ev.d===1?"Falta 1 dia":"Faltam "+ev.d+" dias")+" para a "+ev.nome:ev.k==="hoje"?ev.nome+": é hoje":ev.nome+": está rolando")+'</b><span class="meta">'+(ev.k==="rolando"?ev.sub+" Veja os descontos abaixo.":'Salve jogos na <a href="#lista">lista de desejos</a> e a gente avisa quando o preço baixar.')+'</span></div>';
   return DEMO+'<section class="hero"><h1>Promoções</h1><p>Ofertas da Steam, com o desconto, o preço antes e depois e a nota do jogo para você decidir se vale.</p><a class="more" href="#precos">Ver jogos por faixa de preço</a> <a class="more" href="#lista">Minha lista de desejos ('+wishN()+')</a></section>'+bar+
    classicosHtml()+'<div class="bar-f">'+storeBar("promo.plat",p.plat)+'<span class="grow"></span>'+
-   selBox("promo.faixa","Preço",FAIXA_OPTS,p.faixa)+selBox("promo.idade","Idade",AGE_OPTS,p.idade)+selBox("promo.sort","Ordenar",[["desconto","Maior desconto"],["preco","Menor preço"],["nota","Maior nota"]],p.sort)+
+   selBox("promo.rar","Raridade",[["todas","Todas"]].concat(["l","e","r","i","c"].map(k=>[k,RAR[k]])),p.rar||"todas")+selBox("promo.faixa","Preço",FAIXA_OPTS,p.faixa)+selBox("promo.idade","Idade",AGE_OPTS,p.idade)+selBox("promo.sort","Ordenar",[["desconto","Maior desconto"],["preco","Menor preço"],["nota","Maior nota"]],p.sort)+
    (STEAM.minOk?'<label class="chk"><input type="checkbox" data-a="flag" data-g="min"'+(flags.min?" checked":"")+'> Menor preço registrado</label>':"")+
    '<label class="chk"><input type="checkbox" data-a="flag" data-g="lista"'+(flags.lista?" checked":"")+'> Só minha lista ('+wishN()+')</label>'+ptFiltros()+'</div>'+
    (list.length?'<div class="deals">'+list.slice(0,state.plim).map(x=>dealCard(x.g,x.d)).join("")+'</div>'+moreBtn(list.length):'<div class="card empty">Nenhuma promoção com esses filtros.</div>');
