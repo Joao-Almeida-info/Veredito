@@ -16,6 +16,7 @@ Escreva aqui, com as suas palavras, o que os testes foram ensinando (e risque o 
 - 11/12 · Pulo nos 3 s alto em todos (66–81%); o menor dos recentes continua sendo o céu (68,5%) e os duelos (66,7%). Nenhum vídeo ainda passou de 7 s de tempo médio fora os anúncios da abertura.
 
 ## Recados do dono
+- 2026-12-12 · Cota de narração: pelo menos 3 vídeos por semana (segunda a domingo) com a voz do narrador; os outros, livre. Serve também para comparar narrado × sem voz (anote "narrado" ou "sem voz" na linha do vídeo).
 - 2026-12-11 · "O vídeo não recomenda o site, então não é propaganda" (sobre a garra): todo vídeo precisa mostrar que é nosso, com qualquer ponto característico do Veredito (regra na seção Liberdade do LEIAME).
 Opiniões de quem assiste aos testes. Não são regras, mas pesam: ele conhece o público.
 
