@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body><script src="lib.js"></script><script>
+// Vitrine do atletismo (12/12/2026): pista vista de cima, arquibancadas, corredor-capa, placar de estádio, cronômetro e foto de chegada.
+function render(t){const cam=-t*400;
+  pistaAtletismo(t,{n:4,x0:200,x1:880,cam,largada:1500,chegada:-2600,marcas:520,cores:["#A7B0BE","#3DA5FF","#B66BFF","#FFB020"]});
+  arquibancada(t,0,110,cam,{lado:-1});arquibancada(t,970,110,cam,{seed:5});
+  for(let i=0;i<4;i++)corredorCapa(t,"620",285+i*170,1200-i*40,130,cl(t/1.5,0,1),{bib:i+1,fase:i});
+  placarEstadio(t,60,60,960,330,(ix,iy,iw,ih)=>{T("RACING SANS ONE",ix+iw/2,iy+90,92,{f:"Racing Sans One",w:400,c:"#ffd34d",sh:false});cronometro(ix+iw/2,iy+210,t*1.23,120,{})});
+  if(t>3)fotoChegada(t,140,520,800,560,(w,h)=>{x.fillStyle="#c2553a";x.fillRect(0,0,w,h);T("TEKO 1º 2º",w/2,h/2,120,{f:"Teko",w:700,c:"#fff"})},{u:prog(t,3,.6),linhaY:280,rotulo:"FOTO DE CHEGADA"})}
+</script>

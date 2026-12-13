@@ -73,6 +73,8 @@ Tudo abaixo é opcional: ferramentas, não estilo. `modelos/amostra-do-kit.html`
 - `Rubik Mono One`: mono gorda de placar
 - `Cinzel`: inscrição romana em maiúsculas (atlas de estrelas, mapa antigo, troféu); variável, aceita `w` de 400 a 900
 - `Lilita One` (11/12): display gordinha e arredondada, cara de fliperama, brinquedo e placa de prêmio (só peso 400)
+- `Racing Sans One` (12/12): itálica de corrida, de pôster de automobilismo/atletismo (só peso 400)
+- `Teko` (12/12): condensada de placar e cronômetro, números altos e estreitos; variável, aceita `w` de 300 a 700 (em maiúsculas a letra tem ~0,62 do tamanho: use ≥ 80 para passar de 48 px)
 
 **Música** (`som.estilo`): `synthwave` (o antigo), `chiptune` (8-bit), `lofi` (piano e vinil), `trap` (808 e hi-hat), `funk`
 (tamborzão), `epico` (metais e tímpanos), `suspense` (drone e batimento), `piano`, `silencio` (só efeitos).
@@ -83,7 +85,7 @@ Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI
 `bossa` (bossa nova: violão de nylon dedilhado no baixo 1–3 e acordes sincopados, aro da caixa na clave, vassourinha e uma frase curta de piano; 128 bpm; combina com acordes de sétima, ex.: `[[50,[62,65,69,72]],[43,[59,62,65,69]],[48,[60,64,67,71]],[45,[61,64,67,70]]]`).
 Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sempre: dão déjà vu se usados toda vez).
 `metro` (11/12: trem à noite; o ritmo é o "ta-tac" do trilho, piano elétrico com trêmolo, sub macio, vassourinha nos contratempos e ronco de túnel; 92 bpm).
-**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Novos (10/12, 2ª leva): `obturador` (clique de câmera de filme), `pingo` (gota na água), `interruptor` (luz de parede), `gelo` (cubos tilintando), `vibra` (celular vibrando na mesa, 2 zumbidos), `derreter` (glissando molhado descendo). Novos (11/12, metrô): `chegada` (aviso de estação, 3 notas de vibrafone subindo), `portas` (porta pneumática abrindo/fechando), `freio` (chiado metálico do trem freando, ~1,8 s), `trilho` ("ta-tac" da roda na emenda do trilho). Novos (11/12, fliperama): `motor_garra` (zumbido de servo da garra andando/descendo, ~1,2 s), `ficha` (ficha caindo no moedeiro: tlim, rolamento e baque). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
+**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Novos (10/12, 2ª leva): `obturador` (clique de câmera de filme), `pingo` (gota na água), `interruptor` (luz de parede), `gelo` (cubos tilintando), `vibra` (celular vibrando na mesa, 2 zumbidos), `derreter` (glissando molhado descendo). Novos (11/12, metrô): `chegada` (aviso de estação, 3 notas de vibrafone subindo), `portas` (porta pneumática abrindo/fechando), `freio` (chiado metálico do trem freando, ~1,8 s), `trilho` ("ta-tac" da roda na emenda do trilho). Novos (11/12, fliperama): `motor_garra` (zumbido de servo da garra andando/descendo, ~1,2 s), `ficha` (ficha caindo no moedeiro: tlim, rolamento e baque). Novos (12/12, atletismo): `largada` (tiro de largada com eco do estádio), `torcida` (multidão de estádio que cresce e respira, com assobios; ~3 s). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
 
 **Câmera e efeitos** (`lib.js`, todos dependem só de `t`):
 - `camera({zoom, rot, dx, dy, cx, cy, skew}, () => { ...desenho... })`: zoom, giro e movimento.
@@ -126,6 +128,14 @@ Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sem
   piscam e carpete em perspectiva (o chão começa em y 1380); `maquinaGarra(t, X, Y, w, h, (ix,iy,iw,ih) => {interior}, {cor, luz, titulo, fTitulo, buraco:[x0,larg]})`
   gabinete de máquina de pelúcia com lâmpadas que correm, letreiro, vidro com reflexo, joystick e moedeiro (devolve o retângulo do interior);
   `garra(t, X, Ytrilho, Y, abre, {cor, metal, bal, s})` garra no cabo (abre 0 = fechada, 1 = aberta; `bal` = balanço); `ficha(X, Y, r, {rot, cor})` ficha inventada.
+
+- Atletismo (12/12; vitrine em `modelos/amostra-atletismo.html`): a pista corre de baixo para cima e usa o vertical como distância.
+  `pistaAtletismo(t, {n, x0, x1, cam, largada, chegada, marcas, cores, grama, pista, nums})` grama listrada, pista terracota com n raias,
+  números pintados, linha de largada e de chegada quadriculada (Y do mundo; a tela mostra Y − cam); `arquibancada(t, X, w, cam, {seed, lado, pula})`
+  faixa de torcida com flashes de câmera; `corredorCapa(t, appid, X, Y, w, vel, {bib, cor, fase})` capa "correndo" com balanço, rastro de velocidade e
+  número de peito; `placarEstadio(t, X, Y, w, h, (ix,iy,iw,ih) => {...}, {luz, moldura})` placar de estádio com lâmpadas que correm;
+  `cronometro(X, Y, segundos, tam, {casas, c})`; `fotoChegada(t, X, Y, w, h, (w,h) => {cena}, {u, linhaY, rotulo, marcas, rot})` a "foto de chegada":
+  o que for desenhado vira papel sépia com régua de tempo e linha vermelha (u revela de cima para baixo). Exemplo completo: o pedido `corrida-raridade`.
 
 **Animações, partículas, luz e transições** (`lib.js`; vitrine em `modelos/amostra-animacoes.html`):
 - Curvas de movimento `EZ`: `lin`, `sai`, `entra`, `suave`, `volta`, `elastico`, `quica`, `mola`, `degrau`; `prog(t, t0, dur)` dá 0..1.

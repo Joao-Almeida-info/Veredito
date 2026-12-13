@@ -693,3 +693,59 @@ function ficha(X,Y,r,o={}){x.save();x.translate(X,Y);if(o.rot)x.rotate(o.rot);co
   const g=x.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);g.addColorStop(0,"#fff2b0");g.addColorStop(1,c);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,TAU);x.fill();
   x.strokeStyle="rgba(120,80,10,.6)";x.lineWidth=r*.08;x.beginPath();x.arc(0,0,r*.78,0,TAU);x.stroke();x.fillStyle="rgba(120,80,10,.75)";x.beginPath();
   for(let i=0;i<10;i++){const an=-Math.PI/2+i*Math.PI/5,rr2=i%2?r*.22:r*.5;x.lineTo(Math.cos(an)*rr2,Math.sin(an)*rr2)}x.fill();x.restore()}
+
+/* ===================== KIT: ATLETISMO (12/12/2026) =====================
+   Pista de corrida vista de cima, correndo de baixo para cima (usa o vertical como distância).
+   Fontes novas: "Racing Sans One" (itálica de corrida, só 400) e "Teko" (condensada de placar/cronômetro, variável 300–700).
+   Mundo: Y em px "do mundo"; a tela mostra Y - cam. Tudo determinístico. */
+FONTES.push(["Racing Sans One","fontes/RacingSansOne.ttf"]);FONTES.push(["Teko","fontes/Teko.ttf"]);
+try{const fo=new FontFace("Racing Sans One","url(fontes/RacingSansOne.ttf)");document.fonts.add(fo);fo.load().catch(()=>{})}catch(e){}
+try{const fo=new FontFace("Teko","url(fontes/Teko.ttf)",{weight:"300 700"});document.fonts.add(fo);fo.load().catch(()=>{})}catch(e){}
+/* arquibancada: faixa vertical de torcida (cabeças coloridas, flashes de câmera piscando) entre X e X+w */
+function arquibancada(t,X,w,cam,o={}){const r0=o.seed||11,passo=34,lin=Math.ceil(w/passo);x.save();x.beginPath();x.rect(X,0,w,H);x.clip();
+  x.fillStyle=o.fundo||"#3a3f52";x.fillRect(X,0,w,H);const off=((cam%passo)+passo)%passo,j0=Math.floor(cam/passo);
+  for(let j=-1;j<H/passo+2;j++){const jj=j+j0;for(let i=0;i<lin;i++){const r=rnd(((jj*131+i*17+r0)%9973+9973)%9973+1);r();const cor=["#e9e3d5","#f2b134","#e05d5d","#4c7bd9","#2fb37d","#ffffff","#b98de0"][Math.floor(r()*7)];
+    const px=X+passo/2+i*passo+(r()-.5)*8,py=j*passo-off+passo/2+Math.sin(t*(4+r()*4)+r()*9)*(o.pula??3);x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.arc(px,py+5,12,0,TAU);x.fill();x.fillStyle=cor;x.beginPath();x.arc(px,py,11,0,TAU);x.fill();
+    if(r()<.06&&Math.floor(t*12+r()*50)%17===0){x.save();x.globalCompositeOperation="lighter";const g=x.createRadialGradient(px,py,0,px,py,46);g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(px-46,py-46,92,92);x.restore()}}}
+  const g=x.createLinearGradient(X,0,X+w,0);const l=o.lado||1;g.addColorStop(l>0?0:1,"rgba(0,0,0,0)");g.addColorStop(l>0?1:0,"rgba(0,0,0,.35)");x.fillStyle=g;x.fillRect(X,0,w,H);x.restore()}
+/* pistaAtletismo: grama, pista terracota com n raias entre x0 e x1, números pintados, linha de largada e de chegada (quadriculada).
+   o: {n, x0, x1, cam, largada, chegada, cores:[cor por raia (faixa fina na largada)], pista, grama, nums:true, marcas:metros entre traços} */
+function pistaAtletismo(t,o={}){const n=o.n||5,x0=o.x0??140,x1=o.x1??940,cam=o.cam||0,lw=(x1-x0)/n;
+  x.fillStyle=o.grama||"#3f9a4a";x.fillRect(0,0,W,H);const gs=90,go=((cam%(gs*2))+gs*2)%(gs*2);x.fillStyle="rgba(255,255,255,.06)";for(let y=-go;y<H;y+=gs*2)x.fillRect(0,y,W,gs);
+  x.fillStyle=o.pista||"#c2553a";x.fillRect(x0-24,0,x1-x0+48,H);
+  const r=rnd(5);x.fillStyle="rgba(0,0,0,.08)";for(let i=0;i<500;i++){const py=((r()*H*3-cam)%H+H)%H;x.fillRect(x0-24+r()*(x1-x0+48),py,3,3)}
+  x.strokeStyle="rgba(255,255,255,.92)";x.lineWidth=7;for(let i=0;i<=n;i++){const X=x0+i*lw;x.beginPath();x.moveTo(X,0);x.lineTo(X,H);x.stroke()}
+  const L=o.largada,C=o.chegada;
+  if(o.marcas){const m=o.marcas;x.fillStyle="rgba(255,255,255,.35)";for(let k=Math.floor((cam-200)/m);k<(cam+H+200)/m;k++){const ys=k*m-cam;if(L!=null&&k*m>L-20)continue;if(C!=null&&k*m<C+20)continue;for(let i=0;i<n;i++)x.fillRect(x0+i*lw+lw*.42,ys,lw*.16,5)}}
+  if(L!=null){const ys=L-cam;if(ys>-200&&ys<H+300){x.fillStyle="#fff";x.fillRect(x0,ys-6,x1-x0,12);
+    for(let i=0;i<n;i++){if(o.cores&&o.cores[i]){x.fillStyle=o.cores[i];x.fillRect(x0+i*lw+10,ys+14,lw-20,14)}
+      if(o.nums!==false){x.save();x.translate(x0+i*lw+lw/2,ys+120);x.globalAlpha=.85;T(String(i+1),0,0,110,{f:"Teko",w:600,c:"#fff",sh:false});x.restore()}}}}
+  if(C!=null){const ys=C-cam;if(ys>-80&&ys<H+80){const q=22;for(let k=0;k<3;k++)for(let X=x0,i=0;X<x1;X+=q,i++){x.fillStyle=(i+k)%2?"#111":"#fff";x.fillRect(X,ys-q*1.5+k*q,Math.min(q,x1-X),q)}}}}
+/* corredorCapa: capa do jogo "correndo" (balança, inclina, rastro de velocidade atrás/abaixo, número de peito opcional).
+   vel 0..1 controla o rastro e o balanço. o: {bib, cor, rot} */
+function corredorCapa(t,id,X,Y,w,vel,o={}){const h=w*1.5,b=Math.sin(t*22+(o.fase||0))*6*vel;
+  if(vel>.05){x.save();x.globalCompositeOperation="lighter";for(let i=0;i<5;i++){const lx=X-w*.36+i*w*.18,l=(60+((i*37)%50))*vel*2.2;const g=x.createLinearGradient(0,Y+h/2,0,Y+h/2+l);g.addColorStop(0,"rgba(255,255,255,"+(.35*vel)+")");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(lx-3,Y+h*.1,6,h*.4+l)}x.restore()}
+  x.save();x.fillStyle="rgba(0,0,0,.28)";x.beginPath();x.ellipse(X+14,Y+h*.52,w*.5,w*.12,0,0,TAU);x.fill();x.restore();
+  desCapa(id,X,Y+b,w,{rot:(o.rot||0)+Math.sin(t*11+(o.fase||0))*.035*vel,borda:o.cor,bw:o.bw||7});
+  if(o.bib!=null){x.save();x.translate(X,Y+b+h*.5-6);rr(-w*.26,-w*.17,w*.52,w*.34,8);x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=10;x.fill();x.shadowBlur=0;x.lineWidth=3;x.strokeStyle=o.cor||"#222";x.stroke();
+    T(String(o.bib),0,4,w*.3,{f:"Teko",w:700,c:"#111",sh:false});x.restore()}}
+/* cronometro: "9.58" no estilo placar. o: {c, f, w, casas, al, a} */
+function cronometro(X,Y,s,sz,o={}){const c=o.casas??2;const v=Math.max(0,s);T(v.toFixed(c).replace(".",o.sep||","),X,Y,sz,{f:o.f||"Teko",w:o.w||600,c:o.c||"#ffd34d",sh:false,a:o.a,al:o.al})}
+/* placarEstadio: painel escuro de estádio com borda de lâmpadas; fn(ix,iy,iw,ih) desenha o conteúdo. */
+function placarEstadio(t,X,Y,w,h,fn,o={}){x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=40;x.shadowOffsetY=16;rr(X,Y,w,h,18);x.fillStyle=o.moldura||"#1d2230";x.fill();x.restore();
+  const m=o.m||22;rr(X+m,Y+m,w-2*m,h-2*m,10);x.fillStyle=o.fundo||"#06080d";x.fill();
+  const np=Math.floor(w/44);for(let i=0;i<np;i++){const on=(Math.floor(t*8)+i)%4!==0;x.fillStyle=on?(o.luz||"#ffcf4a"):"#5a4a20";for(const yy of [Y+m/2,Y+h-m/2]){x.beginPath();x.arc(X+22+i*(w-44)/(np-1),yy,5,0,TAU);x.fill()}}
+  x.save();rr(X+m,Y+m,w-2*m,h-2*m,10);x.clip();fn(X+m,Y+m,w-2*m,h-2*m);
+  x.globalAlpha=.12;x.fillStyle="#000";for(let yy=Y+m;yy<Y+h-m;yy+=5)x.fillRect(X+m,yy,w-2*m,2);x.restore()}
+/* fotoChegada: a "foto de chegada" (photo finish) — o que fn() desenhar vira papel sépia com régua de tempo e a linha de chegada vermelha.
+   u 0..1 revela de cima para baixo como impressão; o: {linhaY (relativa ao quadro), rotulo, marcas:[{y, texto}]} */
+const _fc=document.createElement("canvas");
+function fotoChegada(t,X,Y,w,h,fn,o={}){_fc.width=w;_fc.height=h;const c=_fc.getContext("2d");c.clearRect(0,0,w,h);emOutroCanvas(c,()=>{fn(w,h)});
+  x.save();x.translate(X,Y);if(o.rot)x.rotate(o.rot);x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=40;x.shadowOffsetY=14;x.fillStyle="#efe4c8";x.fillRect(-22,-22,w+44,h+44+(o.rodape||70));x.shadowColor="transparent";
+  const u=o.u??1;x.save();x.beginPath();x.rect(0,0,w,h*cl(u,0,1));x.clip();x.filter="grayscale(1) sepia(.75) contrast(1.25) brightness(1.02)";x.drawImage(_fc,0,0);x.filter="none";
+  const r=rnd(3);x.globalAlpha=.18;for(let i=0;i<90;i++){x.fillStyle=r()<.5?"#3a2a14":"#fff6dd";x.fillRect(0,r()*h,w,1+r()*2)}x.globalAlpha=1;
+  x.fillStyle="rgba(40,26,10,.75)";for(let k=0;k<=20;k++){const xx=k*w/20;x.fillRect(xx,0,2,k%5?14:30)}
+  if(o.linhaY!=null){x.fillStyle="#d22b2b";x.fillRect(0,o.linhaY-3,w,6)}
+  if(o.marcas)for(const m of o.marcas){T(m.texto,w-16,m.y,m.tam||48,{f:"Teko",w:600,c:m.c||"#d22b2b",a:"right",sh:false})}
+  x.restore();if(u<1){const yy=h*u;x.fillStyle="rgba(255,255,255,.8)";x.fillRect(0,yy-2,w,4)}
+  if(o.rotulo)T(o.rotulo,w/2,h+22+(o.rodape||70)/2,o.tamRot||46,{f:"Special Elite",w:400,c:"#3a2a14",sh:false});x.restore()}

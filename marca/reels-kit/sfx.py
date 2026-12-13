@@ -165,3 +165,23 @@ def ficha(tr, g=.3, tom=1):  # ficha de fliperama caindo no moedeiro: tlim metá
     b = tr.tt(.15); bq = np.sin(2 * np.pi * 110 * tom * b) * np.exp(-b * 40); i = int(SR * .44); out[i:i + len(bq)] += bq[:len(out) - i] * .7
     return out * g
 SFX.update({"motor_garra": motor_garra, "ficha": ficha})
+
+# ---------- atletismo (12/12/2026) ----------
+def largada(tr, g=.45, tom=1):  # tiro de largada: estalo seco forte + eco do estádio batendo em 3 arquibancadas
+    out = np.zeros(int(SR * 1.4)); x = tr.tt(.08)
+    b = _hp(_ru(tr, .08), 1) * np.exp(-x * 70) * 1.2 + np.sin(2 * np.pi * 95 * tom * x) * np.exp(-x * 40) * .8
+    out[:len(b)] += b
+    for k, (dt, a) in enumerate(((.18, .35), (.37, .2), (.6, .1))):
+        e = _lp(b, int(2500 * tom)) * a; i = int(SR * dt); out[i:i + len(e)] += e[:len(out) - i]
+    return out / (np.max(np.abs(out)) + 1e-9) * g
+def torcida(tr, g=.3, tom=1, d=3.0):  # torcida de estádio: ruído de multidão (bandas de voz) que cresce e respira, com assobios
+    x = tr.tt(d); s = np.zeros(len(x))
+    for f0, a in ((350, 1), (700, .7), (1300, .4)):
+        n = _lp(_ru(tr, d), int(f0 * 1.6 * tom)) - _lp(_ru(tr, d), int(f0 * .6 * tom)) * .5
+        s += n * a * (1 + .25 * np.sin(2 * np.pi * (1.3 + f0 / 900) * x))
+    for k in range(3):
+        t0 = .3 + k * d / 3.5; w = tr.tt(.5); fs = np.linspace(1800, 2600, len(w)) * tom
+        ap = np.sin(2 * np.pi * np.cumsum(fs) / SR) * np.sin(np.linspace(0, np.pi, len(w))) * .25; i = int(SR * t0)
+        if i < len(s): s[i:i + len(ap)] += ap[:len(s) - i]
+    return s / (np.max(np.abs(s)) + 1e-9) * tr.env(len(x), min(.8, d * .3), min(.8, d * .3)) * g
+SFX.update({"largada": largada, "torcida": torcida})
