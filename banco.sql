@@ -4702,3 +4702,10 @@ ALTER TABLE public.reviews ADD CONSTRAINT reviews_clip_formato CHECK ((clip IS N
 -- 13/12/2026: canal de promoções no Telegram (migração telegram_promos). Função internal.telegram_promo(), crons
 -- veredito-telegram-almoco (12h13) e veredito-telegram-noite (19h13, horário da Bahia). O token do bot fica SÓ no Vault
 -- (segredo telegram_bot_token), nunca aqui. Para ligar: update internal.telegram_cfg set canal='@nomedocanal', ligado=true;
+
+-- 13/12/2026 (madrugada): promoção "na hora". Migrações promo_na_hora e telegram_promo_modo_ambiguo.
+--  * game_steam.promo_desde: marcada pelo gatilho marca_preco_alterado quando o desconto começa ou aumenta (nula sem desconto).
+--  * sync_steam_prices: até 1.500 jogos a cada 10 min (30 pedidos de 50). Prioridade 1: jogos SEM desconto com 500+ avaliações,
+--    lista de desejos ou top 300 (são os que podem ENTRAR em promoção); depois 300 em promoção; depois 300 mais antigos.
+--  * telegram_promo('agora') a cada 10 min (minuto 4): posta na hora jogo bom que entrou em promoção nas últimas 3 h
+--    (até 3 por rodada, 30 por dia). telegram_promo('destaque') às 12h13 e 19h13, se não postou nos últimos 90 min.

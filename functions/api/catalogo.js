@@ -3,7 +3,7 @@
 // A chave abaixo é a chave pública (publishable) do Supabase, a mesma que já está no index.html.
 const SB = "https://gtcvzpzerpzlengywrwf.supabase.co/rest/v1/";
 const KEY = "sb_publishable_D-y2kn5xR9uRhRRuk7hgVQ_2qycGEuV";
-const STEAM = "game_id,appid,name,dev,release_year,genres,cover_url,age_rating,age_notes,is_free,price_initial,price_final,discount_percent,positive,negative,prices_checked_at,ptbr";
+const STEAM = "game_id,appid,name,dev,release_year,genres,cover_url,age_rating,age_notes,is_free,price_initial,price_final,discount_percent,positive,negative,prices_checked_at,ptbr,promo_desde";
 const CONSOLE = "game_id,name,dev,release_year,genres,cover_url,cover_vertical,age_rating,age_notes,plataformas,pc_info";
 const PRECOS = "game_id,loja,edicao,price_cents,regular_cents,url,auto,updated_at";
 const IDADE = 6 * 3600;
@@ -35,7 +35,7 @@ async function montar() {
 export async function onRequest({ request, ctx }) {
   if (request.method !== "GET") return new Response("Método não aceito", { status: 405 });
   const cache = caches.default;
-  const chave = new Request(new URL("/api/catalogo?v=2", request.url).toString());
+  const chave = new Request(new URL("/api/catalogo?v=3", request.url).toString());
   let r = await cache.match(chave);
   if (!r) {
     let corpo;

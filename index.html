@@ -872,6 +872,7 @@ img,canvas,.cap{-webkit-user-select:none;user-select:none}
   background:color-mix(in srgb,#229ED9 14%,transparent);border:1px solid color-mix(in srgb,#229ED9 40%,transparent);color:var(--fg,inherit);text-decoration:none}
 .tg-siga svg{color:#229ED9;flex:none}.tg-siga span{display:flex;flex-direction:column;line-height:1.25;min-width:0}.tg-siga small{opacity:.75;font-size:12.5px}
 .tg-siga:hover{border-color:#229ED9}
+.novo-p{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:#fff;vertical-align:1px}
 .wl-h p .lk{font:inherit}
 .wl-bx{display:inline-block;padding:1px 7px;border-radius:6px;background:#FFC83D;color:#111214;font-weight:700;font-size:12px}
 .wl-h .wl-bx{font-size:inherit}
@@ -1641,7 +1642,7 @@ function applySteam(){
     g.cover=safeCover(r.cover_url);
     g.age=Object.prototype.hasOwnProperty.call(AGES,r.age_rating)?r.age_rating:null;
     g.ageNotes=Array.isArray(r.age_notes)?r.age_notes.slice(0,5).map(x=>String(x).slice(0,70)):[];
-    g.checked=r.prices_checked_at?Date.parse(r.prices_checked_at):0;
+    g.checked=r.prices_checked_at?Date.parse(r.prices_checked_at):0;g.mudou=r.promo_desde?Date.parse(r.promo_desde)||0:0;
     g.ptbr=r.ptbr===0||r.ptbr===1||r.ptbr===2?r.ptbr:null;
     g.pt={steam:[cur,orig]};
     g.plats=["steam"];g.low=cur;g.lowPlat="steam";
@@ -3910,7 +3911,7 @@ function dealCard(g,d){
   const s=ST[g.id],w=WISH.has(g.id);
   return '<article class="deal"><div class="dc">'+capDiv(g,"")+'</div>'+
    '<div class="deal-b"><button type="button" class="wish" data-a="wish" data-id="'+g.id+'" aria-pressed="'+w+'" aria-label="'+(w?"Remover da lista de desejos":"Salvar na lista de desejos")+'">'+bookmark+'</button><h3><a href="#jogo-'+g.id+'">'+esc(g.n)+'</a></h3>'+
-   '<div class="meta">'+PN[d.plat]+(g.ate!=null?" · "+endsTxt(g.ate):"")+'</div>'+
+   '<div class="meta">'+(d.plat==="steam"&&g.mudou&&Date.now()-g.mudou<864e5?'<span class="novo-p">Novo</span>':'')+PN[d.plat]+(g.ate!=null?" · "+endsTxt(g.ate):"")+'</div>'+
    '<div class="pr"><span class="off">−'+d.pct+'%</span><span class="price">'+money(d.cur)+'</span><span class="old">'+money(d.orig)+'</span></div>'+
    '<div class="badges">'+score(s.nota,"",1)+ageBadge(g)+ptHtml(g,1)+(g.min?'<span class="hist">Menor preço registrado</span>':"")+'</div></div></article>';
 }
@@ -3931,11 +3932,11 @@ function viewPromo(){
     if(p.plat!=="todas"){const [c,o]=g.pt[p.plat];d={plat:p.plat,cur:c,orig:o,pct:Math.round((1-c/o)*100)}}
     return {g:g,d:d};
   }).filter(x=>ageOk(x.g,p.idade)&&(!p.rar||p.rar==="todas"||(ST[x.g.id]&&ST[x.g.id].nota!=null&&tier(ST[x.g.id].nota)===p.rar))&&(p.faixa==="todas"||BM[p.faixa].f(x.d.cur))&&(!(flags.min&&STEAM.minOk)||x.g.min)&&(!flags.lista||WISH.has(x.g.id))&&ptOk(x.g));
-  list.sort((a,b)=>p.sort==="preco"?a.d.cur-b.d.cur:p.sort==="nota"?porConf(a.g,b.g):b.d.pct-a.d.pct);
+  list.sort((a,b)=>p.sort==="preco"?a.d.cur-b.d.cur:p.sort==="nota"?porConf(a.g,b.g):p.sort==="novas"?(b.g.mudou||0)-(a.g.mudou||0)||b.d.pct-a.d.pct:b.d.pct-a.d.pct);
   const bar=!ev?"":'<div class="bfbar"><b>'+(ev.k==="conta"?(ev.d===1?"Falta 1 dia":"Faltam "+ev.d+" dias")+" para a "+ev.nome:ev.k==="hoje"?ev.nome+": é hoje":ev.nome+": está rolando")+'</b><span class="meta">'+(ev.k==="rolando"?ev.sub+" Veja os descontos abaixo.":'Salve jogos na <a href="#lista">lista de desejos</a> e a gente avisa quando o preço baixar.')+'</span></div>';
   return DEMO+'<section class="hero"><h1>Promoções</h1><p>Ofertas da Steam, com o desconto, o preço antes e depois e a nota do jogo para você decidir se vale.</p><a class="more" href="#precos">Ver jogos por faixa de preço</a> <a class="more" href="#lista">Minha lista de desejos ('+wishN()+')</a><a class="tg-siga" href="https://t.me/vereditopromocoes" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg><span><strong>Siga as promoções no Telegram</strong><small>2 ofertas boas por dia, só jogo bem avaliado</small></span></a></section>'+bar+
    classicosHtml()+'<div class="bar-f">'+storeBar("promo.plat",p.plat)+'<span class="grow"></span>'+
-   selBox("promo.rar","Raridade",[["todas","Todas"]].concat(["l","e","r","i","c"].map(k=>[k,RAR[k]])),p.rar||"todas")+selBox("promo.faixa","Preço",FAIXA_OPTS,p.faixa)+selBox("promo.idade","Idade",AGE_OPTS,p.idade)+selBox("promo.sort","Ordenar",[["desconto","Maior desconto"],["preco","Menor preço"],["nota","Maior nota"]],p.sort)+
+   selBox("promo.rar","Raridade",[["todas","Todas"]].concat(["l","e","r","i","c"].map(k=>[k,RAR[k]])),p.rar||"todas")+selBox("promo.faixa","Preço",FAIXA_OPTS,p.faixa)+selBox("promo.idade","Idade",AGE_OPTS,p.idade)+selBox("promo.sort","Ordenar",[["desconto","Maior desconto"],["novas","Acabou de entrar"],["preco","Menor preço"],["nota","Maior nota"]],p.sort)+
    (STEAM.minOk?'<label class="chk"><input type="checkbox" data-a="flag" data-g="min"'+(flags.min?" checked":"")+'> Menor preço registrado</label>':"")+
    '<label class="chk"><input type="checkbox" data-a="flag" data-g="lista"'+(flags.lista?" checked":"")+'> Só minha lista ('+wishN()+')</label>'+ptFiltros()+'</div>'+
    (list.length?'<div class="deals">'+list.slice(0,state.plim).map(x=>dealCard(x.g,x.d)).join("")+'</div>'+moreBtn(list.length):'<div class="card empty">Nenhuma promoção com esses filtros.</div>');
@@ -4758,7 +4759,7 @@ async function loadShared(){
   }catch(e){srvOK=false}
   storLabel();rebuild();softRender();
 }
-const COLS_STEAM="game_id,appid,name,dev,release_year,genres,cover_url,age_rating,age_notes,is_free,price_initial,price_final,discount_percent,positive,negative,prices_checked_at,ptbr";
+const COLS_STEAM="game_id,appid,name,dev,release_year,genres,cover_url,age_rating,age_notes,is_free,price_initial,price_final,discount_percent,positive,negative,prices_checked_at,ptbr,promo_desde";
 async function catalogoCache(){
   if(!PATHMODE||typeof fetch!=="function")return null;
   try{const r=await fetch("/api/catalogo",{credentials:"omit"});if(!r.ok)return null;const j=await r.json();
