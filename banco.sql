@@ -4694,3 +4694,7 @@ revoke all on function internal.pedidos_steamspy(text,int,numeric,int) from publ
 --        order by prices_checked_at nulls first, game_id limit 200)
 --      union
 --      (select appid, game_id from cand order by prices_checked_at nulls first, game_id limit 300))
+
+-- 13/12/2026: clipe da resenha de mais redes (TikTok, Instagram, X, Facebook, Vimeo, Streamable, Dailymotion). Migração clip_mais_redes.
+ALTER TABLE public.reviews DROP CONSTRAINT IF EXISTS reviews_clip_formato;
+ALTER TABLE public.reviews ADD CONSTRAINT reviews_clip_formato CHECK ((clip IS NULL) OR (clip ~ '^(yt:[A-Za-z0-9_-]{11}:[0-9]{1,6}|tw:[A-Za-z0-9_-]{3,100}|md:[A-Za-z0-9_-]{3,64}|tk:[0-9]{15,22}|ig:[A-Za-z0-9_-]{5,40}|xt:[0-9]{5,22}|fb:[0-9]{5,22}|vm:[0-9]{5,12}|st:[A-Za-z0-9]{4,12}|dm:[A-Za-z0-9]{5,12})$'));

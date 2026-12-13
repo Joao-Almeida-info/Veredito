@@ -305,6 +305,9 @@ td.r,th.r{text-align:right}
 .clip-ini{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.clip-ini[hidden]{display:none}.clip-ini input{width:90px!important}
 #f-clip-m{display:block;margin-top:6px}#f-clip-m.ruim{color:#FF6B6B}
 .clip{margin:10px 0 4px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:560px}
+.clip.vert{aspect-ratio:9/16;max-width:320px}.clip.cr-ig.on{background:#fff}
+.cr-tk .clip-b{background:linear-gradient(160deg,#25F4EE33,#0b0d12 45%,#FE2C5533)}.cr-ig .clip-b{background:linear-gradient(160deg,#f58529aa,#8134af 55%,#515bd4)}
+.cr-xt .clip-b{background:linear-gradient(160deg,#2a2f3a,#000)}.cr-fb .clip-b{background:linear-gradient(160deg,#1877f2aa,#0b0d12)}
 .clip-b{position:relative;display:block;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(135deg,#1b1f2a,#0b0d12);color:#fff;font:inherit}
 .clip-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
 .clip-p{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);border:2px solid #fff;font-size:22px;padding-left:4px}
@@ -1369,7 +1372,7 @@ img,canvas,.cap{-webkit-user-select:none;user-select:none}
     </fieldset>
     <div class="fld"><label for="f-titulo">Título</label><input id="f-titulo" maxlength="80" placeholder="Resuma sua opinião em uma frase"></div>
     <div class="fld"><label for="f-texto">Sua resenha <small id="f-cnt">0 de 60 caracteres no mínimo</small></label><textarea id="f-texto" rows="6" maxlength="2000" placeholder="O que funciona, o que não funciona e para quem o jogo serve."></textarea></div>
-    <div class="fld"><label for="f-clip">Clipe de gameplay <small>opcional</small></label><input id="f-clip" type="url" inputmode="url" maxlength="300" placeholder="Cole o link do YouTube, Twitch ou Medal" autocomplete="off">
+    <div class="fld"><label for="f-clip">Clipe de gameplay <small>opcional</small></label><input id="f-clip" type="url" inputmode="url" maxlength="300" placeholder="Link do vídeo: YouTube, TikTok, Instagram, X, Twitch..." autocomplete="off">
       <div class="clip-ed" id="clip-ed" hidden>
         <div class="clip-pvw"><div class="clip-pv" id="clip-pv"></div><button type="button" class="clip-play" data-a="clip-play" aria-label="Tocar o trecho com som"><span aria-hidden="true">▶</span></button></div>
         <div class="clip-tl" id="clip-tl" role="slider" tabindex="0" aria-label="Trecho de 1 minuto do clipe" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="clip-tl-r"></div><div class="clip-win" id="clip-win"><i></i><i></i></div><div class="clip-ph" id="clip-ph"></div></div>
@@ -1851,7 +1854,7 @@ const BM={};BANDS.forEach(b=>BM[b.k]=b);
 function normRev(r,id){
   return {id:id,jogo:String(r.jogo||""),a:String(r.autor||"Anônimo").slice(0,30),pl:String(r.plat||""),n:clamp(Number(r.nota)||0,0,10),rec:!!r.rec,h:clamp(Number(r.horas)||0,0,20000),hs:clamp(Number(r.hs)||0,0,1000000),
     t:String(r.titulo||"").slice(0,80),x:String(r.texto||"").slice(0,2000),pr:(Array.isArray(r.pros)?r.pros:[]).slice(0,5).map(s=>String(s).slice(0,40)),
-    co:(Array.isArray(r.contras)?r.contras:[]).slice(0,5).map(s=>String(s).slice(0,40)),u:Math.max(0,(Number(r.uteis)||0)-(MEUS.has(id)?1:0)),nu:Math.max(0,(Number(r.nao_uteis)||0)-(MEUSN.has(id)?1:0)),ts:Number(r.ts)||Date.now(),ex:false,uid:r.uid||null,ed:Number(r.ed)||0,cl:/^(yt|tw|md):[A-Za-z0-9_:-]+$/.test(String(r.clip||""))?String(r.clip):""};
+    co:(Array.isArray(r.contras)?r.contras:[]).slice(0,5).map(s=>String(s).slice(0,40)),u:Math.max(0,(Number(r.uteis)||0)-(MEUS.has(id)?1:0)),nu:Math.max(0,(Number(r.nao_uteis)||0)-(MEUSN.has(id)?1:0)),ts:Number(r.ts)||Date.now(),ex:false,uid:r.uid||null,ed:Number(r.ed)||0,cl:/^[a-z]{2}:[A-Za-z0-9_:-]+$/.test(String(r.clip||""))?String(r.clip):""};
 }
 function rebuild(){
   const now=Date.now();
@@ -4504,12 +4507,34 @@ function clipLe(u,ini){u=String(u||"").trim();if(!u)return "";if(!/^https?:\/\//
     else if(h==="twitch.tv"){const k=x.pathname.match(/^\/[^/]+\/clip\/([^/?#]+)/);id=k&&k[1]}
     if(h==="clips.twitch.tv"||h==="twitch.tv")return id&&/^[A-Za-z0-9_-]{3,100}$/.test(id)?"tw:"+id:null;
     if(h==="medal.tv"){const k=x.pathname.match(/\/clips?\/([A-Za-z0-9_-]{3,64})/);return k?"md:"+k[1]:null}
+    const P=x.pathname,mt=(re,cod)=>{const k=P.match(re);return k?cod+":"+k[1]:null};
+    if(h==="tiktok.com")return mt(/\/video\/(\d{15,22})(?:[/?#]|$)/,"tk")||mt(/^\/(?:player\/v1|embed(?:\/v2)?)\/(\d{15,22})/,"tk");
+    if(h==="instagram.com"||h==="instagr.am")return mt(/^\/(?:[A-Za-z0-9_.]+\/)?(?:p|reels?|tv)\/([A-Za-z0-9_-]{5,40})/,"ig");
+    if(h==="x.com"||h==="twitter.com"||h==="mobile.twitter.com"||h==="mobile.x.com")return mt(/^\/[A-Za-z0-9_]{1,30}\/status(?:es)?\/(\d{5,22})/,"xt")||mt(/^\/i\/(?:web\/)?status\/(\d{5,22})/,"xt");
+    if(h==="facebook.com"||h==="web.facebook.com"){const v=x.searchParams.get("v");if(/^\d{5,22}$/.test(v||""))return "fb:"+v;return mt(/^\/(?:reel|watch\/live|[^/]+\/videos(?:\/[^/]+)?)\/(\d{5,22})/,"fb")||mt(/^\/videos\/(\d{5,22})/,"fb")}
+    if(h==="vimeo.com")return mt(/^\/(?:channels\/[^/]+\/|groups\/[^/]+\/videos\/)?(\d{5,12})(?:[/?#]|$)/,"vm");
+    if(h==="player.vimeo.com")return mt(/^\/video\/(\d{5,12})/,"vm");
+    if(h==="streamable.com")return mt(/^\/(?:[eos]\/)?([A-Za-z0-9]{4,12})(?:[/?#]|$)/,"st");
+    if(h==="dailymotion.com")return mt(/^\/(?:embed\/)?video\/([A-Za-z0-9]{5,12})/,"dm");
+    if(h==="dai.ly")return mt(/^\/([A-Za-z0-9]{5,12})/,"dm");
   }catch(e){}return null}
-function clipUrl(c){const p=String(c||"").split(":");if(p[0]==="yt")return "https://youtu.be/"+p[1]+(Number(p[2])?"?t="+p[2]:"");if(p[0]==="tw")return "https://clips.twitch.tv/"+p[1];if(p[0]==="md")return "https://medal.tv/clip/"+p[1];return ""}
+function clipUrl(c){const p=String(c||"").split(":");if(p[0]==="yt")return "https://youtu.be/"+p[1]+(Number(p[2])?"?t="+p[2]:"");if(p[0]==="tw")return "https://clips.twitch.tv/"+p[1];if(p[0]==="md")return "https://medal.tv/clip/"+p[1];const r=CLIP_REDES[p[0]];return r&&r.url?r.url(p[1]):""}
+/* redes novas: nome, se o vídeo é em pé, link pra abrir na rede e o player oficial embutido */
+const CLIP_REDES={
+  tk:{n:"TikTok",vert:1,url:i=>"https://www.tiktok.com/@/video/"+i,emb:i=>"https://www.tiktok.com/player/v1/"+i+"?autoplay=1&rel=0&music_info=1&description=1"},
+  ig:{n:"Instagram",vert:1,url:i=>"https://www.instagram.com/p/"+i+"/",emb:i=>"https://www.instagram.com/p/"+i+"/embed/"},
+  xt:{n:"X",vert:1,url:i=>"https://x.com/i/status/"+i,emb:i=>"https://platform.twitter.com/embed/Tweet.html?id="+i+"&theme=dark&dnt=true&lang=pt"},
+  fb:{n:"Facebook",url:i=>"https://www.facebook.com/watch/?v="+i,emb:i=>"https://www.facebook.com/plugins/video.php?href="+encodeURIComponent("https://www.facebook.com/watch/?v="+i)+"&show_text=false&autoplay=true"},
+  vm:{n:"Vimeo",url:i=>"https://vimeo.com/"+i,emb:i=>"https://player.vimeo.com/video/"+i+"?autoplay=1&dnt=1"},
+  st:{n:"Streamable",url:i=>"https://streamable.com/"+i,emb:i=>"https://streamable.com/e/"+i+"?autoplay=1"},
+  dm:{n:"Dailymotion",url:i=>"https://www.dailymotion.com/video/"+i,emb:i=>"https://www.dailymotion.com/embed/video/"+i+"?autoplay=1"}};
+const CLIP_REDES_TXT="YouTube, TikTok, Instagram, X, Facebook, Twitch, Vimeo, Streamable, Dailymotion ou Medal";
+function clipCurto(v){return /(^|\/\/)(vm|vt)\.tiktok\.com\//i.test(v)||/tiktok\.com\/t\//i.test(v)||/(^|\/\/)(fb\.watch|t\.co)\//i.test(v)||/facebook\.com\/share\//i.test(v)}
+const CLIP_CURTO_TXT="Esse é um link curto (de compartilhar). Abra o vídeo no navegador e copie o endereço completo da barra, por exemplo tiktok.com/@nome/video/... ou facebook.com/reel/...";
 function clipCampo(){const v=$("#f-clip")?$("#f-clip").value.trim():"",w=$("#f-clip-ini-w"),m=$("#f-clip-m");if(!w||!m)return;
   const c=v?clipLe(v):"";w.hidden=!(c&&c.indexOf("yt:")===0);
-  if(c===null){m.textContent="Esse link não serve. Use um vídeo do YouTube, um clipe da Twitch (clips.twitch.tv) ou um clipe do Medal.";m.classList.add("ruim")}
-  else{m.textContent=c?"✓ "+(c[0]==="y"?"YouTube: toca 1 minuto a partir do início escolhido.":c[0]==="t"?"Clipe da Twitch.":"Clipe do Medal."):"Só um trecho curto do jogo desta resenha. Clipe fora de contexto pode ser removido.";m.classList.remove("ruim")}
+  if(c===null){m.textContent=clipCurto(v)?CLIP_CURTO_TXT:"Esse link não serve. Cole o link de um vídeo do "+CLIP_REDES_TXT+".";m.classList.add("ruim")}
+  else{const rd=c&&CLIP_REDES[c.slice(0,2)];m.textContent=c?"✓ "+(c[0]==="y"?"YouTube: toca 1 minuto a partir do início escolhido.":rd?"Vídeo do "+rd.n+".":c[0]==="t"?"Clipe da Twitch.":"Clipe do Medal."):"Só um trecho curto do jogo desta resenha. Clipe fora de contexto pode ser removido.";m.classList.remove("ruim")}
   if(c&&c[0]==="y"&&!$("#f-clip-ini").value){const s=Number(c.split(":")[2]);if(s)$("#f-clip-ini").value=clipFmt(s)}
   clipEd(c&&c[0]==="y"?c:"");clipToca(false);
   const pv=$("#clip-prev");if(pv){const o=c&&c[0]!=="y";const k=o?c:"";if(pv.dataset.c!==k){pv.dataset.c=k;pv.innerHTML=o?clipHtml(c):""}pv.hidden=!o}}
@@ -4564,13 +4589,15 @@ addEventListener("message",e=>{if(!/youtube-nocookie\.com$/.test(String(e.origin
   if(!d||!d.info||d.info.playerState!==0)return;
   document.querySelectorAll(".clip.on iframe").forEach(f=>{if(f.contentWindow!==e.source)return;const w=f.closest(".clip"),b=w.dataset.c;if(b&&!w.closest("#clip-top")){const n=document.createElement("div");n.innerHTML=clipHtml(b);w.replaceWith(n.firstChild)}})});
 setInterval(()=>{document.querySelectorAll(".clip.on iframe").forEach(f=>{if(f.dataset.ok)return;try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"https://www.youtube-nocookie.com")}catch(x){}})},1000);
-function clipHtml(c){if(!c||!/^(yt|tw|md):/.test(c))return "";const p=c.split(":"),t=p[0],rot=t==="yt"?"YouTube":t==="tw"?"Twitch":"Medal",ini=Number(p[2])||0;
-  return '<div class="clip"><button type="button" class="clip-b" data-a="clip" data-c="'+esc(c)+'" aria-label="Ver clipe de gameplay ('+rot+')">'+
+function clipHtml(c){if(!c||!/^[a-z]{2}:/.test(c))return "";const p=c.split(":"),t=p[0],rd=CLIP_REDES[t];if(!rd&&!/^(yt|tw|md)$/.test(t))return "";
+  const rot=rd?rd.n:t==="yt"?"YouTube":t==="tw"?"Twitch":"Medal",ini=Number(p[2])||0;
+  return '<div class="clip'+(rd&&rd.vert?' vert':'')+' cr-'+t+'"><button type="button" class="clip-b" data-a="clip" data-c="'+esc(c)+'" aria-label="Ver clipe de gameplay ('+rot+')">'+
     (t==="yt"?'<img src="https://i.ytimg.com/vi/'+esc(p[1])+'/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+
     '<span class="clip-p" aria-hidden="true">▶</span><span class="clip-l">Clipe de gameplay · '+rot+(t==="yt"?' · 1 min'+(ini?' a partir de '+clipFmt(ini):''):'')+'</span></button></div>'}
 function clipAbre(b){const c=b.dataset.c,p=c.split(":"),t=p[0],ini=Number(p[2])||0,host=location.hostname||"vereditogame.com.br";
   const src=t==="yt"?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(p[1])+"?autoplay=1&rel=0&playsinline=1&start="+ini+"&end="+(ini+60)
     :t==="tw"?"https://clips.twitch.tv/embed?clip="+encodeURIComponent(p[1])+"&parent="+encodeURIComponent(host)+"&autoplay=true"
+    :CLIP_REDES[t]?CLIP_REDES[t].emb(encodeURIComponent(p[1]))
     :"https://medal.tv/clip/"+encodeURIComponent(p[1])+"?autoplay=1&loop=0";
   const yx=t==="yt"?"&enablejsapi=1&iv_load_policy=3&modestbranding=1"+(location.origin&&location.origin!=="null"?"&origin="+encodeURIComponent(location.origin):""):"";
   const w=b.closest(".clip");if(!w)return;w.classList.add("on");w.dataset.c=c;
@@ -4585,7 +4612,7 @@ async function submitReview(e){
   if(texto.length<60)return show("Sua resenha precisa de pelo menos 60 caracteres. Faltam "+(60-texto.length)+".");
   const split=v=>v.split(",").map(s=>s.trim()).filter(Boolean).slice(0,5);
   const clip=clipLe($("#f-clip").value,$("#f-clip-ini-w").hidden?null:$("#f-clip-ini").value);
-  if(clip===null)return show("O link do clipe não serve. Use um vídeo do YouTube, um clipe da Twitch (clips.twitch.tv) ou um clipe do Medal, ou deixe em branco.");
+  if(clip===null)return show(clipCurto($("#f-clip").value)?CLIP_CURTO_TXT+" Ou deixe em branco.":"O link do clipe não serve. Cole o link de um vídeo do "+CLIP_REDES_TXT+", ou deixe em branco.");
   const obj={clip:clip||null,jogo:jogo,plat:$("#f-plat").value,nota:Number($("#f-nota").value),rec:rec.value==="1",horas:Number($("#f-horas").value)||0,
     titulo:titulo,texto:texto,pros:split($("#f-pros").value),contras:split($("#f-contras").value),ts:Date.now(),editar:EDITANDO};
   const btn=e.submitter;if(btn)btn.disabled=true;
