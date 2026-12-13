@@ -1,0 +1,15 @@
+{
+ "nome": "fundadores-012-013",
+ "segundos": 2,
+ "quadros": [
+  0.5,
+  1.5
+ ],
+ "soQuadros": true,
+ "status": "ok",
+ "erros": [],
+ "imagens": [
+  "marca/reels-kit/prontos/fundadores-012-013-0.png",
+  "marca/reels-kit/prontos/fundadores-012-013-1.png"
+ ]
+}
