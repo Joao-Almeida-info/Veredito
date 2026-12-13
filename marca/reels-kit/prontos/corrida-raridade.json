@@ -1,0 +1,129 @@
+{
+ "nome": "corrida-raridade",
+ "segundos": 21.3,
+ "capas": [
+  "730",
+  "620",
+  [
+   "578080",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/36a1a274b3a7870e475ea1e110e58db8a0803c41/library_600x900.jpg"
+  ],
+  "413150",
+  "1245620"
+ ],
+ "som": {
+  "seed": 63,
+  "estilo": "funk",
+  "energia": 0.6,
+  "musica": [
+   [
+    3.1,
+    21.3
+   ]
+  ],
+  "efeitos": [
+   [
+    "torcida",
+    0,
+    0.22
+   ],
+   [
+    "coracao",
+    1,
+    0.3
+   ],
+   [
+    "coracao",
+    1.9,
+    0.3
+   ],
+   [
+    "coracao",
+    2.7,
+    0.32
+   ],
+   [
+    "largada",
+    3.1,
+    0.5
+   ],
+   [
+    "torcida",
+    3.2,
+    0.3
+   ],
+   [
+    "bloop",
+    4.05,
+    0.22,
+    0.7
+   ],
+   [
+    "torcida",
+    6.2,
+    0.3,
+    1.05
+   ],
+   [
+    "torcida",
+    7.6,
+    0.38,
+    1.1
+   ],
+   [
+    "obturador",
+    9.11,
+    0.45
+   ],
+   [
+    "papel",
+    9.26,
+    0.22
+   ],
+   [
+    "whoosh",
+    13,
+    0.5,
+    0.3
+   ],
+   [
+    "moeda",
+    13.3,
+    0.22,
+    1.3
+   ],
+   [
+    "moeda",
+    13.8,
+    0.22,
+    1.2
+   ],
+   [
+    "moeda",
+    14.3,
+    0.22,
+    1.1
+   ],
+   [
+    "moeda",
+    14.8,
+    0.22,
+    1
+   ],
+   [
+    "moeda",
+    15.3,
+    0.22,
+    0.9
+   ],
+   [
+    "acerto",
+    17.2,
+    0.3
+   ]
+  ]
+ },
+ "status": "ok",
+ "erros": [],
+ "video": "https://vereditogame.com.br/marca/videos/veredito-auto-corrida-raridade.mp4"
+}
