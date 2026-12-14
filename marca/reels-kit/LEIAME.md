@@ -85,7 +85,7 @@ Também: `bpm`, `energia` (0 a 1), `acordes` (4 pares `[baixo, [notas]]` em MIDI
 `bossa` (bossa nova: violão de nylon dedilhado no baixo 1–3 e acordes sincopados, aro da caixa na clave, vassourinha e uma frase curta de piano; 128 bpm; combina com acordes de sétima, ex.: `[[50,[62,65,69,72]],[43,[59,62,65,69]],[48,[60,64,67,71]],[45,[61,64,67,70]]]`).
 Efeitos clássicos: impact, whoosh, pop, ding, tick, riser, sino, pad (os de sempre: dão déjà vu se usados toda vez).
 `metro` (11/12: trem à noite; o ritmo é o "ta-tac" do trilho, piano elétrico com trêmolo, sub macio, vassourinha nos contratempos e ronco de túnel; 92 bpm).
-**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Novos (10/12, 2ª leva): `obturador` (clique de câmera de filme), `pingo` (gota na água), `interruptor` (luz de parede), `gelo` (cubos tilintando), `vibra` (celular vibrando na mesa, 2 zumbidos), `derreter` (glissando molhado descendo). Novos (11/12, metrô): `chegada` (aviso de estação, 3 notas de vibrafone subindo), `portas` (porta pneumática abrindo/fechando), `freio` (chiado metálico do trem freando, ~1,8 s), `trilho` ("ta-tac" da roda na emenda do trilho). Novos (11/12, fliperama): `motor_garra` (zumbido de servo da garra andando/descendo, ~1,2 s), `ficha` (ficha caindo no moedeiro: tlim, rolamento e baque). Novos (12/12, atletismo): `largada` (tiro de largada com eco do estádio), `torcida` (multidão de estádio que cresce e respira, com assobios; ~3 s). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
+**Biblioteca de efeitos (`sfx.py`)**, cada um como `["nome", tempo, volume, tom, pan]` (tom 0,5 = mais grave, 2 = mais agudo; pan -1 a 1): `laser`, `moeda`, `vidro`, `gongo`, `sonar`, `estalo`, `carimbo`, `digital`, `sinos_vento`, `taiko`, `explosao`, `vento`, `coracao`, `zip`, `bloop`, `queda`, `subida`, `erro`, `acerto`, `tique_taque`, `caixa_registradora`, `papel`, `agua`. Novos (10/12): `fole` (um "fom!" de sanfona em acorde maior; `tom` 1,26 = terça acima, 0,5 = grave e triste), `sacola` (sacola plástica amassando), `porta_aco` (porta de enrolar descendo, chacoalha e bate no chão; ~1,3 s). Novos (10/12, 2ª leva): `obturador` (clique de câmera de filme), `pingo` (gota na água), `interruptor` (luz de parede), `gelo` (cubos tilintando), `vibra` (celular vibrando na mesa, 2 zumbidos), `derreter` (glissando molhado descendo). Novos (11/12, metrô): `chegada` (aviso de estação, 3 notas de vibrafone subindo), `portas` (porta pneumática abrindo/fechando), `freio` (chiado metálico do trem freando, ~1,8 s), `trilho` ("ta-tac" da roda na emenda do trilho). Novos (11/12, fliperama): `motor_garra` (zumbido de servo da garra andando/descendo, ~1,2 s), `ficha` (ficha caindo no moedeiro: tlim, rolamento e baque). Novos (12/12, atletismo): `largada` (tiro de largada com eco do estádio), `torcida` (multidão de estádio que cresce e respira, com assobios; ~3 s). Novos (14/12, aeroporto): `flap` (letreiro split-flap girando: rajada de "tec-tec" que desacelera e para num "tac", ~1,4 s; ponha o início 1,4 s antes da última plaquinha parar), `aviso_aeroporto` ("plim-plom" de aviso, duas notas de sino). Varie efeitos e tom de vídeo para vídeo; um efeito novo também conta como ampliação do kit.
 
 **Câmera e efeitos** (`lib.js`, todos dependem só de `t`):
 - `camera({zoom, rot, dx, dy, cx, cy, skew}, () => { ...desenho... })`: zoom, giro e movimento.
@@ -190,6 +190,13 @@ semana e outra. Ele informa, mas nunca obriga: aprender com os testes também é
 Para posts de imagem ou cartões, adicione `"quadros":[0.5,1.5,...]` (tempos de `render(t)`) e `"soQuadros":true`
 (sem vídeo). Saem PNGs 1080×1920 em `prontos/<nome>-<i>.png`.
 
+## Painel de letreiro (split-flap, 14/12)
+`painelFlap(t,{texto,n,w,h,gap,X,Y,t0,t1,f,tam,c,cAntes,seed,branco})` desenha uma fileira de plaquinhas de aeroporto: de `t0` a `t1`
+as letras giram (uma virada a cada 0,055 s, com a metade de cima dobrando por cima da de baixo) e cada plaquinha para no seu caractere
+em `t1 + i*0,06` (dominó); devolve o tempo da última parada. `cAntes` = cor enquanto gira, `c` = cor depois de parar (ex.: a cor da
+raridade). `flapCelula(X,Y,w,h,atual,anterior,u,o)` é uma plaquinha só. Letras com acento (Á, É, Ç…), números, % e ? estão no rolo.
+Vitrine: `modelos/amostra-painel.html` (o reel painel-raridade). Som que combina: `flap` e `aviso_aeroporto`.
+
 ## Mascote (lib.js)
 
 `mascote(t,{X,Y,s,pose})` desenha o quadradinho azul do Veredito. 15 poses prontas em `MASC_POSES`
@@ -278,6 +285,10 @@ Antes de agendar, dê ao vídeo uma NOTA DE GANCHO de 0 a 100 olhando só os pri
 3. Promessa ou pergunta que só se resolve se a pessoa ficar (curiosidade aberta).
 4. Algo concreto e específico: um número real, um jogo conhecido, um preço.
 5. A primeira frase da narração (se houver) entra no assunto direto, sem "olá" nem apresentação.
+Ajuste 14/12 (garra levou 80 e pulou 68,6%, igual aos vídeos sem nota): o critério 3 só passa de 10 se a promessa for um
+DESAFIO para quem assiste (chutar, escolher, adivinhar antes de algo acontecer), como nos dois únicos vídeos abaixo de 50%
+("só pode um", "só 100"); pergunta deixada para o fim não conta. O critério 1 perde metade se o 1º quadro for escuro ou quase
+vazio (vira-noite, 81–85%). Pouca amostra ainda: rever quando houver 5 vídeos com nota e resultado.
 Anote no caderno: nota de gancho, o critério mais fraco e o que você mudaria. Depois que o vídeo sair, compare com o real
 (Instagram: % que pulou, IGRE30, e tempo médio, IGRE24). Quando a nota e o real discordarem, AJUSTE os critérios e os pesos
 aqui nesta seção (com a data e o motivo). Com o tempo a régua fica calibrada para a NOSSA audiência.
