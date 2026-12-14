@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><script src="lib.js"></script><script>
+const J=[{id:"945360",n:"Among Us",r:"RARO",p:"92,0%",c:"#5AA9FF"},
+ {id:"381210",n:"Dead by Daylight",r:"INCOMUM",p:"78,4%",c:"#6BD88A"},
+ {id:"739630",n:"Phasmophobia",r:"ÉPICO",p:"94,3%",c:"#B98CFF"},
+ {id:"550",n:"Left 4 Dead 2",r:"LENDÁRIO",p:"97,5%",c:"#FFB547"}];
+const S=[{a:0,s:4.3},{a:7.9,s:10.3},{a:12.9,s:15.0},{a:17.4,s:22.9}],FIM=25.6,AMB="#FFC83D";
+window.pronto=precarrega(J.map(j=>j.id));
+function cena(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i].a)k=i;return k}
+function fundoTerminal(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0a1022");g.addColorStop(.6,"#060912");g.addColorStop(1,"#020306");x.fillStyle=g;x.fillRect(0,0,W,H);
+  // luzes do teto em perspectiva
+  x.save();x.globalCompositeOperation="lighter";for(let i=0;i<7;i++){const y=40+i*i*9,a=.10-i*.012,ww=900-i*90;x.fillStyle="rgba(150,190,255,"+a+")";x.fillRect(W/2-ww/2,y,ww,6)}
+  // reflexo no piso
+  const r=x.createLinearGradient(0,1500,0,H);r.addColorStop(0,"rgba(255,200,61,.06)");r.addColorStop(1,"rgba(255,200,61,0)");x.fillStyle=r;x.fillRect(0,1500,W,420);x.restore();
+  // moldura do painel
+  x.save();x.fillStyle="#0c0e13";rr(28,150,W-56,1372,26);x.fill();x.strokeStyle="#2a2e37";x.lineWidth=6;x.stroke();
+  x.fillStyle="#3a3f4a";for(const [px,py] of [[52,174],[W-52,174],[52,1498],[W-52,1498]]){x.beginPath();x.arc(px,py,7,0,TAU);x.fill()}x.restore()}
+function cabecalho(t,k,fim){
+  // selo do Veredito: quadradinho azul com check
+  x.save();x.fillStyle="#2E6BFF";rr(70,190,74,74,16);x.fill();x.strokeStyle="#fff";x.lineWidth=9;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(88,228);x.lineTo(103,243);x.lineTo(127,211);x.stroke();x.restore();
+  T("PARTIDAS",166,229,64,{f:"Anton",w:400,c:AMB,a:"left"});
+  T("VEREDITO",W-70,229,52,{f:"Anton",w:400,c:"#ffffff",a:"right"});
+  x.save();x.fillStyle="#2a2e37";x.fillRect(60,290,W-120,4);x.restore();
+  if(!fim){T("CHUTA ANTES DE VIRAR",W/2,358,74,{f:"Anton",w:400,c:"#ffffff"});}
+}
+function capaFlip(t,k){const s0=S[k].a,u=k>0?cl((t-s0)/.36,0,1):1,ant=k>0?J[k-1]:null;
+  let id=J[k].id,sy=1;if(k>0&&u<1){if(u<.5){id=ant.id;sy=1-u*2}else sy=(u-.5)*2}
+  const cw=420,ch=630,cx=W/2,top=410;
+  const fim=t>=S[k].s+.5;if(fim){const al=cl((t-S[k].s-.5)/.4,0,1)*.55;x.save();x.globalCompositeOperation="lighter";const g=x.createRadialGradient(cx,top+ch/2,60,cx,top+ch/2,520);g.addColorStop(0,hexA(J[k].c,al));g.addColorStop(1,hexA(J[k].c,0));x.fillStyle=g;x.fillRect(0,top-200,W,ch+400);x.restore()}
+  x.save();x.translate(cx,top+ch/2);x.scale(1,Math.max(.001,sy));
+  x.fillStyle="#1b1e25";rr(-cw/2-8,-ch/2-8,cw+16,ch+16,18);x.fill();
+  desCapa(id,0,0,cw,{});
+  if(sy<1){x.fillStyle="rgba(0,0,0,"+(.6*(1-sy))+")";x.fillRect(-cw/2,-ch/2,cw,ch)}
+  x.restore()}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return "rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"}
+function render(t){fundoTerminal(t);const fim=t>=FIM;
+  if(!fim){const k=cena(t),j=J[k],sc=S[k];
+    cabecalho(t,k,false);
+    T("VOO "+(k+1)+" DE 4",W/2,1472,48,{f:"Anton",w:400,c:"#8a90a0"});
+    capaFlip(t,k);
+    const nome=t>=sc.a+.18||k===0?j.n:J[k-1].n;
+    T(nome,W/2,1100,62,{f:"I",w:700,c:"#ffffff"});
+    T("DESTINO",W/2,1168,48,{f:"Anton",w:400,c:"#8a90a0"});
+    painelFlap(t,{texto:j.r,n:8,w:112,h:150,gap:10,X:W/2,Y:1200,t0:sc.a,t1:sc.s,f:"Anton",tam:112,c:j.c,cAntes:AMB,seed:11+k*7,branco:""});
+    const up=cl((t-sc.s-.45)/.3,0,1);
+    if(up>0){x.save();x.globalAlpha=up;const s=.8+.2*back(up);x.translate(W/2,1390);x.scale(s,s);T(j.p+" RECOMENDAM",0,0,60,{f:"Anton",w:400,c:j.c});x.restore()}
+  } else {
+    cabecalho(t,0,true);
+    for(let i=0;i<4;i++){const j=J[i],y=322+i*232,a=cl((t-FIM-i*.12)/.35,0,1),ox=(1-eo(a))*-80;x.save();x.globalAlpha=a;
+      x.fillStyle="#15181f";rr(60+ox,y-10,W-120,216,18);x.fill();
+      desCapa(j.id,140+ox,y+98,124,{});
+      T(j.n,236+ox,y+38,52,{f:"I",w:700,c:"#ffffff",a:"left"});
+      painelFlap(t,{texto:j.r,n:8,w:66,h:96,gap:6,X:236+ox+(8*66+42)/2,Y:y+88,t0:FIM+i*.15,t1:FIM+.45+i*.15,f:"Anton",tam:74,c:j.c,cAntes:AMB,seed:31+i*5});
+      T(j.p.replace(",0",""),W-80+ox,y+138,56,{f:"Anton",w:400,c:j.c,a:"right"});
+      x.restore()}
+    const u=cl((t-FIM-.9)/.4,0,1);
+    if(u>0){x.save();x.globalAlpha=u;T("E O SEU JOGO,",W/2,1318,80,{f:"Anton",w:400,c:"#ffffff"});T("VOA PRA ONDE?",W/2,1408,80,{f:"Anton",w:400,c:AMB});x.restore()}
+    const m=cl((t-FIM-1.6)/.4,0,1);if(m>0)T("vereditogame.com.br",W/2,1492,48,{f:"M",w:700,c:"rgba(255,255,255,"+(.85*m)+")"});
+  }
+  // mascote no canto, de olho no painel
+  mascote(t,{X:W-120,Y:1700,s:.55,pose:fim?"aponta":(t%8<4?"pensa":"parado")});
+  vinheta(.5);
+}
+</script>

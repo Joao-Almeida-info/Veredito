@@ -749,3 +749,39 @@ function fotoChegada(t,X,Y,w,h,fn,o={}){_fc.width=w;_fc.height=h;const c=_fc.get
   if(o.marcas)for(const m of o.marcas){T(m.texto,w-16,m.y,m.tam||48,{f:"Teko",w:600,c:m.c||"#d22b2b",a:"right",sh:false})}
   x.restore();if(u<1){const yy=h*u;x.fillStyle="rgba(255,255,255,.8)";x.fillRect(0,yy-2,w,4)}
   if(o.rotulo)T(o.rotulo,w/2,h+22+(o.rodape||70)/2,o.tamRot||46,{f:"Special Elite",w:400,c:"#3a2a14",sh:false});x.restore()}
+
+/* ---------- painel de letreiro (split-flap, 14/12/2026) ----------
+   flapCelula(X,Y,w,h,atual,anterior,u,o): uma plaquinha de aeroporto/estação. u (0..1) = quanto da virada já
+   aconteceu (a metade de cima da letra velha dobra para baixo e revela a nova). o = {f, c (cor da letra), fundo, tam}.
+   painelFlap(t,{X,Y,texto,t0,t1,n,w,h,gap,f,c,cAntes,seed,passo,branco}): uma fileira de n plaquinhas centrada em X.
+   Antes de t0 mostra `branco` (padrão: vazio); de t0 a t1 as letras giram (uma virada a cada `passo` s, padrão 0,055);
+   cada plaquinha para no seu caractere em t1 + i*0,06 (efeito dominó da esquerda para a direita). Devolve o tempo em
+   que a última plaquinha parou (para sincronizar o som `flap`). Tudo depende só de t. */
+const FLAP_SET=" ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÂÊÔÃÇ0123456789%?";
+function flapCelula(X,Y,w,h,atual,anterior,u,o={}){const r=Math.max(4,w*.08),tam=o.tam||h*.74,f=o.f||"Anton",cor=o.c||"#FFC83D",fd=o.fundo||"#16181d";
+  const letra=(ch,meia,sy)=>{x.save();x.beginPath();x.rect(X,meia==="cima"?Y:Y+h/2,w,h/2);x.clip();
+    if(sy!==1){const cy=Y+h/2;x.translate(0,cy);x.scale(1,sy);x.translate(0,-cy)}
+    const g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,"#23262d");g.addColorStop(.5,fd);g.addColorStop(1,"#0e1014");
+    x.fillStyle=g;rr(X,Y,w,h,r);x.fill();
+    if(ch&&ch!==" "){x.font="400 "+tam+"px "+fam(f);x.textAlign="center";x.textBaseline="middle";x.fillStyle=cor;x.fillText(ch,X+w/2,Y+h/2+tam*.04)}
+    if(sy!==1){x.fillStyle="rgba(0,0,0,"+(.55*(1-Math.abs(sy)))+")";x.fillRect(X,Y,w,h)}
+    x.restore()};
+  u=cl(u,0,1);
+  if(u>=1||anterior===atual){letra(atual,"cima",1);letra(atual,"baixo",1)}
+  else{letra(atual,"cima",1);letra(anterior,"baixo",1);
+    if(u<.5)letra(anterior,"cima",1-u*2);else letra(atual,"baixo",(u-.5)*2)}
+  x.save();x.fillStyle="rgba(0,0,0,.85)";x.fillRect(X,Y+h/2-2,w,4);x.fillStyle="rgba(255,255,255,.06)";x.fillRect(X,Y+h/2+2,w,2);
+  x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=2;rr(X+1,Y+1,w-2,h-2,r);x.stroke();
+  x.fillStyle="#3a3d44";x.fillRect(X-3,Y+h/2-7,5,14);x.fillRect(X+w-2,Y+h/2-7,5,14);x.restore()}
+function painelFlap(t,o){const s=String(o.texto||"").toUpperCase(),n=o.n||s.length,w=o.w||100,h=o.h||w*1.35,gap=o.gap??8,
+  passo=o.passo||.055,t0=o.t0??0,t1=o.t1??t0+1,X0=(o.X??W/2)-(n*w+(n-1)*gap)/2,Y=o.Y??H/2,
+  pad=Math.floor((n-s.length)/2),alvo=(" ".repeat(Math.max(0,pad))+s).padEnd(n," ").slice(0,n),br=(o.branco||"").padEnd(n," ");
+  const r=rnd(o.seed||7),off=[];for(let i=0;i<n;i++)off.push(Math.floor(r()*FLAP_SET.length));
+  let fim=t1;
+  for(let i=0;i<n;i++){const X=X0+i*(w+gap),para=t1+i*.06;fim=para;let at,an,u=1;
+    if(t<t0){at=br[i];an=at}
+    else if(t>=para+passo){at=alvo[i];an=at}
+    else{const k=Math.floor((Math.min(t,para)-t0)/passo),ch=j=>FLAP_SET[(off[i]+j)%FLAP_SET.length];
+      if(t>=para){at=alvo[i];an=ch(k);u=(t-para)/passo}else{at=ch(k+1);an=ch(k);u=((t-t0)%passo)/passo}}
+    const parado=t>=para+passo;flapCelula(X,Y,w,h,at,an,u,{f:o.f,tam:o.tam,c:parado?(o.c||"#FFC83D"):(o.cAntes||o.c||"#FFC83D")})}
+  return fim}

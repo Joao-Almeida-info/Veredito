@@ -185,3 +185,22 @@ def torcida(tr, g=.3, tom=1, d=3.0):  # torcida de estádio: ruído de multidão
         if i < len(s): s[i:i + len(ap)] += ap[:len(s) - i]
     return s / (np.max(np.abs(s)) + 1e-9) * tr.env(len(x), min(.8, d * .3), min(.8, d * .3)) * g
 SFX.update({"largada": largada, "torcida": torcida})
+
+# ---------- painel de aeroporto (14/12/2026) ----------
+def flap(tr, g=.3, tom=1, d=1.4):  # letreiro split-flap girando: rajada de "tec-tec" de plaquinhas que desacelera e para num "tac" final
+    out = np.zeros(int(SR * (d + .2))); r = tr.rng; tt = 0.0; k = 0
+    while tt < d:
+        x = tr.tt(.025); c = _hp(_ru(tr, .025), 1) * np.exp(-x * 260) * (.6 + .4 * r.random())
+        c += np.sin(2 * np.pi * (900 + 500 * r.random()) * tom * x) * np.exp(-x * 300) * .25
+        i = int(SR * tt); out[i:i + len(c)] += c[:len(out) - i]
+        tt += .028 + .05 * (tt / d) ** 2 * (1 + .3 * r.random()); k += 1
+    x = tr.tt(.08); fim = _hp(_ru(tr, .08), 1) * np.exp(-x * 90) * 1.3 + np.sin(2 * np.pi * 220 * tom * x) * np.exp(-x * 60) * .6
+    i = int(SR * d); out[i:i + len(fim)] += fim[:len(out) - i]
+    return out / (np.max(np.abs(out)) + 1e-9) * g
+def aviso_aeroporto(tr, g=.25, tom=1):  # "plim-plom" de aviso de aeroporto: duas notas de sino (mi → dó) com cauda longa
+    out = np.zeros(int(SR * 2.2))
+    for dt, f in ((0, 659.3), (.42, 523.3)):
+        x = tr.tt(1.7); s = sum(np.sin(2 * np.pi * f * m * tom * x) * a for m, a in ((1, 1), (2, .35), (3.01, .12))) * np.exp(-x * 2.6)
+        s *= np.minimum(1, x / .01); i = int(SR * dt); out[i:i + len(s)] += s[:len(out) - i]
+    return out / (np.max(np.abs(out)) + 1e-9) * g
+SFX.update({"flap": flap, "aviso_aeroporto": aviso_aeroporto})
