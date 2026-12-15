@@ -872,6 +872,13 @@ img,canvas,.cap{-webkit-user-select:none;user-select:none}
   background:color-mix(in srgb,#229ED9 14%,transparent);border:1px solid color-mix(in srgb,#229ED9 40%,transparent);color:var(--fg,inherit);text-decoration:none}
 .tg-siga svg{color:#229ED9;flex:none}.tg-siga span{display:flex;flex-direction:column;line-height:1.25;min-width:0}.tg-siga small{opacity:.75;font-size:12.5px}
 .tg-siga:hover{border-color:#229ED9}
+.pc-cfg{padding:16px;margin-top:14px}.pc-t{font-size:14px;margin:0 0 8px;opacity:.85;font-weight:600}.pc-t+.chips{margin-bottom:14px}
+.pc-gpus{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pc-gpus .pc-ch{height:auto;min-height:44px;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;line-height:1.25;padding:8px 12px}
+.pc-ch small{font-size:11.5px;opacity:.7;font-weight:400;margin-top:2px}
+.pc-ajuda summary{cursor:pointer;font-size:13.5px;opacity:.85}.pc-ajuda p{font-size:13.5px;line-height:1.5;margin:8px 0 0}
+.pc-res{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pc-res .h2{margin-bottom:0}
+.req-c{padding:14px 16px}.req-v{margin:0 0 10px;font-weight:600}.req-v small{font-weight:400;opacity:.75}.req-v a{color:var(--accent);text-decoration:underline}.req-h{font-size:13px;margin:0 0 4px;opacity:.75}
+.req-l{margin:0 0 6px;padding-left:18px;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}.req-c details summary{cursor:pointer;font-size:13.5px;opacity:.85}
 .novo-p{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:#fff;vertical-align:1px}
 .wl-h p .lk{font:inherit}
 .wl-bx{display:inline-block;padding:1px 7px;border-radius:6px;background:#FFC83D;color:#111214;font-weight:700;font-size:12px}
@@ -1332,6 +1339,7 @@ img,canvas,.cap{-webkit-user-select:none;user-select:none}
     <a href="#ranking" data-r="ranking">Ranking</a>
     <a href="#promocoes" data-r="promocoes">Promoções</a>
     <a href="#precos" data-r="precos">Faixas de preço</a>
+    <a href="#pc" data-r="pc">Roda no meu PC?</a>
     <a href="#comunidade" data-r="comunidade">Comunidade</a>
   </nav>
 </header>
@@ -1772,7 +1780,7 @@ const SEED_T=[
 const state={filt:{plat:"todas",sort:"recentes",rec:"todas"},limit:10,plim:30,
   rank:{gen:"todos",plat:"todas",faixa:"todas",idade:"todas",sort:"nota"},
   promo:{plat:"todas",faixa:"todas",idade:"todas",rar:"todas",sort:"desconto"},
-  faixa:{sel:"ate25",sort:"nota"},
+  faixa:{sel:"ate25",sort:"nota"},pc:{sort:"nota"},
   com:{cat:"todas",open:null},drafts:{}};
 const flags={min:false,lista:false,pt:false,dub:false,seg:false};
 function ptOk(g){return (!flags.pt||g.ptbr>=1)&&(!flags.dub||g.ptbr===2)}
@@ -3965,6 +3973,70 @@ function viewLista(){
       '<button type="button" class="wish" data-a="wish" data-id="'+g.id+'" aria-pressed="true" aria-label="Tirar '+esc(g.n)+' da lista de desejos" title="Tirar da lista">'+bookmark+'</button></li>'}).join("")+'</ul>';
   return DEMO+head+chips+(lista.length?itens:'<div class="card empty">Nenhum jogo com essa raridade na sua lista.</div>');
 }
+/* ---- Roda no meu PC? ---- */
+const PC_RAM=[2,4,8,16,32];
+const PC_GPU=[[1,"Integrada","Intel HD/UHD/Iris, AMD Vega de notebook"],[2,"Básica","GTX 750 Ti, 1050, GT 1030, RX 550/560"],[3,"Intermediária","GTX 970, 1060, 1650, 1660, RX 570/580"],[4,"Boa","RTX 2060, 3060, 4060, RX 6600"],[5,"Topo","RTX 3070 ou melhor, RX 6700 ou melhor"]];
+const REQ={rows:null,load:false,err:false,total:0,um:{}};let PC_LINK;
+function pcCfg(){
+  if(PC_LINK===undefined){PC_LINK=null;try{const q=new URLSearchParams(location.search),r=Number(q.get("ram")),p=Number(q.get("placa"));
+    if(PC_RAM.indexOf(r)>=0&&p>=1&&p<=5)PC_LINK={ram:r,gpu:p}}catch(e){}}
+  if(PC_LINK)return PC_LINK;
+  const c=LS.get("veredito:pc",null);return c&&typeof c==="object"?{ram:PC_RAM.indexOf(c.ram)>=0?c.ram:0,gpu:c.gpu>=1&&c.gpu<=5?c.gpu:0}:null;
+}
+/* Veredito de um jogo para um PC: "sim", "ram" (falta memória), "gpu" (falta placa) ou null (não sabemos) */
+function pcRoda(q,c){
+  if(!q||!c||!c.ram||!c.gpu)return null;
+  if(q.ram_mb&&q.ram_mb>c.ram*1024)return "ram";
+  if(q.gpu_n==null)return null;
+  return q.gpu_n>c.gpu?"gpu":"sim";
+}
+async function reqTudo(){
+  if(REQ.load)return;REQ.load=true;
+  try{const rows=[];for(let i=0;i<20;i++){const r=await SB.from("game_req").select("game_id,ram_mb,disco_mb,gpu_n").order("game_id").range(i*1000,i*1000+999);
+      if(r.error)throw r.error;rows.push(...(r.data||[]));if(!r.data||r.data.length<1000)break}
+    const m={};rows.forEach(x=>{m[x.game_id]=x});REQ.rows=m;REQ.total=rows.filter(x=>x.gpu_n!=null||x.ram_mb).length}
+  catch(e){REQ.err=true}
+  if(getRoute().v==="pc")render();
+}
+function pcLista(c){
+  if(!REQ.rows)return [];
+  return G.filter(g=>g.pt&&g.pt.steam&&pcRoda(REQ.rows[g.id],c)==="sim");
+}
+function viewPc(){
+  const c=pcCfg()||{ram:0,gpu:0};
+  if(!REQ.rows&&!REQ.err)setTimeout(reqTudo,0);
+  const chip=(k,v,txt,sub)=>'<button type="button" class="chip pc-ch" data-a="pcset" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(c[k]===v)+'">'+esc(txt)+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>';
+  let h=DEMO+'<section class="hero"><h1>Roda no meu PC?</h1><p>Diga o que o seu PC tem e veja os jogos que rodam nele, pelos requisitos mínimos da Steam, com o preço em reais e a nota dos jogadores. Serve até para PC fraco e notebook simples.</p></section>'+
+    '<section class="card pc-cfg"><h2 class="pc-t">Memória RAM</h2><div class="chips" role="group" aria-label="Memória RAM">'+PC_RAM.map(r=>chip("ram",r,r+(r===32?" GB ou mais":" GB"))).join("")+'</div>'+
+    '<h2 class="pc-t">Placa de vídeo</h2><div class="chips pc-gpus" role="group" aria-label="Placa de vídeo">'+PC_GPU.map(p=>chip("gpu",p[0],p[1],p[2])).join("")+'</div>'+
+    '<details class="pc-ajuda"><summary>Não sabe o que o seu PC tem?</summary><p>No Windows, aperte <b>Windows + R</b>, digite <b>dxdiag</b> e aperte Enter. A memória aparece em "Memória" (8192 MB = 8 GB). A placa aparece na aba "Exibir". Notebook sem placa de vídeo própria (só Intel ou AMD Radeon Graphics) é <b>Integrada</b>.</p></details>'+
+    (PC_LINK?'<p class="meta" style="margin-top:10px">Mostrando o PC do link que você abriu. Toque nas opções acima para usar o seu.</p>':'')+'</section>';
+  if(!c.ram||!c.gpu)return h+'<div class="card empty">Escolha a memória e a placa de vídeo para ver os jogos que rodam no seu PC.</div>';
+  if(REQ.err)return h+'<div class="card empty">Não conseguimos carregar os requisitos agora. Tente de novo em instantes.</div>';
+  if(!REQ.rows)return h+'<div class="card empty" aria-busy="true">Conferindo os requisitos dos jogos…</div>';
+  const s=state.pc.sort,pr=g=>priceFor(g,"steam");
+  const list=pcLista(c).sort((a,b)=>s==="preco"?(pr(a)-pr(b))||porConf(a,b):s==="desconto"?((b.deal?b.deal.pct:0)-(a.deal?a.deal.pct:0))||porConf(a,b):porConf(a,b));
+  const vistos=G.filter(g=>g.pt&&g.pt.steam).length;
+  return h+'<div class="pc-res"><h2 class="h2">Roda no seu PC <small>'+CMP.format(list.length)+(list.length===1?' jogo':' jogos')+'</small></h2>'+
+    (list.length?'<button type="button" class="btn" data-a="pcshare">Mandar para os amigos</button>':'')+'</div>'+
+    '<p class="meta">Pelos requisitos mínimos que cada jogo informa na Steam. No mínimo, o jogo abre com gráficos no baixo; o processador não entra na conta. Já conferimos '+CMP.format(REQ.total)+' de '+CMP.format(vistos)+' jogos de PC do Veredito'+(REQ.total<vistos*0.95?'; o resto entra ao longo do dia.':'.')+'</p>'+
+    '<div class="bar-f" style="padding-top:0">'+selBox("pc.sort","Ordenar",[["nota","Maior nota"],["preco","Menor preço"],["desconto","Maior desconto"]],s)+'</div>'+
+    (list.length?'<ol class="rank">'+list.slice(0,state.plim).map((g,i)=>rankRow(g,i,"steam")).join("")+'</ol>'+moreBtn(list.length):'<div class="card empty">Nenhum jogo que já conferimos roda com essa configuração. Os jogos mais leves pedem 2 GB de memória e placa integrada.</div>');
+}
+const PCV={sim:["y","Deve rodar no seu PC"],ram:["n","Pede mais memória do que o seu PC tem"],gpu:["n","Pede uma placa de vídeo melhor que a sua"]};
+async function reqCarrega(){
+  const el=$("#req");if(!el)return;const id=el.dataset.id;
+  let q=REQ.um[id];
+  if(q===undefined){try{const r=await SB.from("game_req").select("ram_mb,disco_mb,gpu_n,min_txt,rec_txt").eq("game_id",id).maybeSingle();q=r&&!r.error?r.data:null}catch(e){q=null}REQ.um[id]=q}
+  const el2=$("#req");if(!el2||el2.dataset.id!==id||!q||!q.min_txt)return;
+  const c=pcCfg(),v=pcRoda(q,c),linhas=t=>esc(t||"").split("\n").filter(x=>x.trim()&&!/^(m[ií]nimos?|recomendados?|minimum|recommended)\s*:?\s*$/i.test(x.trim())).map(x=>'<li>'+x+'</li>').join("");
+  el2.innerHTML='<h2 class="h2">Requisitos de PC</h2><div class="card req-c">'+
+    (v?'<p class="req-v '+PCV[v][0]+'"><span class="rec '+PCV[v][0]+'">'+(v==="sim"?"✓":"✗")+'</span> '+PCV[v][1]+' <small>('+c.ram+' GB, placa '+PC_GPU[c.gpu-1][1].toLowerCase()+')</small> · <a href="#pc">mudar</a></p>'
+      :'<p class="req-v"><a href="#pc">Roda no meu PC?</a> Diga o que o seu PC tem e veja na hora.</p>')+
+    '<h3 class="req-h">Mínimos</h3><ul class="req-l">'+linhas(q.min_txt)+'</ul>'+
+    (q.rec_txt?'<details><summary>Recomendados</summary><ul class="req-l">'+linhas(q.rec_txt)+'</ul></details>':'')+'</div>';
+  fixLinks();
+}
 function viewFaixas(){
   const f=state.faixa;
   const infos=BANDS.map(b=>{
@@ -3975,7 +4047,7 @@ function viewFaixas(){
   });
   const cur=infos.find(i=>i.b.k===f.sel)||infos[0];
   const list=cur.gs.slice().sort((a,b)=>f.sort==="preco"?a.low-b.low||porConf(a,b):porConf(a,b));
-  return DEMO+'<section class="hero"><h1>Quanto você quer gastar?</h1><p>Escolha uma faixa de preço e veja os jogos mais bem avaliados dentro dela. Os preços são os da Steam, em reais, atualizados várias vezes por dia.</p></section>'+
+  return DEMO+'<section class="hero"><h1>Quanto você quer gastar?</h1><p>Escolha uma faixa de preço e veja os jogos mais bem avaliados dentro dela. Os preços são os da Steam, em reais, atualizados várias vezes por dia.</p><a class="more" href="#pc">Ver o que roda no seu PC</a></section>'+
    '<div class="bands" style="margin-top:14px">'+infos.map(i=>'<button type="button" class="band" data-a="faixa" data-v="'+i.b.k+'" aria-pressed="'+(i.b.k===cur.b.k)+'"><span class="bt">'+esc(i.b.t)+'</span><span class="bnum">'+i.gs.length+(i.gs.length===1?" jogo":" jogos")+' · nota média '+i.avg.toFixed(1)+'</span><div class="bar t-'+tier(i.avg)+'"><i style="width:'+(i.avg*10)+'%"></i></div><span class="bb">'+(i.best?"Melhor: "+esc(i.best.n):"Sem jogos")+'</span></button>').join("")+'</div>'+
    '<h2 class="h2">'+esc(cur.b.t)+' <small>'+cur.gs.length+(cur.gs.length===1?' jogo':' jogos')+'</small></h2>'+
    '<div class="bar-f" style="padding-top:0">'+selBox("faixa.sort","Ordenar",[["nota","Maior nota"],["preco","Menor preço"]],f.sort)+'</div>'+
@@ -4084,7 +4156,7 @@ function viewJogo(id){
    '<button type="button" class="btn wish inl" data-a="wish" data-id="'+g.id+'" aria-pressed="'+w+'">'+bookmark+(w?"Na sua lista":"Salvar na lista")+'</button><button type="button" class="btn inl" data-a="indicar" data-id="'+g.id+'">↗ Indicar</button><button type="button" class="btn inl" data-a="alista" data-id="'+g.id+'">+ Lista</button></div></div></section>'+
    (g.appid?'<div class="mid" id="mid" data-id="'+esc(g.id)+'" aria-busy="true"><h2 class="h2">Imagens e vídeos</h2><div class="mid-s"><span class="mid-i sk"></span><span class="mid-i sk"></span><span class="mid-i sk"></span></div></div>':'')+
    '<h2 class="h2">Onde comprar <small>preço da Steam'+(g.checked?", conferido "+ago(g.checked):"")+'</small></h2><div class="card tbl"><table><thead><tr><th>Loja</th><th class="r">Preço</th><th class="r">Desconto</th></tr></thead><tbody>'+rows+lojasRows(g)+'</tbody></table></div>'+lojasNota(g)+compraHtml(g,w)+rendeHtml(g)+
-   (g.deal?'<p class="meta" style="margin-top:8px">Em promoção na Steam. A Steam não informa quando ela termina.'+(g.min?" É o menor preço que registramos.":"")+'</p>':"")+'<p class="meta" style="margin-top:8px">Preços de outras lojas de PC: <a href="https://isthereanydeal.com/" target="_blank" rel="noopener noreferrer">IsThereAnyDeal</a>.'+(g.plats.some(p=>CON_LOJA[p])?' Preços de console: lojas oficiais.':'')+'</p>'+histHtml(g)+
+   (g.deal?'<p class="meta" style="margin-top:8px">Em promoção na Steam. A Steam não informa quando ela termina.'+(g.min?" É o menor preço que registramos.":"")+'</p>':"")+'<p class="meta" style="margin-top:8px">Preços de outras lojas de PC: <a href="https://isthereanydeal.com/" target="_blank" rel="noopener noreferrer">IsThereAnyDeal</a>.'+(g.plats.some(p=>CON_LOJA[p])?' Preços de console: lojas oficiais.':'')+'</p>'+histHtml(g)+(g.pt&&g.pt.steam?'<div id="req" data-id="'+esc(g.id)+'"></div>':'')+
    ((pros.length||cons.length)?'<h2 class="h2">O que mais aparece nas resenhas</h2><div class="ft"><section class="card box"><h2>Pontos fortes</h2><ul>'+pros.map(x=>'<li><span class="rec y">+</span> '+esc(x.t)+'</li>').join("")+'</ul></section><section class="card box"><h2>Pontos fracos</h2><ul>'+cons.map(x=>'<li><span class="rec n">−</span> '+esc(x.t)+'</li>').join("")+'</ul></section></div>':"")+
    '<h2 class="h2">Resenhas <small>'+rs.length+(rs.length===1?' escrita':' escritas')+'</small></h2>'+
    (rs.length?'<div class="revs">'+rs.map(revCard).join("")+'</div>':'<div class="card empty">Ainda não há resenhas escritas para este jogo. Seja a primeira pessoa a contar como foi.</div>')+priceBar(g,w);
@@ -4231,6 +4303,7 @@ const SITE="https://vereditogame.com.br";
 const PAGES=["resenhas","ranking","promocoes","precos","comunidade","termos","privacidade"];
 function hashToPath(h){
   if(h===""||h==="resenhas")return "/";
+  if(h==="pc")return "/roda-no-meu-pc";
   if(PAGES.indexOf(h)>=0)return "/"+h;
   if(/^jogo-[A-Za-z0-9_-]{1,40}$/.test(h))return "/jogo/"+h.slice(5);
   return null;
@@ -4238,6 +4311,7 @@ function hashToPath(h){
 function pathToHash(p){
   p=p.replace(/\/+$/,"")||"/";
   if(p==="/")return "";
+  if(p==="/roda-no-meu-pc")return "pc";
   let m=/^\/jogo\/([A-Za-z0-9_-]{1,40})$/.exec(p);if(m)return "jogo-"+m[1];
   m=/^\/([a-z]{3,12})$/.exec(p);if(m&&PAGES.indexOf(m[1])>=0)return m[1];
   return null;
@@ -4268,7 +4342,8 @@ const PAGE_META={
   precos:["Jogos por faixa de preço | Veredito","Jogos organizados por faixa de preço em reais, para achar o que cabe no seu bolso, com a nota dos jogadores."],
   comunidade:["Comunidade | Veredito","Converse sobre jogos, peça recomendações e combine o que vale esperar a próxima promoção."],
   termos:["Termos de Uso | Veredito","Regras de uso do Veredito, site de resenhas de jogos."],
-  privacidade:["Política de Privacidade | Veredito","Como o Veredito trata os dados da sua conta, das resenhas, dos alertas e das notificações."]
+  privacidade:["Política de Privacidade | Veredito","Como o Veredito trata os dados da sua conta, das resenhas, dos alertas e das notificações."],
+  pc:["Roda no meu PC? Jogos para o seu PC, até PC fraco | Veredito","Escolha a memória e a placa de vídeo do seu PC e veja os jogos que rodam nele, pelos requisitos mínimos da Steam, com preço em reais e nota dos jogadores."]
 };
 function setMeta(sel,attr,val){const e=document.querySelector(sel);if(e)e.setAttribute(attr,val)}
 function seoClient(r,g){
@@ -4299,10 +4374,10 @@ function getRoute(){
   if(h.indexOf("jogo-")===0)return {v:"jogo",id:h.slice(5)};
   const ms=/^sair-email-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})-([0-9a-f]{64})$/i.exec(h);
   if(ms)return {v:"sair",u:ms[1].toLowerCase(),t:ms[2].toLowerCase()};
-  return {v:["resenhas","ranking","promocoes","precos","comunidade","termos","privacidade","lista"].indexOf(h)>=0?h:"resenhas"};
+  return {v:["resenhas","ranking","promocoes","precos","comunidade","termos","privacidade","lista","pc"].indexOf(h)>=0?h:"resenhas"};
 }
 /* Lente da barra de baixo: fica sobre a aba atual e acompanha o dedo ao deslizar entre as abas. */
-const BIDX={resenhas:0,jogo:0,ranking:1,promocoes:2,precos:2,comunidade:3,lista:4};
+const BIDX={resenhas:0,jogo:0,ranking:1,promocoes:2,precos:2,pc:2,comunidade:3,lista:4};
 function lensAt(v,pos){
   const bt=$(".bnav-t");if(!bt)return;
   const k=pos!=null?pos:BIDX[v];
@@ -4380,9 +4455,9 @@ function render(){
 }
 function renderNow(){
   const r=getRoute();window.__rota=r;
-  $$("#nav a,#bnav a").forEach(a=>{const b=!!a.closest("#bnav");if(a.dataset.r===r.v||(r.v==="jogo"&&a.dataset.r==="resenhas")||(b&&r.v==="precos"&&a.dataset.r==="promocoes"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $$("#nav a,#bnav a").forEach(a=>{const b=!!a.closest("#bnav");if(a.dataset.r===r.v||(r.v==="jogo"&&a.dataset.r==="resenhas")||(b&&(r.v==="precos"||r.v==="pc")&&a.dataset.r==="promocoes"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.body.classList.toggle("r-jogo",r.v==="jogo");lensAt(r.v);
-  const html=(STEAM.st!=="ok"&&r.v!=="termos"&&r.v!=="privacidade"&&r.v!=="comunidade"&&r.v!=="sair")?viewSteamState():r.v==="resenhas"?viewResenhas():r.v==="ranking"?viewRanking():r.v==="promocoes"?viewPromo():r.v==="precos"?viewFaixas():r.v==="comunidade"?viewCom():r.v==="termos"?viewTermos():r.v==="privacidade"?viewPriv():r.v==="lista"?viewLista():r.v==="sair"?viewSair(r):viewJogo(r.id);
+  const html=(STEAM.st!=="ok"&&r.v!=="termos"&&r.v!=="privacidade"&&r.v!=="comunidade"&&r.v!=="sair")?viewSteamState():r.v==="resenhas"?viewResenhas():r.v==="ranking"?viewRanking():r.v==="promocoes"?viewPromo():r.v==="precos"?viewFaixas():r.v==="pc"?viewPc():r.v==="comunidade"?viewCom():r.v==="termos"?viewTermos():r.v==="privacidade"?viewPriv():r.v==="lista"?viewLista():r.v==="sair"?viewSair(r):viewJogo(r.id);
   const app=$("#app");app.innerHTML=html;entrada(app,r);try{requestAnimationFrame(()=>revelar(app))}catch(e){}
   if(slideDir){app.classList.remove("slide-l","slide-r");void app.offsetWidth;app.classList.add(slideDir>0?"slide-l":"slide-r");slideDir=0}
   const g=r.v==="jogo"&&GM[r.id]?GM[r.id].n:null;
@@ -4392,7 +4467,7 @@ function renderNow(){
     const cr=cur.getBoundingClientRect(),nr=nv.getBoundingClientRect();
     try{nv.scrollTo({left:nv.scrollLeft+(cr.left-nr.left)-(nr.width-cr.width)/2,behavior:"smooth"})}catch(err){}
   }
-  renderBell();prepLer();try{midiaCarrega()}catch(e){}
+  renderBell();prepLer();try{midiaCarrega()}catch(e){}try{reqCarrega()}catch(e){}
 }
 function toast(msg){
   const old=$(".toast");if(old)old.remove();
@@ -5534,6 +5609,11 @@ document.addEventListener("click",e=>{
   else if(a==="delacct-yes")doDeleteAccount();
   else if(a==="close")closeDlg(el);
   else if(a==="faixa"){state.faixa.sel=el.dataset.v;state.plim=30;render()}
+  else if(a==="pcset"){const c=Object.assign({},pcCfg()||{});c[el.dataset.k]=Number(el.dataset.v);LS.set("veredito:pc",c);PC_LINK=null;state.plim=30;
+    if(location.search&&/[?&](ram|placa)=/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}render()}
+  else if(a==="pcshare"){const c=pcCfg();if(!c||!c.ram||!c.gpu)return;const n=pcLista(c).length;
+    const u=SITE+"/roda-no-meu-pc?ram="+c.ram+"&placa="+c.gpu,t="Meu PC roda "+CMP.format(n)+" jogos do catálogo do Veredito ("+c.ram+" GB, placa "+PC_GPU[c.gpu-1][1].toLowerCase()+"). Vê quantos rodam no seu:";
+    (navigator.share?navigator.share({text:t,url:u}):navigator.clipboard.writeText(t+" "+u).then(()=>toast("Link copiado! Cola no grupo."))).catch(()=>{})}
   else if(a==="thread"){state.com.open=state.com.open===el.dataset.id?null:el.dataset.id;render()}
 });
 document.addEventListener("change",e=>{

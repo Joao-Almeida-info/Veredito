@@ -9,7 +9,7 @@ const REST = "https://gtcvzpzerpzlengywrwf.supabase.co/rest/v1/";
 const KEY = "sb_publishable_D-y2kn5xR9uRhRRuk7hgVQ_2qycGEuV";
 
 export const config = {
-  path: ["/", "/ranking", "/promocoes", "/precos", "/comunidade", "/termos", "/privacidade", "/jogo/*", "/sitemap.xml"],
+  path: ["/", "/ranking", "/promocoes", "/precos", "/comunidade", "/termos", "/privacidade", "/roda-no-meu-pc", "/jogo/*", "/sitemap.xml"],
   onError: "bypass",
 };
 
@@ -22,8 +22,9 @@ export const PAGINAS = {
   "/comunidade": ["Comunidade | Veredito", "Converse sobre jogos, peça recomendações e combine o que vale esperar a próxima promoção."],
   "/termos": ["Termos de Uso | Veredito", "Regras de uso do Veredito, site de resenhas de jogos."],
   "/privacidade": ["Política de Privacidade | Veredito", "Como o Veredito trata os dados da sua conta, das resenhas, dos alertas e das notificações."],
+  "/roda-no-meu-pc": ["Roda no meu PC? Jogos para o seu PC, até PC fraco | Veredito", "Escolha a memória e a placa de vídeo do seu PC e veja os jogos que rodam nele, pelos requisitos mínimos da Steam, com preço em reais e nota dos jogadores."],
 };
-const TITULOS_H1 = { "/": "Resenhas de quem jogou", "/ranking": "Ranking de jogos", "/promocoes": "Promoções", "/precos": "Quanto você quer gastar?", "/comunidade": "Comunidade", "/termos": "Termos de Uso", "/privacidade": "Política de Privacidade" };
+const TITULOS_H1 = { "/": "Resenhas de quem jogou", "/ranking": "Ranking de jogos", "/promocoes": "Promoções", "/precos": "Quanto você quer gastar?", "/comunidade": "Comunidade", "/termos": "Termos de Uso", "/privacidade": "Política de Privacidade", "/roda-no-meu-pc": "Roda no meu PC?" };
 const COM_LISTA = new Set(["/", "/ranking"]); // páginas que levam também a lista de jogos (links para buscadores e leitores sem JavaScript)
 
 export const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -90,7 +91,7 @@ function metaPagina(caminho, jogos) {
   if (jogos && jogos.length) {
     corpo += "<ul>" + jogos.map((j) => '<li><a href="/jogo/' + esc(j.game_id) + '">' + esc(j.name) + "</a></li>").join("") + "</ul>";
   }
-  corpo += '<p><a href="/">Resenhas</a> · <a href="/ranking">Ranking</a> · <a href="/promocoes">Promoções</a> · <a href="/precos">Faixas de preço</a> · <a href="/comunidade">Comunidade</a></p></article>';
+  corpo += '<p><a href="/">Resenhas</a> · <a href="/ranking">Ranking</a> · <a href="/promocoes">Promoções</a> · <a href="/precos">Faixas de preço</a> · <a href="/roda-no-meu-pc">Roda no meu PC?</a> · <a href="/comunidade">Comunidade</a></p></article>';
   return { titulo, desc, url, imagem: SITE + "/og.jpg", ld, corpo, robots: null };
 }
 

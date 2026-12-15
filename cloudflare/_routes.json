@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/", "/index.html", "/404.html", "/resenhas", "/ranking", "/promocoes", "/precos", "/comunidade", "/termos", "/privacidade", "/jogo/*", "/sitemap.xml", "/api/*", "/convite/*"],
+  "include": ["/", "/index.html", "/404.html", "/resenhas", "/ranking", "/promocoes", "/precos", "/comunidade", "/termos", "/privacidade", "/roda-no-meu-pc", "/jogo/*", "/sitemap.xml", "/api/*", "/convite/*"],
   "exclude": []
 }

@@ -4709,3 +4709,9 @@ ALTER TABLE public.reviews ADD CONSTRAINT reviews_clip_formato CHECK ((clip IS N
 --    lista de desejos ou top 300 (são os que podem ENTRAR em promoção); depois 300 em promoção; depois 300 mais antigos.
 --  * telegram_promo('agora') a cada 10 min (minuto 4): posta na hora jogo bom que entrou em promoção nas últimas 3 h
 --    (até 3 por rodada, 30 por dia). telegram_promo('destaque') às 12h13 e 19h13, se não postou nos últimos 90 min.
+
+-- 15/12/2026: "Roda no meu PC?" (migrações roda_no_meu_pc e gpu_nivel_intel_arc).
+--  * public.game_req: requisitos de PC de cada jogo (memória, espaço, nível da placa 1-5, texto mínimo e recomendado), leitura pública.
+--  * internal.gpu_nivel(texto): 1 integrada · 2 básica (GTX 750 Ti/1050, RX 550/560) · 3 intermediária (GTX 970/1060/1650/1660, RX 570/580, Intel Arc)
+--    · 4 boa (RTX 2060/3060/4060, RX 5600/6600) · 5 topo. Vale a placa mais fraca citada.
+--  * internal.atualizar_requisitos(40) a cada 10 min (cron veredito-requisitos): os nunca vistos primeiro, refaz a cada 60 dias.
