@@ -9,7 +9,7 @@ export function montaPush(itens) {
     const it = itens[0];
     return { title: it.title, body: it.body, url: "/" + (it.url || ""), tag: it.kind + ":" + it.id };
   }
-  const todosPromo = itens.every((i) => i.kind === "promo");
+  const todosPromo = itens.every((i) => i.kind === "promo" || i.kind === "alvo");
   return {
     title: itens.length + " novidades nos seus jogos",
     body: itens.slice(0, 3).map((i) => i.title).join(" • ") + (itens.length > 3 ? " …" : ""),

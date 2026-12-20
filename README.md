@@ -72,6 +72,7 @@ O código está aberto para leitura, mas **todos os direitos são reservados**: 
 | `functions/api/steam.js` | (Cloudflare Pages) Repassa `/api/steam` para a função `steam-login` do Supabase, para a Steam mostrar o nosso endereço. |
 | `cloudflare/`, `wrangler.jsonc` | `build.sh` monta a pasta `dist/` só com os arquivos do site. No Cloudflare Workers (jeito atual), `wrangler.jsonc` liga essa pasta ao `cloudflare/worker.js`, que usa as mesmas Functions; `_routes.json` serve ao Cloudflare Pages. Não há `_redirects` no Cloudflare: o Worker entrega as páginas do app e redireciona `/resenhas`. |
 | `supabase/functions/alertas/` | Código da função do Supabase (Edge Function `alertas`) que envia os e-mails e os avisos push. |
+| `supabase/alerta-preco.sql` | Preço-alvo: colunas na lista de desejos, gatilhos que conferem o preço e o novo tipo de alerta (veja Preço-alvo). |
 | `supabase/pendente-alertas.sql` | Três funções do banco que só podem ser coladas à mão no SQL Editor (veja Alertas por e-mail e push). |
 | `.gitignore` | Impede que arquivos com chaves (`.env`) sejam enviados ao GitHub. |
 
@@ -147,9 +148,18 @@ Duas camadas cuidam para não aparecer conteúdo inadequado nem coisa quebrada (
 - **Votos 👍/👎, conquistas e molduras (Migrações 18 e 19).** "Essa resenha ajudou?": útil ou não útil, os dois totais públicos (`reviews.uteis` e `reviews.nao_uteis`); dá para trocar de lado. Só os 👍 contam para conquistas e molduras. O voto fica na conta (`public.review_votes`, um por pessoa e resenha, nunca na própria, até 60 por hora) e o total fica em `reviews.uteis`. Conquistas: Primeira resenha (1), Crítico (10 resenhas), Cem votos úteis (100), Caçador de promoções (5 avisos de promoção) e Conversador (10 respostas). Molduras do avatar: Rara 25, Épica 100 e Lendária 500 votos úteis. Só contam votos de outras pessoas cuja conta tinha pelo menos 7 dias na hora do voto. Conquista ganha fica guardada em `internal.conquistas`. Se descobrir trapaça (contas combinadas votando), retire com `delete from internal.conquistas where user_id = '...' and codigo = 'moldura_lendaria';` (se a moldura estiver em uso, o perfil volta para "sem moldura" sozinho).
 - Jogo escondido por engano: `update public.game_steam set hidden = false where game_id = 'app-123456';`. A conferência diária o esconde de novo se ele realmente violar a regra.
 
+### Preço-alvo ("Avisar no meu preço")
+
+Na página de um jogo, a pessoa escolhe "me avise quando custar até R$ X" (com sugestões: menor preço já visto, −25% e −50%). O jogo entra na lista de desejos e o valor fica em `wishlist.alvo_cents`.
+
+- O banco confere sozinho sempre que um preço muda: Steam (`game_steam`), outras lojas de PC (`game_store_prices`, as mesmas da tabela "Onde comprar", conferidas nos últimos 7 dias) e lojas dos consoles (`console_prices`). Quem fez isso: os gatilhos `alvo_steam`, `alvo_lojas` e `alvo_consoles`, que chamam `internal.checar_alvos`.
+- Quando o menor preço chega no alvo, entra um alerta `alvo` na fila (sininho, e-mail e push). Avisa de novo só se baixar mais ainda, ou se subir acima do alvo e voltar. Quem tem alvo num jogo não recebe o aviso de "qualquer promoção" desse jogo.
+- Sem conta, o alvo fica só no aparelho e aparece só no sininho do site.
+- Para instalar: cole `supabase/alerta-preco.sql` no SQL Editor e rode (pode rodar de novo). O fim do arquivo explica como desfazer. O site funciona igual com ou sem esse arquivo aplicado; sem ele, o preço escolhido fica só no aparelho.
+
 ### Alertas por e-mail e push
 
-Além do sininho dentro do site, cada pessoa pode ligar, em **Alertas > Receber fora do site**, o **e-mail** e/ou o **push neste aparelho**. Os avisos são: promoção nos jogos da lista de desejos (só quando o desconto sobe), nova resenha de um jogo da lista e resposta a um tópico seu. As mesmas preferências (promoções, respostas, resenhas) valem para o sininho, o e-mail e o push. O e-mail começa **desligado** e só é enviado para endereço confirmado; todo e-mail tem o link "Parar de receber".
+Além do sininho dentro do site, cada pessoa pode ligar, em **Alertas > Receber fora do site**, o **e-mail** e/ou o **push neste aparelho**. Os avisos são: promoção nos jogos da lista de desejos (só quando o desconto sobe), **preço-alvo** (o jogo chegou no preço que a pessoa escolheu), nova resenha de um jogo da lista e resposta a um tópico seu. As mesmas preferências (promoções, meu preço, respostas, resenhas) valem para o sininho, o e-mail e o push. O e-mail começa **desligado** e só é enviado para endereço confirmado; todo e-mail tem o link "Parar de receber".
 
 Como funciona:
 
