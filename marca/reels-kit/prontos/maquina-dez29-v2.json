@@ -1,0 +1,121 @@
+{
+ "nome": "maquina-dez29-v2",
+ "segundos": 12,
+ "capas": [
+  "391540",
+  "550",
+  "620",
+  "239140"
+ ],
+ "som": {
+  "seed": 29,
+  "estilo": "trap",
+  "energia": 0.5,
+  "bpm": 120,
+  "musica": [
+   [
+    0,
+    12
+   ]
+  ],
+  "efeitos": [
+   [
+    "moeda",
+    0.2,
+    0.5
+   ],
+   [
+    "digital",
+    1.3,
+    0.3,
+    1
+   ],
+   [
+    "zip",
+    1.75,
+    0.3
+   ],
+   [
+    "queda",
+    2.55,
+    0.35
+   ],
+   [
+    "caixa_registradora",
+    3,
+    0.35
+   ],
+   [
+    "digital",
+    3.25,
+    0.3,
+    1.1
+   ],
+   [
+    "zip",
+    3.7,
+    0.3
+   ],
+   [
+    "queda",
+    4.5,
+    0.35
+   ],
+   [
+    "caixa_registradora",
+    4.95,
+    0.35
+   ],
+   [
+    "digital",
+    5.2,
+    0.3,
+    1.2
+   ],
+   [
+    "zip",
+    5.65,
+    0.3
+   ],
+   [
+    "queda",
+    6.45,
+    0.35
+   ],
+   [
+    "caixa_registradora",
+    6.9,
+    0.35
+   ],
+   [
+    "digital",
+    7.15,
+    0.3,
+    1.3
+   ],
+   [
+    "zip",
+    7.6,
+    0.3
+   ],
+   [
+    "queda",
+    8.4,
+    0.35
+   ],
+   [
+    "caixa_registradora",
+    8.85,
+    0.35
+   ],
+   [
+    "acerto",
+    10.15,
+    0.4
+   ]
+  ]
+ },
+ "status": "ok",
+ "erros": [],
+ "video": "https://vereditogame.com.br/marca/videos/veredito-auto-maquina-dez29-v2.mp4"
+}
