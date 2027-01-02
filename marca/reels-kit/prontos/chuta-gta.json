@@ -1,0 +1,131 @@
+{
+ "nome": "chuta-gta",
+ "segundos": 28,
+ "capas": [
+  [
+   "3240220",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/394239e5da54fed177bd0ab04590812f6add1bb5/library_600x900.jpg"
+  ]
+ ],
+ "voz": "voz ok 26.52 de 28.0",
+ "som": {
+  "seed": 102,
+  "estilo": "chiptune",
+  "energia": 0.55,
+  "bpm": 120,
+  "musica": [
+   [
+    0,
+    28
+   ]
+  ],
+  "efeitos": [
+   [
+    "tique_taque",
+    0.1,
+    0.25
+   ],
+   [
+    "zip",
+    4.38,
+    0.3
+   ],
+   [
+    "vibra",
+    5.1,
+    0.45
+   ],
+   [
+    "zip",
+    8.78,
+    0.3
+   ],
+   [
+    "digital",
+    9.7,
+    0.35
+   ],
+   [
+    "digital",
+    10.3,
+    0.35,
+    1.2
+   ],
+   [
+    "zip",
+    13.48,
+    0.3
+   ],
+   [
+    "bloop",
+    13.9,
+    0.4
+   ],
+   [
+    "bloop",
+    14.7,
+    0.4,
+    1.2
+   ],
+   [
+    "zip",
+    16.38,
+    0.3
+   ],
+   [
+    "estalo",
+    17.8,
+    0.4
+   ],
+   [
+    "zip",
+    20.58,
+    0.3
+   ],
+   [
+    "caixa_registradora",
+    21.4,
+    0.45
+   ],
+   [
+    "moeda",
+    21.55,
+    0.4
+   ],
+   [
+    "acerto",
+    21.7,
+    0.3
+   ],
+   [
+    "zip",
+    26.1,
+    0.3
+   ],
+   [
+    "tique_taque",
+    26.3,
+    0.25
+   ]
+  ]
+ },
+ "quadros": [
+  0.5,
+  1.5,
+  6.5,
+  11.5,
+  22.3,
+  27.8
+ ],
+ "status": "ok",
+ "erros": [],
+ "imagens": [
+  "marca/reels-kit/prontos/chuta-gta-0.png",
+  "marca/reels-kit/prontos/chuta-gta-1.png",
+  "marca/reels-kit/prontos/chuta-gta-2.png",
+  "marca/reels-kit/prontos/chuta-gta-3.png",
+  "marca/reels-kit/prontos/chuta-gta-4.png",
+  "marca/reels-kit/prontos/chuta-gta-5.png"
+ ],
+ "video": "https://vereditogame.com.br/marca/videos/veredito-auto-chuta-gta.mp4"
+}
