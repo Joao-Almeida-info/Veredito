@@ -1298,6 +1298,7 @@ img,canvas,.cap{-webkit-user-select:none;user-select:none}
   .bnav a:hover,.bnav-p:hover,.bnav-w:hover{transform:translateY(-8px) scale(1.22)}
   .bnav-t>:has(+ :hover),.bnav-t>:hover+*{transform:translateY(-3px) scale(1.09)}
 }
+.f-ideias{margin-top:8px;gap:6px}.f-ideias .chip{height:30px;font-size:13px;padding:0 10px}.f-rasc button{border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;font:inherit;padding:0;margin-left:4px}
 </style>
 </head>
 <body>
@@ -1388,7 +1389,8 @@ img,canvas,.cap{-webkit-user-select:none;user-select:none}
       <label><input type="radio" name="rec" value="0" id="f-rec-n"><span>Não recomendo</span></label>
     </fieldset>
     <div class="fld"><label for="f-titulo">Título</label><input id="f-titulo" maxlength="80" placeholder="Resuma sua opinião em uma frase"></div>
-    <div class="fld"><label for="f-texto">Sua resenha <small id="f-cnt">0 de 60 caracteres no mínimo</small></label><textarea id="f-texto" rows="6" maxlength="2000" placeholder="O que funciona, o que não funciona e para quem o jogo serve."></textarea></div>
+    <div class="fld"><label for="f-texto">Sua resenha <small id="f-cnt">0 de 60 caracteres no mínimo</small></label><textarea id="f-texto" rows="6" maxlength="2000" placeholder="O que funciona, o que não funciona e para quem o jogo serve."></textarea>
+      <div class="chips f-ideias" id="f-ideias" aria-label="Ideias para começar a resenha"><button type="button" class="chip" data-t="O que mais gostei foi ">O que mais gostei</button><button type="button" class="chip" data-t="O que me incomodou foi ">O que incomodou</button><button type="button" class="chip" data-t="Vale o preço? ">Vale o preço?</button><button type="button" class="chip" data-t="Recomendo para quem ">Para quem serve</button><button type="button" class="chip" data-t="No meu PC/console rodou ">Como rodou</button></div></div>
     <div class="fld"><label for="f-clip">Clipe de gameplay <small>opcional</small></label><input id="f-clip" type="url" inputmode="url" maxlength="300" placeholder="Link do vídeo: YouTube, TikTok, Instagram, X, Twitch..." autocomplete="off">
       <div class="clip-ed" id="clip-ed" hidden>
         <div class="clip-pvw"><div class="clip-pv" id="clip-pv"></div><button type="button" class="clip-play" data-a="clip-play" aria-label="Tocar o trecho com som"><span aria-hidden="true">▶</span></button></div>
@@ -4546,7 +4548,7 @@ let EDITANDO=null;
 function abrirEdicao(id){
   const r=REV.find(x=>x.id===id);
   if(!r||!USER||r.uid!==USER.id){toast("Só dá para editar as suas resenhas.");return}
-  openWrite(r.jogo);EDITANDO=id;
+  openWrite(r.jogo,true);EDITANDO=id;
   $("#dr-t").textContent="Editar resenha";$("#form-rev button[type=submit]").textContent="Salvar alterações";
   $("#f-jogo").disabled=true;fjMostra();$("#f-clip").value=r.cl?clipUrl(r.cl):"";$("#f-clip-ini").value="";clipCampo();
   if(PO.includes(r.pl))$("#f-plat").value=r.pl;
@@ -4558,14 +4560,34 @@ function abrirEdicao(id){
   $("#f-as").textContent="Editando como "+NAME+". O jogo não muda; a resenha ganha a marca “editada”.";
   setTimeout(()=>$("#f-titulo").focus(),40);
 }
-function openWrite(id){
-  const d=$("#dlg-rev");
+const RASC_K=()=>"veredito:rasc:"+(USER&&USER.id?USER.id:"anon");
+function rascSalva(){if(EDITANDO)return;const f=k=>{const e=$(k);return e?e.value:""},r=$("input[name=rec]:checked");
+  const o={jogo:f("#f-jogo"),plat:f("#f-plat"),nota:f("#f-nota"),rec:r?r.value:"",horas:f("#f-horas"),titulo:f("#f-titulo"),texto:f("#f-texto"),pros:f("#f-pros"),contras:f("#f-contras"),ts:Date.now()};
+  if(!(o.titulo.trim()||o.texto.trim()||o.pros.trim()||o.contras.trim())){rascApaga();return}
+  LS.set(RASC_K(),o)}
+function rascApaga(){try{localStorage.removeItem(RASC_K())}catch(e){}}
+function rascLe(id){const o=LS.get(RASC_K(),null);if(!o||typeof o!=="object")return null;
+  if(Date.now()-(Number(o.ts)||0)>14*864e5){rascApaga();return null}
+  if(id&&o.jogo&&o.jogo!==id)return null;return o}
+function rascAplica(o){const sv=(k,v)=>{const e=$(k);if(e&&v!=null&&v!=="")e.value=v};
+  if(o.plat&&PO.includes(o.plat))$("#f-plat").value=o.plat;
+  if(o.nota!=="")sv("#f-nota",o.nota);setNota();
+  if(o.rec){const rr=$('input[name=rec][value="'+(o.rec==="1"?"1":"0")+'"]');if(rr)rr.checked=true}
+  if(!$("#f-horas").readOnly)sv("#f-horas",o.horas);
+  sv("#f-titulo",o.titulo);sv("#f-texto",o.texto);sv("#f-pros",o.pros);sv("#f-contras",o.contras);
+  try{$("#f-texto").dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}
+  const a=$("#f-as");a.textContent="Publicando como "+NAME+". Recuperei o rascunho que você deixou.";
+  const b=document.createElement("span");b.className="f-rasc";b.innerHTML='<button type="button">Começar do zero</button>';
+  b.firstChild.addEventListener("click",()=>{clearTimeout(rascSalva.t);rascApaga();closeDlg($("#form-rev"));openWrite(o.jogo||"",true)});a.appendChild(b)}
+function openWrite(id,semRasc){
+  const d=$("#dlg-rev");const rasc=semRasc?null:rascLe(id);if(!id&&rasc&&rasc.jogo&&GM[rasc.jogo])id=rasc.jogo;
   $("#form-rev").reset();EDITANDO=null;try{clipToca(false);clipEd("");clipCampo()}catch(e){}$("#f-jogo").disabled=false;
   $("#dr-t").textContent="Escrever resenha";$("#form-rev button[type=submit]").textContent="Publicar resenha";
   $("#f-err").hidden=true;
   fillGameSelect(id&&GM[id]?id:"");
   $("#f-nota").value=8;setNota();horasSteamForm();
   $("#f-as").textContent="Publicando como "+NAME+".";$("#f-cnt").textContent="0 de 60 caracteres no mínimo";
+  if(rasc)try{rascAplica(rasc)}catch(e){}
   if(d.showModal)d.showModal();else d.setAttribute("open","");
   setTimeout(()=>{(id?$("#f-titulo"):$("#f-jbusca")).focus()},30);
 }
@@ -4707,6 +4729,7 @@ async function submitReview(e){
   if(!res.ok)return show(res.err);
   closeDlg($("#form-rev"));try{clipToca(false);clipEd("")}catch(e){}
   if(obj.editar){EDITANDO=null;toast("Resenha atualizada.");softRender();return}
+  clearTimeout(rascSalva.t);rascApaga();
   toast("Resenha publicada.");checarConquistas();
   state.filt.plat="todas";
   go("jogo-"+jogo);
@@ -5737,7 +5760,11 @@ $("#dlg-rev").addEventListener("close",()=>{try{clipToca(false);clipEd("");const
 $("#f-clip-ini").addEventListener("change",()=>{if(CE.id&&CE.dur){ceIni(clipT($("#f-clip-ini").value),false);ceVai(CE.ini,true)}});
 $("#f-jbusca").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const b=$("#fj-l .fj-i");if(b)fjEscolhe(b.dataset.id)}});
 $("#f-nota").addEventListener("input",setNota);
-$("#form-rev").addEventListener("input",()=>{$("#f-err").hidden=true});
+$("#form-rev").addEventListener("input",()=>{$("#f-err").hidden=true;clearTimeout(rascSalva.t);rascSalva.t=setTimeout(rascSalva,400)});
+$("#form-rev").addEventListener("change",()=>{clearTimeout(rascSalva.t);rascSalva.t=setTimeout(rascSalva,400)});
+$("#f-ideias").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;const t=$("#f-texto"),add=b.dataset.t;
+  let v=t.value.replace(/\s+$/,"");if(v&&!/[.!?]$/.test(v))v+=".";v=(v?v+" ":"")+add;t.value=v.slice(0,2000);t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(x){}
+  t.dispatchEvent(new Event("input",{bubbles:true}))});
 $("#f-texto").addEventListener("input",()=>{const n=$("#f-texto").value.trim().length;$("#f-cnt").textContent=n<60?n+" de 60 caracteres no mínimo":n+" caracteres"});
 $("#f-jogo").addEventListener("change",horasSteamForm);
 try{const k="veredito:visitas",n=(Number(localStorage.getItem(k))||0)+1;localStorage.setItem(k,String(n));if(n>=2&&ehIOS())setTimeout(mostraInstalar,4000)}catch(e){}
